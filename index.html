@@ -447,6 +447,19 @@ body.nagfix{padding-bottom:190px}
 .wksets input::placeholder{color:var(--muted);opacity:.55}
 .wkdate{display:flex;align-items:center;gap:6px} .wkdate input{padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit}
 #wkCard .wkhow{margin-top:12px}
+.puform{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0 2px}
+.puform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.puform input{width:90px;padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;text-align:center;box-sizing:border-box}
+.puform input::placeholder{color:var(--muted);opacity:.55}
+#puToday .ok{color:var(--good);font-weight:600}
+.wtchart .pubar{fill:var(--accent)} .wtchart .pubar.part{opacity:.4}
+.wtchart .puwk{fill:var(--text)}
+.purow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums}
+.purow > span:first-child{width:76px;flex:none}
+.purow .grow{flex:1;min-width:0}
+.purow .tot{color:var(--muted);font-size:12px;white-space:nowrap}
+.purow.miss{color:var(--muted);font-style:italic}
+.puwkkey{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text);vertical-align:middle;margin-right:4px}
 #wkStatus .due{color:var(--accent)} #wkStatus .ok{color:var(--good);font-weight:600}
 .wkhrow{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}
 .wkhrow .grow{flex:1;min-width:0} .wkhrow b{font-size:13.5px}
@@ -1335,8 +1348,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   <div class="seg mseg"><button data-act="careGo" data-f="nutrition">🍽️ Food</button><button data-act="careGo" data-f="routines">🧼 Routines</button><button class="on">💪 Body</button></div>
  <div class="bodyg">
   <div>
+  <div class="card" id="puCard">
+    <div class="cardhead"><h2>💪 Push-ups <button type="button" class="qh" data-act="hint" data-k="pu" title="How this works">?</button></h2><small id="puToday"></small></div>
+    <p class="sub hint" data-k="pu" style="margin:2px 0 8px" hidden>Three sets a day, a few hours apart (morning, afternoon, evening). Each set: 10–15 clean, slow reps: 2–3 seconds down, chest about a fist from the floor. Stop the set when your form breaks, not at a number. Type the reps and tap Log set.</p>
+    <form id="puForm" class="puform">
+      <label>Reps<input name="reps" type="number" min="1" max="200" inputmode="numeric" aria-label="Push-ups in this set"></label>
+      <button class="btn primary" id="puBtn">Log set 1</button>
+      <button type="button" class="btn" data-act="puUndo" id="puUndo" hidden>↶ Undo last set</button>
+    </form>
+    <div id="puBody"></div>
+  </div>
   <div class="card" id="wkCard">
-    <div class="cardhead"><h2>💪 Workout <button type="button" class="qh" data-act="hint" data-k="wk" title="How this works">?</button></h2><small id="wkStatus"></small></div>
+    <div class="cardhead"><h2>🏋️ Workout <button type="button" class="qh" data-act="hint" data-k="wk" title="How this works">?</button></h2><small id="wkStatus"></small></div>
     <p class="sub hint" data-k="wk" style="margin:2px 0 8px" hidden>Type the reps you did in each set (seconds for the plank). The faint numbers are last time: try to match or beat them.</p>
     <form id="wkForm">
       <div id="wkRows"></div>
@@ -1681,7 +1704,7 @@ function CAT_SEED(){
     C("🎮","Fun on purpose","life","#e3a92b","mental")
   ];
 }
-const DATA_V = 33;
+const DATA_V = 34;
 function defaults(){
   return {
     v:DATA_V, totalXp:0, maxLevel:1, best:0,
@@ -2067,6 +2090,11 @@ Quiz, 8 questions, about 5 right. Strong on: airplane mode, 5G vs 4G, MDM, BYOD 
     // v33: Brush teeth is once a day (one tile on the dashboard)
     (s.routines||[]).forEach(r=>{ if(/^brush teeth$/i.test(String(r.name).trim()) && r.every===1 && r.times>1) r.times = 1; });
     s.v = 33;
+  }
+  if(s.v<34){
+    // v34: push-ups get their own log, 3 sets a day: body.pu = {"YYYY-MM-DD":[reps, ...]}
+    if(s.body && !s.body.pu) s.body.pu = {};
+    s.v = 34;
   }
   return s;
 }
@@ -2625,14 +2653,14 @@ const WORKOUT_HOW = `
   <p><b>2. The circuit</b>: do every set of one exercise, resting 60–90 s between sets, then move to the next.</p>
   <table class="wkt">
     <tr><th>Exercise</th><th>Sets × reps</th><th>How</th></tr>
-    <tr><td>Push-ups</td><td>3 × 8–15</td><td>Lower for 3 seconds, chest almost to the floor, push up. Too easy? Feet on a chair.</td></tr>
     <tr><td>Squats</td><td>3 × 12–20</td><td>Feet shoulder-width, sit back like into a chair, heels down, lower slowly.</td></tr>
     <tr><td>Crunches</td><td>3 × 15–20</td><td>On your back, knees bent, hands by your ears. Curl your shoulders off the floor, pause, lower slowly. Don't pull on your neck.</td></tr>
     <tr><td>6 inches</td><td>3 × 20–30 s</td><td>On your back, legs straight, lift your heels about 6 inches off the floor and hold. Press your lower back into the floor.</td></tr>
     <tr><td>Plank</td><td>3 × 30 s</td><td>On forearms and toes, straight line head to heels, squeeze your stomach.</td></tr>
   </table>
+  <p>Push-ups have their own card above: 3 sets spread through each day.</p>
   <p><b>3. How hard</b>: end each set when you have only 1–2 good reps left. The burn is fine; sharp or joint pain means stop that exercise.</p>
-  <p><b>4. Getting harder</b>: once you hit the top number on every set (like 3 × 15 push-ups), make it harder: slower, feet raised, or a pause at the bottom.</p>
+  <p><b>4. Getting harder</b>: once you hit the top number on every set (like 3 × 20 squats), make it harder: slower, feet raised, or a pause at the bottom.</p>
   <p><b>5. Then eat breakfast with protein</b>: eggs, Greek yogurt, a shake, or peanut butter toast with milk. Tap <b>Done</b> above.</p>`;
 let wkOpen = false;
 document.addEventListener("toggle", e => { if(e.target.id==="wkHow") wkOpen = e.target.open; }, true);
@@ -2799,9 +2827,9 @@ $("wtForm").addEventListener("submit", e=>{
 });
 /* ---------- body: workout log with reps, protein goal (weight lives here too) ---------- */
 // S.body = {every:3, protein:100, wk:[{id, date, sets:{push:[12,12,10], ...}, t}]}
-const WK_EX = [["push","Push-ups",3,"8–15"],["squat","Squats",3,"12–20"],["crunch","Crunches",3,"15–20"],["six","6 inches, seconds",3,"20–30"],["plank","Plank, seconds",3,"30"]];
-const WK_OLD = [["row","Table rows"],["bridge","Glute bridges"],["lunge","Reverse lunges"]];   // no longer in the plan; kept so old history reads right
-const BD = () => S.body || (S.body = {every:3, protein:100, wk:[]});
+const WK_EX = [["squat","Squats",3,"12–20"],["crunch","Crunches",3,"15–20"],["six","6 inches, seconds",3,"20–30"],["plank","Plank, seconds",3,"30"]];
+const WK_OLD = [["push","Push-ups"],["row","Table rows"],["bridge","Glute bridges"],["lunge","Reverse lunges"]];   // no longer in the plan; kept so old history reads right
+const BD = () => S.body || (S.body = {every:3, protein:100, wk:[], pu:{}});
 const wkSorted = () => (BD().wk||[]).slice().sort((a,b)=>b.date.localeCompare(a.date) || (b.t||0)-(a.t||0));
 const wkTot = (w, k) => ((w.sets||{})[k]||[]).reduce((a,v)=>a+(+v||0),0);
 const shortDate = d => niceDate(d).replace(/, \d{4}$/,"");
@@ -2853,6 +2881,67 @@ $("wkForm").addEventListener("submit", e=>{
 });
 $("wkEvery").addEventListener("change", e=>{ BD().every = +e.target.value || 3; save(); renderAll(); });
 wkBuild();
+/* ---------- push-ups: 3 sets a day, spread out; logged like the weigh-in ---------- */
+// S.body.pu = {"YYYY-MM-DD":[12, 13, 12]}
+const PU_SETS = 3, PU_LO = 10, PU_HI = 15;
+const PU = () => BD().pu || (BD().pu = {});
+const puDay = d => PU()[d] || [];
+const puSum = d => puDay(d).reduce((a,v)=>a+v,0);
+function renderPushups(){
+  const t = today(), L = PU(), s = puDay(t), n = s.length, f = $("puForm").elements;
+  $("puToday").innerHTML = n>=PU_SETS ? `<span class="ok">✓ ${n} sets today</span>` : `today: ${n} of ${PU_SETS} sets`;
+  $("puBtn").textContent = n>=PU_SETS ? "Log an extra set" : `Log set ${n+1}`;
+  $("puUndo").hidden = !n;
+  const days = Object.keys(L).filter(d=>L[d].length).sort();
+  const lastSet = days.length ? L[days[days.length-1]].slice(-1)[0] : null;
+  f.reps.placeholder = lastSet!=null ? lastSet : "12";
+  // the numbers: last 7 days
+  const ds7 = dRange(shiftDate(t,-6), t), sets7 = ds7.flatMap(puDay);
+  const full7 = ds7.filter(d=>puDay(d).length>=PU_SETS).length;
+  const avg = sets7.length ? sets7.reduce((a,v)=>a+v,0)/sets7.length : null;
+  const best = days.reduce((m,d)=>Math.max(m, ...L[d]), 0);
+  const stat = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
+  // ready to go harder: every set at the top of the range on the last 2 full days
+  const full = days.slice().reverse().filter(d=>L[d].length>=PU_SETS).slice(0,2);
+  const ready = full.length===2 && full.every(d=>L[d].slice(0,PU_SETS).every(v=>v>=PU_HI));
+  let msg;
+  if(!days.length) msg = `Log your first set. Aim for ${PU_LO}–${PU_HI} clean, slow reps.`;
+  else if(ready) msg = `⬆️ Ready to go harder: ${PU_HI}+ on every set two days running. Try feet up on a chair, or a backpack with books.`;
+  else if(n>=PU_SETS) msg = `✓ All ${PU_SETS} sets done today.`;
+  else msg = `${PU_SETS-n} set${PU_SETS-n>1 ? "s" : ""} left today. Space them a few hours apart, and stop each set when your form breaks.`;
+  // last 30 days: total reps per day; faint bar = fewer than 3 sets; dot = workout day
+  const wkDays = new Set((BD().wk||[]).map(w=>w.date));
+  let chart = "";
+  if(days.length){
+    const from = shiftDate(t,-29), ds = dRange(from, t), tot = ds.map(puSum), hi = Math.max(PU_HI*PU_SETS, ...tot);
+    const Wd = 400, H = 140, Lm = 34, top = 10, bot = 24, slot = (Wd-Lm-8)/30, bw = Math.max(3, slot*0.62);
+    const Y = v => top + (1 - v/hi)*(H-top-bot), X = i => Lm + slot*i + (slot-bw)/2;
+    chart = `<svg viewBox="0 0 ${Wd} ${H}" class="wtchart" role="img" aria-label="Push-ups over the last 30 days">`
+      + [hi, hi/2, 0].map(v=>`<line x1="${Lm}" x2="${Wd}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="grid"/><text x="${Lm-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${Math.round(v)}</text>`).join("")
+      + ds.map((d,i)=>{ const v = tot[i], c = puDay(d).length; let o = "";
+          if(v) o += `<rect x="${X(i).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(0)-Y(v)).toFixed(1)}" rx="1.5" class="pubar${c<PU_SETS ? " part" : ""}"><title>${niceDate(d)}: ${puDay(d).join(" · ")} (${v} push-ups, ${c} set${c>1?"s":""})</title></rect>`;
+          if(wkDays.has(d)) o += `<circle cx="${(X(i)+bw/2).toFixed(1)}" cy="${(Y(0)+6).toFixed(1)}" r="2.4" class="puwk"><title>${niceDate(d)}: workout</title></circle>`;
+          return o; }).join("")
+      + `<text x="${Lm}" y="${H-3}">${shortDate(from)}</text><text x="${Wd}" y="${H-3}" text-anchor="end">today</text></svg>`
+      + `<div class="ksum wtkey"><span><i class="am"></i>push-ups that day</span><span>faint = under ${PU_SETS} sets</span><span><i class="puwkkey"></i>workout day</span></div>`;
+  }
+  // recent days, like the weigh-in list
+  const first = days[0], rFrom = first && first > shiftDate(t,-9) ? first : shiftDate(t,-9);
+  const recent = first ? dRange(rFrom, t).reverse() : [];
+  $("puBody").innerHTML = `<div class="wtstats">${stat(`${n}/${PU_SETS}`, "sets today")}${stat(avg!==null ? (Math.round(avg*10)/10) : "—", "avg reps a set, 7 days")}${stat(best || "—", "best set")}</div>
+    <p class="sub" style="margin:4px 0 8px">${msg}${days.length ? ` Full days this week: <b>${full7}</b> of 7.` : ""}</p>${chart}
+    ${recent.length ? `<div class="sectlabel">Recent</div>` + recent.map(d=>{ const a = puDay(d), dl = d===t ? "Today" : shortDate(d), wk = wkDays.has(d) ? " · 🏋️ workout" : "";
+      return a.length ? `<div class="purow"><span>${dl}</span><span class="grow">${a.join(" · ")}<span class="tot"> = ${puSum(d)}${wk}</span></span><button class="x" data-act="puDel" data-id="${d}" title="Delete this day's push-ups">×</button></div>`
+        : `<div class="purow miss"><span>${dl}</span><span class="grow">${wk ? "no push-ups" + wk : "not done"}</span><span></span></div>`; }).join("") : ""}`;
+}
+$("puForm").addEventListener("submit", e=>{
+  e.preventDefault(); const f = e.target.elements, t = today();
+  const v = parseInt(f.reps.value || f.reps.placeholder, 10);
+  if(!(v>=1 && v<=200)){ toast("Type how many push-ups you did."); return; }
+  const L = PU(), a = L[t] || (L[t] = []); a.push(v);
+  f.reps.value = ""; addLog(`Push-ups set ${a.length}: ${v}`); save(); renderAll();
+  toast(a.length===PU_SETS ? `💪 Set ${a.length}: ${v}. All ${PU_SETS} sets done today!` : `💪 Set ${a.length}: ${v} push-ups saved.`);
+});
 function renderNutri(){
   const t = today();
   const hit = S.nutri.filter(n=>nCount(n,t)>=n.target).length;
@@ -4494,7 +4583,7 @@ function lrTabApply(){
 const lrTabGo = t => { S.lrTab = t; save(); lrTabApply(); };
 function renderAll(){
   TT = timeTotals();
-  renderHeader(); renderRoutines(); renderNutri(); renderWeight(); renderBody(); calTgtLabel(); renderCareTop();
+  renderHeader(); renderRoutines(); renderNutri(); renderWeight(); renderBody(); renderPushups(); calTgtLabel(); renderCareTop();
   renderBrain(); renderTime(); renderPut(); renderProgress(); renderReview(); renderLog();
   applyTheme(); renderDash(); renderAlarm(); renderSetTabs(); renderYou(); lrTabApply();
 }
@@ -4716,6 +4805,8 @@ document.addEventListener("click", e=>{
       save(); renderAll(); toast(`📏 ${m.name}: ${v} ${m.unit} saved`); break;
     }
     case "wtDel": { const L = WT().log; if(L[id] && confirm(`Delete the weigh-in for ${niceDate(id)}?`)){ delete L[id]; wtFilledFor = null; save(); renderAll(); } break; }
+    case "puUndo": { const L = PU(), t = today(), a = L[t]; if(a && a.length){ const v = a.pop(); if(!a.length) delete L[t]; save(); renderAll(); toast(`↶ Removed a set of ${v}.`); } break; }
+    case "puDel": { const L = PU(); if(L[id] && confirm(`Delete the push-ups from ${niceDate(id)}?`)){ delete L[id]; save(); renderAll(); } break; }
     case "wkDel": { const B = BD(), w = (B.wk||[]).find(x=>x.id===id); if(w && confirm(`Delete the workout from ${niceDate(w.date)}?`)){ B.wk = B.wk.filter(x=>x!==w); save(); renderAll(); } break; }
     case "protSave": { const v = Math.round(+$("protGoal").value); if(!(v>=30 && v<=300)){ toast("Pick a goal between 30 and 300 g."); break; } BD().protein = v; save(); renderAll(); toast(`🥚 Protein goal: ${v} g a day`); break; }
     case "fcPaste": fcPasteIn(); break;
