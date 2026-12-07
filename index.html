@@ -123,6 +123,27 @@ details summary{cursor:pointer;color:var(--muted);margin-top:8px}
 .rtile.done{background:transparent;border-style:dashed;opacity:.5}
 .rtile.done .rn{text-decoration:line-through;text-decoration-color:var(--muted)}
 .rtile .rck{flex:none;color:var(--accent);font-weight:800}
+/* dashboard lights: red = not logged yet, amber = started, green = done */
+.dlights{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.dlights .lhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:13.5px}
+.dlights .lhead small{color:var(--muted);font-size:12px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px}
+.lchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:5px 11px 5px 9px;font:inherit;font-size:12.5px;cursor:pointer;transition:border-color .15s,opacity .15s,transform .1s}
+.lchip:hover{border-color:var(--accent)}
+.lchip:active{transform:scale(.96)}
+.lchip .ld{width:9px;height:9px;border-radius:50%;flex:none;background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 20%,transparent)}
+.lchip.amb .ld{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 20%,transparent)}
+.lchip.grn{opacity:.55}
+.lchip.grn .ld{background:var(--good);box-shadow:none}
+.lchip small{color:var(--muted);font-size:11px}
+.lwt{display:flex;gap:6px;align-items:center;margin-top:8px}
+.lwt input{width:90px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;box-sizing:border-box}
+.calavg{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.calavg .avgok{color:var(--good);font-weight:600}
+.calavg .avgoff{color:var(--warn);font-weight:600}
+.calband{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.calband input{width:80px}
+@media (max-width:700px){ .lchip{font-size:14px;padding:8px 13px 8px 11px} .lchip .ld{width:10px;height:10px} }
 .rclear{margin:2px 0 12px;font-size:14px;color:var(--muted)}
 .dnutri:not(:empty){margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
 /* ---- tidy-up: shared bits ---- */
@@ -959,6 +980,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <button class="btn" data-act="dashEdit" id="dashEditBtn">✏️ Edit layout</button>
   </div>
   <div id="dReview"></div>
+  <div class="dlights" id="dLights">
+    <div class="lhead" id="dLightsHead"></div>
+    <div class="lchips" id="dLightsChips"></div>
+    <form id="dWtForm" class="lwt" hidden>
+      <input name="am" type="number" step="0.1" min="40" max="700" inputmode="decimal" placeholder="lb" aria-label="This morning's weight in lb">
+      <button class="btn sm primary">Save weight</button>
+      <button type="button" class="btn sm" data-act="lightWt">Cancel</button>
+    </form>
+  </div>
   <div id="dQuick"></div>
   <div class="dash">
     <div class="panel core" data-pid="time">
@@ -1109,10 +1139,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
       <select id="calMode" style="flex:0 1 230px" aria-label="Kind of target">
         <option value="max">Stay under it (a limit)</option>
         <option value="min">Reach it (a minimum)</option>
+        <option value="range">Stay in a range (± a margin)</option>
       </select>
+      <label class="calband" id="calBandL" hidden>±<input type="number" id="calBand" min="25" max="1000" step="25" placeholder="100" aria-label="Margin above and below the target"></label>
       <button class="btn primary" data-act="calSetTarget">Save target</button>
     </div>
-    <small class="sub">This decides which days turn green: under the target, or at least the target.</small>
+    <small class="sub">This decides which days turn green: under the target, at least the target, or within the margin around it (2,300 ± 100 means 2,200–2,400).</small>
     <details class="calest">
       <summary>Help me estimate it</summary>
       <p class="sub">Uses the Mifflin–St Jeor formula, a common estimate of how much you burn in a day. It's a starting point, not medical advice. Adjust after a couple of weeks based on what actually happens.</p>
@@ -1704,7 +1736,7 @@ function CAT_SEED(){
     C("🎮","Fun on purpose","life","#e3a92b","mental")
   ];
 }
-const DATA_V = 34;
+const DATA_V = 35;
 function defaults(){
   return {
     v:DATA_V, totalXp:0, maxLevel:1, best:0,
@@ -1733,7 +1765,7 @@ function defaults(){
       {id:uid(),name:"Water",icon:"💧",target:8,unit:"glasses"}
     ],
     nlog:{}, nbonus:{}, food:{},
-    cal:{target:2000, est:null, mode:"min"}, myFoods:[], calLogged:{},
+    cal:{target:2000, est:null, mode:"min", band:100}, myFoods:[], calLogged:{},
     hurdles:PUT_SEED(), qol:[],
     learn:{skills:[], log:[], summary:null}, areaXp:{}, act:{}, well:{}, wellBonus:{}, metrics:[], mlog:{}, ach:{}, reviews:{},
     bf:[], bn:[],
@@ -2095,6 +2127,14 @@ Quiz, 8 questions, about 5 right. Strong on: airplane mode, 5G vs 4G, MDM, BYOD 
     // v34: push-ups get their own log, 3 sets a day: body.pu = {"YYYY-MM-DD":[reps, ...]}
     if(s.body && !s.body.pu) s.body.pu = {};
     s.v = 34;
+  }
+  if(s.v<35){
+    // v35: calorie targets can be a range (target ± band); the owner's "reach it" 2,350 becomes 2,300 ± 100
+    if(s.cal){
+      if(!(s.cal.band>0)) s.cal.band = 100;
+      if(s.cal.mode==="min" && s.cal.target>0){ s.cal.mode = "range"; if(s.cal.target===2350) s.cal.target = 2300; }
+    }
+    s.v = 35;
   }
   return s;
 }
@@ -2991,7 +3031,7 @@ function calInk(v, tgt){ if(v>=tgt) return "#fff"; const hu = calHue(v,tgt); ret
 const calHitC = () => calIsMin() ? CAL_PURPLE : "#22a35a";
 const calMissC = (v, tgt) => calIsMin() ? calScale(v, tgt) : "#e04848";
 const calMissSw = () => calIsMin() ? "linear-gradient(90deg,#e04848,#efc12f,#22a35a)" : "#e04848";
-const calHitW = () => calIsMin() ? "Reached" : "On target";
+const calHitW = () => calIsMin() ? "Reached" : calMode()==="range" ? "In range" : "On target";
 // inline colors for a finished day (or today once the goal is reached)
 function calDayStyle(st, v, tgt){
   if(!calIsMin() || (st!=="hit" && st!=="miss")) return "";
@@ -3004,6 +3044,12 @@ function calLeft(eaten, target){
   if(min){
     const c = left>0 ? calScale(eaten, target) : CAL_PURPLE, ink = calInk(eaten, target), txt = left>0 ? calScale(eaten, target, 38) : CAL_PURPLE;
     return left>0 ? {k:"togo", n:left, lbl:"to go", c, ink, txt} : left===0 ? {k:"ok", n:target, lbl:"goal hit ✓", c, ink, txt} : {k:"ok", n:-left, lbl:"over goal ✓", c, ink, txt};
+  }
+  if(calMode()==="range"){
+    const lo = calLo(), hi = calHi();
+    if(eaten<lo) return {k:"togo", n:lo-eaten, lbl:"to your range", c:calScale(eaten, lo), ink:calInk(eaten, lo), txt:calScale(eaten, lo, 38)};
+    if(eaten<=hi) return {k:"ok", n:hi-eaten, lbl:"room left ✓", c:"#22a35a", ink:"#fff", txt:"#22a35a"};
+    return {k:"over", n:eaten-hi, lbl:"over your range", c:"#e04848", ink:"#fff", txt:"#e04848"};
   }
   if(left<0) return {k:"over", n:-left, lbl:"over"};
   return {k: left <= target*.15 ? "low" : "ok", n:left, lbl:"left"};
@@ -3062,6 +3108,8 @@ function renderCal(){
     : `<small class="sub">Things you've logged with a name show up here for one-tap re-logging.</small>`;
   const ti = $("calTarget"); if(document.activeElement!==ti) ti.value = calTarget() || "";
   const cm = $("calMode"); if(document.activeElement!==cm) cm.value = calMode();
+  $("calBandL").hidden = cm.value!=="range";
+  const cb = $("calBand"); if(document.activeElement!==cb) cb.value = calBand();
   // last 7 days: green = hit the target, red = missed it, grey = nothing logged
   const tgt = calTarget(), days = [];
   for(let i=6;i>=0;i--) days.push(shiftDate(t,-i));
@@ -3070,15 +3118,15 @@ function renderCal(){
   $("week").innerHTML = days.map((dd,i)=>{
     const v = dayKcal(dd), [y,m,da] = dd.split("-").map(Number);
     const wd = dd===t ? "Today" : new Date(y,m-1,da).toLocaleDateString(undefined,{weekday:"short"});
-    const word = {hit:calIsMin() ? (v>tgt ? "over goal" : "goal reached") : "on target", miss: calMode()==="max" ? "over target" : "under target", open:"so far", none:"not logged"}[st[i]];
+    const word = {hit:calIsMin() ? (v>tgt ? "over goal" : "goal reached") : calMode()==="range" ? "in range" : "on target", miss: calMode()==="max" ? "over target" : calMode()==="range" ? (v>calHi() ? "over range" : "under range") : "under target", open:"so far", none:"not logged"}[st[i]];
     return `<button type="button" class="cday ${st[i]} ${dd===d?"sel":""} ${dd===t?"today":""}" style="${calDayStyle(st[i], v, tgt)}" data-act="calDay" data-d="${dd}" title="${niceDate(dd)}: ${v?fmtK(v)+" kcal, ":""}${word}"><small>${wd}</small><b>${v?fmtK(v):"–"}</b></button>`;
   }).join("");
   const seg = (n,c) => n ? `<i style="width:${n/7*100}%;background:${c}"></i>` : "";
   $("calWeekBar").innerHTML = tgt ? `<div class="kbar">${seg(cnt.hit,calHitC())}${seg(cnt.miss,calMissSw())}</div>
-    <div class="ksum"><span><i style="background:${calHitC()}"></i>${calHitW()} <b>${cnt.hit}</b></span><span><i style="background:${calMissSw()}"></i>${calMode()==="max"?"Over":"Under"} <b>${cnt.miss}</b></span>${cnt.none?`<span><i style="background:var(--panel2);border:1px solid var(--line)"></i>Not logged <b>${cnt.none}</b></span>`:""}</div>` : "";
+    <div class="ksum"><span><i style="background:${calHitC()}"></i>${calHitW()} <b>${cnt.hit}</b></span><span><i style="background:${calMissSw()}"></i>${calMissW()} <b>${cnt.miss}</b></span>${cnt.none?`<span><i style="background:var(--panel2);border:1px solid var(--line)"></i>Not logged <b>${cnt.none}</b></span>`:""}</div>` : "";
   const logged = days.map(dayKcal).filter(v=>v>0), avg = logged.length ? logged.reduce((a,b)=>a+b,0)/logged.length : 0;
   $("calWeekSub").textContent = !tgt ? "Set a daily target below and each day gets a color for how close you came."
-    : logged.length ? `Average ${fmtK(avg)} kcal on logged days (target ${fmtK(tgt)}, ${calMode()==="max"?"stay under":"reach at least"}). Tap a day to see it. Days you skip just stay grey, no penalty.`
+    : logged.length ? `Average ${fmtK(avg)} kcal on logged days (target ${fmtK(tgt)}, ${calModeTxt()}). Tap a day to see it. Days you skip just stay grey, no penalty.`
     : "Nothing logged this week yet. Days you skip just stay grey, no penalty.";
   renderCalYear();
 }
@@ -3087,7 +3135,7 @@ function renderCalYear(){
   if(!$("calYearBox").open) return;
   const t = today(), ty = +t.slice(0,4); if(!calYear || calYear>ty) calYear = ty;
   $("calYearLbl").textContent = calYear;
-  const tgt = calTarget(), word = calMode()==="max" ? "Over" : "Under";
+  const tgt = calTarget(), word = calMissW();
   const cnt = {hit:0, miss:0, open:0, none:0}; let tot = 0, n = 0, html = "";
   for(let m=0;m<12;m++){
     const first = new Date(calYear,m,1), dim = new Date(calYear,m+1,0).getDate(), off = (first.getDay()+6)%7;
@@ -3109,10 +3157,19 @@ function renderCalYear(){
     ? `<span><i style="background:${calHitC()}"></i>${calHitW()} <b>${cnt.hit}</b></span><span><i style="background:${calMissSw()}"></i>${word} <b>${cnt.miss}</b></span><span><i style="background:var(--panel2);border:1px solid var(--line)"></i>Not logged</span>`
     : `<span><i style="background:color-mix(in srgb,var(--accent) 45%,var(--panel2))"></i>Logged</span><span>Set a target below to color each day by how close you came.</span>`;
 }
-function calMode(){ return S.cal && S.cal.mode==="max" ? "max" : "min"; }
+function calMode(){ const m = S.cal && S.cal.mode; return m==="max" || m==="range" ? m : "min"; }
+// range targets: the target ± a margin
+const calBand = () => (S.cal && S.cal.band>0) ? S.cal.band : 100;
+const calLo = () => calTarget() - calBand(), calHi = () => calTarget() + calBand();
+const calModeTxt = () => calMode()==="max" ? "stay under" : calMode()==="range" ? `aim for ${fmtK(calLo())}–${fmtK(calHi())}` : "reach at least";
+const calMissW = () => calMode()==="max" ? "Over" : calMode()==="range" ? "Outside range" : "Under";
 function calDayState(dd){
   const v = dayKcal(dd), tgt = calTarget();
   if(!dayFood(dd).length || !tgt) return "none";
+  if(calMode()==="range"){
+    if(v>=calLo() && v<=calHi()) return "hit";
+    return v<calLo() && dd===today() ? "open" : "miss";
+  }
   const ok = calMode()==="max" ? v<=tgt : v>=tgt;
   if(ok) return "hit";
   return dd===today() && calMode()==="min" ? "open" : "miss";
@@ -3835,7 +3892,7 @@ function qolGuess(t){
 
 function calTgtLabel(){
   const t = S.cal && S.cal.target;
-  $("calTgtSum").textContent = t ? `🎯 Daily target: ${fmtK(t)} kcal (${S.cal.mode==="min" ? "reach it" : "stay under"})` : "🎯 Set a daily calorie target";
+  $("calTgtSum").textContent = t ? `🎯 Daily target: ${fmtK(t)} kcal (${calMode()==="min" ? "reach it" : calModeTxt()})` : "🎯 Set a daily calorie target";
 }
 /* ---------- care overview + focus ---------- */
 const CARE_F = {nutrition:"🍽️ Food", routines:"🧼 Routines"};
@@ -3857,7 +3914,8 @@ function rPart(list, d){
 }
 function nutPart(d){
   const parts = [], e = dayKcal(d), tg = calTarget(), logged = dayFood(d).length>0;
-  if(tg) parts.push(!logged ? 0 : calMode()==="max" ? (e<=tg ? 1 : Math.max(0, 1-(e-tg)/(tg*.3))) : (e>=tg ? 1 : Math.max(0, 1-(tg-e)/(tg*.3))));
+  if(tg && calMode()==="range") parts.push(!logged ? 0 : e>=calLo() && e<=calHi() ? 1 : Math.max(0, 1-Math.min(Math.abs(e-calLo()), Math.abs(e-calHi()))/(tg*.3)));
+  else if(tg) parts.push(!logged ? 0 : calMode()==="max" ? (e<=tg ? 1 : Math.max(0, 1-(e-tg)/(tg*.3))) : (e>=tg ? 1 : Math.max(0, 1-(tg-e)/(tg*.3))));
   else parts.push(logged ? 1 : 0);
   if(S.nutri.length) parts.push(S.nutri.reduce((a,n)=>a+Math.min(1, nCount(n,d)/n.target), 0)/S.nutri.length);
   return parts.reduce((a,b)=>a+b,0)/parts.length;
@@ -4362,7 +4420,7 @@ function stCalChart(B){
     for(const v of [10,20,30]) s += `<line x1="${L}" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--line);stroke-dasharray:3 4"/><text x="${L-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${v}d</text>`;
     rows.forEach((o,i)=>{ const x = (X(i)-bw/2).toFixed(1); let y0 = H-Bt;
       const seg = (v,c,lbl) => { if(!v) return ""; const h = v/max*(H-Bt-top); y0 -= h; return `<rect x="${x}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" style="fill:${c}"><title>${esc(B[i].tip)}: ${v} day${v===1?"":"s"} ${lbl}</title></rect>`; };
-      s += tgt ? seg(o.hit,calHitC(),calIsMin() ? "reached" : "on target") + seg(o.miss,calMissC(o.miss ? o.sum/o.miss : 0, tgt), calMode()==="max" ? "over target" : "under target") : seg(o.logged,"var(--accent)","logged"); });
+      s += tgt ? seg(o.hit,calHitC(),calIsMin() ? "reached" : calMode()==="range" ? "in range" : "on target") + seg(o.miss,calMissC(o.miss ? o.sum/o.miss : 0, tgt), calMode()==="max" ? "over target" : calMode()==="range" ? "outside range" : "under target") : seg(o.logged,"var(--accent)","logged"); });
   }
   return s + stAxis(B, X, H) + `</svg>`;
 }
@@ -4384,7 +4442,7 @@ function renderStats(){
   $("stTimeSum").textContent = C.tracked ? `${fmtH(C.tracked)} tracked` : "";
   $("stTime").innerHTML = stTimeChart(B) + (C.tracked ? `<div class="ksum" style="margin-top:6px">${RKEYS.filter(k=>C.k[k]).map(k=>`<span><i style="background:${RATE[k].c}"></i>${RATE[k].nm} <b>${fmtH(C.k[k])}</b></span>`).join("")}</div>` : "");
   $("stCalSum").textContent = C.calLogged ? `avg ${fmtK(C.kcal/C.calLogged)} kcal` : "";
-  $("stCal").innerHTML = stCalChart(B) + (C.calLogged ? `<div class="ksum" style="margin-top:6px">${tgt ? `<span><i style="background:${calHitC()}"></i>${calHitW()} <b>${C.calHit}</b></span><span><i style="background:${calMissSw()}"></i>${calMode()==="max"?"Over":"Under"} <b>${C.calLogged-C.calHit}</b></span>` : ""}<span>Logged <b>${C.calLogged}</b> of ${C.days} days</span></div>` : "");
+  $("stCal").innerHTML = stCalChart(B) + (C.calLogged ? `<div class="ksum" style="margin-top:6px">${tgt ? `<span><i style="background:${calHitC()}"></i>${calHitW()} <b>${C.calHit}</b></span><span><i style="background:${calMissSw()}"></i>${calMissW()} <b>${C.calLogged-C.calHit}</b></span>` : ""}<span>Logged <b>${C.calLogged}</b> of ${C.days} days</span></div>` : "");
   // all-time numbers
   const L = levelInfo(S.totalXp), doneAll = S.hurdles.filter(h=>h.done).length;
   const all = [["🔥","Streak", `${liveStreak()}`, `best ${S.best} · ${activeDays()} active days in total`],
@@ -4503,6 +4561,66 @@ function renderHeader(){
 function renderLog(){
   $("log").innerHTML = S.log.filter(l=>!/^⬆️ Reached level|^🏅 Achievement/.test(l.text)).map(l=>{ const d = new Date(l.t); return `<div><small>${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small> · ${esc(l.text.replace(/\s*\+\d+ XP\b/g,""))}</div>`; }).join("");
 }
+// average of the last 7 full days with food logged (today is left out, it isn't over yet)
+// Lights: every daily thing in one row. Red = not logged yet, amber = started, green = done.
+let lightWtOpen = false;
+function renderLights(){
+  const t = today(), L = [];
+  const add = (st, ic, nm, sub, attrs, tip) => L.push({st, html:`<button type="button" class="lchip ${st==="g" ? "grn" : st==="a" ? "amb" : ""}" ${attrs} title="${esc(tip)}"><i class="ld"></i>${ic} ${esc(nm)}${sub ? ` <small>${esc(sub)}</small>` : ""}</button>`});
+  // calories
+  { const logged = dayFood(t).length>0, e = dayKcal(t), tg = calTarget(), st = !logged ? "r" : !tg ? "g" : {hit:"g", open:"a", miss:"r"}[calDayState(t)] || "a";
+    add(st, "🔥", "Calories", logged ? `${fmtK(e)}${tg ? (calMode()==="range" ? ` / ${fmtK(calLo())}–${fmtK(calHi())}` : ` / ${fmtK(tg)}`) : ""}` : "not logged", `data-act="lightCal"`,
+      st==="r" && logged ? "Over your calorie range today" : "Log food"); }
+  // weigh-in (takes the place of the Weigh in routine)
+  { const w = (WT().log[t] || {}).am;
+    add(typeof w==="number" ? "g" : "r", "⚖️", "Weigh in", typeof w==="number" ? `${wtF(w)} lb` : "", `data-act="lightWt"`, typeof w==="number" ? "Weighed in today. Tap to change it" : "Tap to type this morning's weight"); }
+  // push-ups: one tap logs a set with the same reps as last time
+  { const n = puDay(t).length;
+    add(n>=PU_SETS ? "g" : n ? "a" : "r", "💪", "Push-ups", `${n}/${PU_SETS}`, n>=PU_SETS ? `data-act="goto" data-tab="body"` : `data-act="lightPu"`,
+      n>=PU_SETS ? "All sets done. Tap to open Body" : `Tap to log set ${n+1} (${$("puForm").elements.reps.placeholder} reps, same as last time). Change reps in Body`); }
+  // workout, only on days it's due or done
+  { const all = wkSorted(), last = all[0], next = last ? shiftDate(last.date, BD().every||3) : t;
+    if(last && last.date===t) add("g", "🏋️", "Workout", "done", `data-act="goto" data-tab="body"`, "Workout done today");
+    else if(next<=t) add("r", "🏋️", "Workout", "due", `data-act="goto" data-tab="body"`, "Workout due today. Tap to open Body"); }
+  // protein
+  { const goal = BD().protein||100, p = dayProtein(t);
+    add(p>=goal ? "g" : p ? "a" : "r", "🍗", "Protein", `${p}/${goal} g`, `data-act="careGo" data-f="nutrition"`, "Protein comes from the food you log"); }
+  // water and other counters
+  S.nutri.forEach(n=>{ const c = nCount(n,t);
+    add(c>=n.target ? "g" : c ? "a" : "r", esc(n.icon), n.name, `${c}/${n.target}`, `data-act="nPlus" data-id="${n.id}"`, `Tap for +1 ${n.name}`); });
+  // routines due today (daily ones always; others when due or done today)
+  const wr = wtWeighRoutine();
+  S.routines.forEach(r=>{ if(r===wr) return;
+    const c = rCount(r,t);
+    if(isDaily(r)){ const full = c>=r.times;
+      add(full ? "g" : c ? "a" : "r", esc(r.icon), r.name, r.times>1 ? `${c}/${r.times}` : "", `data-act="${full ? "rUndo" : "rDo"}" data-id="${r.id}"`, full ? "Done. Tap to undo" : "Tap when done"); return; }
+    const st = rState(r);
+    if(c>0) add("g", esc(r.icon), r.name, "", `data-act="rUndo" data-id="${r.id}"`, "Done. Tap to undo");
+    else if(st.k!=="ok") add("r", esc(r.icon), r.name, st.k==="over" ? "overdue" : "due", `data-act="rDo" data-id="${r.id}"`, "Tap when done");
+  });
+  // flashcards due
+  { const fd = fcDue().length; if(fd) add("r", "🃏", "Cards", `${fd} due`, `data-act="goto" data-tab="${isPhone() ? "cards" : "brain"}"`, "Tap to study"); }
+  const cnt = {r:0, a:0, g:0};
+  L.forEach(x=>cnt[x.st]++);
+  // fixed order (no re-sorting), so a chip never jumps under your finger; done ones just fade
+  $("dLightsHead").innerHTML = `<b>🚦 Today</b><small>${cnt.r || cnt.a ? `${cnt.r ? `${cnt.r} red` : ""}${cnt.r && cnt.a ? " · " : ""}${cnt.a ? `${cnt.a} started` : ""} · ${cnt.g} done` : "✨ All green"} · tap one to log it</small>`;
+  $("dLightsChips").innerHTML = L.map(x=>x.html).join("");
+  const f = $("dWtForm"); f.hidden = !lightWtOpen;
+}
+$("dWtForm").addEventListener("submit", e=>{
+  e.preventDefault(); const v = e.target.elements.am.value.trim(); if(!v){ toast("Type your weight first."); return; }
+  const wf = $("wtForm").elements; wf.date.value = today(); wtFilledFor = today(); wf.am.value = v;
+  lightWtOpen = false; e.target.elements.am.value = ""; $("wtForm").requestSubmit();
+});
+function calAvgHtml(){
+  const ds = dRange(shiftDate(today(),-7), shiftDate(today(),-1)).filter(d=>dayFood(d).length);
+  if(!ds.length) return "";
+  const avg = ds.reduce((a,d)=>a+dayKcal(d),0)/ds.length, tg = calTarget();
+  let tag = "";
+  if(tg){ const ok = calMode()==="range" ? avg>=calLo() && avg<=calHi() : calMode()==="max" ? avg<=tg : avg>=tg;
+    tag = ok ? ` <span class="avgok">✓ ${calMode()==="range" ? "in range" : "on target"}</span>` : calMode()==="range" ? ` <span class="avgoff">${avg>calHi() ? "above" : "below"} your range</span>` : ""; }
+  return `<small class="calavg">7-day average: <b>${fmtK(avg)}</b> kcal${tg && calMode()==="range" ? ` (range ${fmtK(calLo())}–${fmtK(calHi())})` : ""}${tag}${ds.length<7 ? ` · ${ds.length} day${ds.length>1?"s":""} logged` : ""}</small>`;
+}
 function renderDash(){
   const t = today(), h = new Date().getHours();
   $("dGreet").textContent = h<5 ? "Late night ✦" : h<12 ? "Good morning ☀️" : h<18 ? "Good afternoon 🌤️" : "Good evening 🌙";
@@ -4531,7 +4649,7 @@ function renderDash(){
     || "";
   { const e = dayKcal(t), tg = calTarget();
     $("dCal").innerHTML = `<div class="dcal" data-act="goto" data-tab="care" style="cursor:pointer" title="Open the calorie log">
-      <div class="mini" style="border:0"><span>🔥</span><div class="grow"><b>${fmtK(e)}</b> ${tg?`/ ${fmtK(tg)} kcal eaten`:"kcal"}</div>${calLeftHtml(e, tg)}</div>${bar(e,tg)}</div>`; }
+      <div class="mini" style="border:0"><span>🔥</span><div class="grow"><b>${fmtK(e)}</b> ${tg?`/ ${fmtK(tg)} kcal eaten`:"kcal"}</div>${calLeftHtml(e, tg)}</div>${bar(e,tg)}${calAvgHtml()}</div>`; }
   $("dBrush").innerHTML = legendHtml();
   $("dDay").innerHTML = dayGrid(t);
   $("dSum").innerHTML = sumHtml(t) + dayHintHtml(t);
@@ -4542,7 +4660,7 @@ function renderDash(){
   { const l = putAwake();
     $("dTodo").innerHTML = l.length ? l.slice(0,6).map(x=>`<div class="mini"><span>${esc(x.icon||PUT_KIND[x.kind]||"🪨")}</span><div class="grow">${esc(x.text)}${x.step ? `<small style="display:block;color:var(--muted)">👉 ${esc(x.step)}</small>` : ""}</div><button class="btn sm primary" data-act="putDone" data-id="${x.id}">Done</button></div>`).join("") + (l.length>6 ? `<small class="sub">+${l.length-6} more</small>` : "")
       : `<p class="sub" style="margin:0">✨ Nothing on your list.</p>`; }
-  renderDashWeight(); applyDash();
+  renderDashWeight(); renderLights(); applyDash();
   { const L = sbLast(), b = blkOf(L.d, L.i), when = `${blockLabel(L.i)}–${endLabel(L.i)}`, fd = fcDue().length;
     $("dQuick").innerHTML = `<button class="qbtn${b ? "" : " go"}" data-act="fillLast"><span class="qi">${b ? "✅" : "⏳"}</span>
         <div class="grow"><b>${b ? "Last half-hour filled in" : "Fill in the last half-hour"}</b><small>${when}${b ? ` · ${esc(b.s || RATE[b.r].nm)}` : ""}</small></div><span class="qa">›</span></button>`
@@ -4685,6 +4803,11 @@ document.addEventListener("click", e=>{
   const id = b.dataset.id;
   switch(b.dataset.act){
     case "goto": showTab(b.dataset.tab); window.scrollTo(0,0); break;
+    case "lightCal": { if(dashLay().hide.includes("food")){ S.careFocus = "nutrition"; save(); showTab("care"); careApply(); window.scrollTo(0,0); break; }
+      const k = $("dCalForm").elements.kcal; k.scrollIntoView({block:"center", behavior:"smooth"}); k.focus({preventScroll:true}); break; }
+    case "lightWt": { lightWtOpen = !lightWtOpen; const f = $("dWtForm"); f.hidden = !lightWtOpen;
+      if(lightWtOpen){ const w = (WT().log[today()] || {}).am; f.elements.am.value = typeof w==="number" ? w : ""; f.elements.am.focus(); } break; }
+    case "lightPu": { const f = $("puForm"); f.elements.reps.value = ""; f.requestSubmit(); break; }
     case "tdClose": $("todoDlg").close(); break;
     case "fillLast": { const L = sbLast(); openBlk(L.d, L.i, L.i, false); break; }
     case "widget": setWidget(!S.widget); break;
@@ -4794,7 +4917,9 @@ document.addEventListener("click", e=>{
     case "calSetTarget": {
       const v = Math.round(+$("calTarget").value);
       if(!(v>=800 && v<=6000)){ toast("Pick a target between 800 and 6000."); break; }
-      S.cal.target = v; S.cal.mode = $("calMode").value==="min" ? "min" : "max"; toast(`🎯 Target set to ${fmtK(v)} kcal`); save(); renderAll(); break; }
+      S.cal.target = v; S.cal.mode = ["min","max","range"].includes($("calMode").value) ? $("calMode").value : "max";
+      if(S.cal.mode==="range"){ const bd = Math.round(+$("calBand").value); if(bd>=25 && bd<=1000) S.cal.band = bd; }
+      toast(`🎯 Target set to ${fmtK(v)} kcal`); save(); renderAll(); break; }
     case "calUseEst": { S.cal.target = +b.dataset.k; $("calTarget").value = S.cal.target; toast(`🎯 Target set to ${fmtK(S.cal.target)} kcal`); save(); renderAll(); break; }
     case "saveReview": saveReview(); break;
     case "mLog": {
@@ -4957,7 +5082,8 @@ $("calForm").addEventListener("submit", e=>{
 $("calMeal").addEventListener("change", e=>{ e.target.dataset.touched = "1"; });
 $("cdYearBox").addEventListener("toggle", renderCareYear);
 $("calYearBox").addEventListener("toggle", renderCalYear);
-$("calMode").addEventListener("change", e=>{ S.cal.mode = e.target.value==="min" ? "min" : "max"; save(); renderAll(); });
+$("calMode").addEventListener("change", e=>{ S.cal.mode = ["min","max","range"].includes(e.target.value) ? e.target.value : "max"; save(); renderAll(); });
+$("calBand").addEventListener("change", e=>{ const bd = Math.round(+e.target.value); if(bd>=25 && bd<=1000){ S.cal.band = bd; save(); renderAll(); } });
 $("putForm").addEventListener("submit", e=>{
   e.preventDefault(); const f = e.target.elements, text = f.text.value.trim(); if(!text) return;
   let link = f.link.value.trim();
