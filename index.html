@@ -553,7 +553,8 @@ body.nagfix{padding-bottom:190px}
 .estres{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel2)}
 .dcal{margin-bottom:6px}
 .dcal .calbar{height:10px}
-.dcalform{display:flex;gap:6px;margin-top:6px}
+.dcalform{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dcalform .dcalwhat{flex:1 1 100%}
 .dcalform input{flex:1 1 80px;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
 
 /* growth / progress */
@@ -1008,8 +1009,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
       <div id="dCal"></div>
       <form id="dCalForm" class="dcalform">
         <input name="kcal" type="number" min="0" max="9999" placeholder="kcal" required aria-label="Calories">
-        <input name="text" placeholder="what (optional)" maxlength="100" aria-label="Food">
+        <input name="p" type="number" min="0" max="500" inputmode="numeric" placeholder="protein g" aria-label="Protein in grams (optional)">
         <button class="btn sm primary">Log</button>
+        <input name="text" class="dcalwhat" placeholder="what (optional)" maxlength="100" aria-label="Food">
       </form>
       <div id="dNutri" class="dnutri"></div>
     </div>
@@ -4649,7 +4651,7 @@ function renderDash(){
     || "";
   { const e = dayKcal(t), tg = calTarget();
     $("dCal").innerHTML = `<div class="dcal" data-act="goto" data-tab="care" style="cursor:pointer" title="Open the calorie log">
-      <div class="mini" style="border:0"><span>🔥</span><div class="grow"><b>${fmtK(e)}</b> ${tg?`/ ${fmtK(tg)} kcal eaten`:"kcal"}</div>${calLeftHtml(e, tg)}</div>${bar(e,tg)}${calAvgHtml()}</div>`; }
+      <div class="mini" style="border:0"><span>🔥</span><div class="grow"><b>${fmtK(e)}</b> ${tg?`/ ${fmtK(tg)} kcal eaten`:"kcal"}</div>${calLeftHtml(e, tg)}</div>${bar(e,tg)}<small class="calavg">🍗 Protein today: <b>${dayProtein(t)}</b> / ${BD().protein||100} g${dayProtein(t)>=(BD().protein||100) ? ` <span class="avgok">✓</span>` : ""}</small>${calAvgHtml()}</div>`; }
   $("dBrush").innerHTML = legendHtml();
   $("dDay").innerHTML = dayGrid(t);
   $("dSum").innerHTML = sumHtml(t) + dayHintHtml(t);
@@ -5107,8 +5109,8 @@ document.addEventListener("change", e=>{
 });
 $("dCalForm").addEventListener("submit", e=>{
   e.preventDefault(); const f = e.target.elements;
-  if(!calLog(today(), mealNow(), f.text.value, f.kcal.value)) return;
-  toast(`Logged ${fmtK(+f.kcal.value)} kcal`); f.kcal.value = ""; f.text.value = ""; save(); renderAll();
+  if(!calLog(today(), mealNow(), f.text.value, f.kcal.value, f.p.value)) return;
+  toast(`Logged ${fmtK(+f.kcal.value)} kcal${+f.p.value>0 ? ` · ${Math.round(+f.p.value)} g protein` : ""}`); f.kcal.value = ""; f.p.value = ""; f.text.value = ""; save(); renderAll();
 });
 $("estForm").addEventListener("submit", e=>{ e.preventDefault(); calEstimate(e.target.elements); });
 $("estForm").elements.hu.addEventListener("change", e=>{ const f = $("estForm").elements; f.h2.style.display = e.target.value==="cm" ? "none" : ""; f.h1.placeholder = e.target.value==="cm" ? "cm" : "ft"; });
