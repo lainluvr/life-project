@@ -4604,9 +4604,10 @@ function renderLights(){
   { const fd = fcDue().length; if(fd) add("r", "🃏", "Cards", `${fd} due`, `data-act="goto" data-tab="${isPhone() ? "cards" : "brain"}"`, "Tap to study"); }
   const cnt = {r:0, a:0, g:0};
   L.forEach(x=>cnt[x.st]++);
-  // fixed order (no re-sorting), so a chip never jumps under your finger; done ones just fade
-  $("dLightsHead").innerHTML = `<b>🚦 Today</b><small>${cnt.r || cnt.a ? `${cnt.r ? `${cnt.r} red` : ""}${cnt.r && cnt.a ? " · " : ""}${cnt.a ? `${cnt.a} started` : ""} · ${cnt.g} done` : "✨ All green"} · tap one to log it</small>`;
-  $("dLightsChips").innerHTML = L.map(x=>x.html).join("");
+  // red ones first, then started ones; green ones leave the row (the Routines panel still has undo)
+  const left = L.filter(x=>x.st==="r").concat(L.filter(x=>x.st==="a"));
+  $("dLightsHead").innerHTML = `<b>🚦 Today</b><small>${left.length ? `${cnt.r ? `${cnt.r} red` : ""}${cnt.r && cnt.a ? " · " : ""}${cnt.a ? `${cnt.a} started` : ""} · ${cnt.g} done · tap one to log it` : `✨ All green: ${cnt.g} done`}</small>`;
+  $("dLightsChips").innerHTML = left.length ? left.map(x=>x.html).join("") : `<p class="sub" style="margin:0">Everything for today is logged.</p>`;
   const f = $("dWtForm"); f.hidden = !lightWtOpen;
 }
 $("dWtForm").addEventListener("submit", e=>{
