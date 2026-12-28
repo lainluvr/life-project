@@ -1511,7 +1511,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <h2>💵 Earnings</h2>
     <form id="monForm" class="row" style="align-items:flex-end">
       <input name="m" type="number" inputmode="decimal" min="0" max="1440" step="any" placeholder="minutes" aria-label="Minutes spent">
-      <input name="a" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="amount" aria-label="Amount earned" required>
+      <input name="a" type="text" inputmode="decimal" maxlength="12" placeholder="amount" aria-label="Amount earned" required>
       <select name="c" aria-label="Currency" style="flex:0 1 80px"><option value="$">$</option><option value="£">£</option></select>
       <input name="n" type="text" maxlength="100" placeholder="note (optional)" aria-label="Note">
       <input name="d" type="date" aria-label="Date" required>
@@ -1535,7 +1535,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   </div>
   <div class="card">
     <h2>📋 Paste from the spreadsheet</h2>
-    <p class="sub">Select the rows in Google Sheets, copy, and paste them here. Works with <b>Tracker</b> (date, minutes, amount, notes) and <b>Legacy</b> (date, amount). Rows already here are skipped, so pasting twice is safe. Don't paste the All Time tab: it's the same money added up.</p>
+    <p class="sub">Select the rows in Google Sheets, copy, and paste them here. Works with <b>Tracker</b> (date, minutes, amount, notes) and <b>Legacy</b> (date, amount). Amounts with a £ sign are turned into dollars. Rows already here are skipped, so pasting twice is safe. Don't paste the All Time tab: it's the same money added up.</p>
     <form id="monPaste"><textarea name="t" rows="4" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text)" aria-label="Rows from the spreadsheet"></textarea><button class="btn primary" style="margin-top:8px">Add these rows</button></form>
   </div>
 </section>
@@ -4761,7 +4761,10 @@ let monAll = false, monDay = ""; const monOpen = new Set();
 // pay per hour only counts entries that have minutes
 function monSum(L){ const t = L.filter(x=>x.m>0), m = t.reduce((a,x)=>a+x.m, 0); return {a:L.reduce((a,x)=>a+x.a, 0), m, hr:m ? t.reduce((a,x)=>a+x.a, 0)/m*60 : null}; }
 const monMin = m => m ? (m>=60 ? `${Math.floor(m/60)}h ${Math.round(m%60)}m` : `${Math.round(m*10)/10} min`) : "—";
-function monNum(s){ s = String(s==null ? "" : s).replace(/[$£,\s]/g,""); return s!=="" && isFinite(s) && +s>=0 ? +s : null; }
+function monNum(s){ s = String(s==null ? "" : s).replace(/usd|gbp|[$£,\s]/gi,""); return s!=="" && isFinite(s) && +s>=0 ? +s : null; }
+// an amount marked £ becomes dollars at the saved rate, and keeps its pounds in g
+const monGb = s => /£|gbp/i.test(String(s||""));
+const monAmt = (v, gb) => gb ? {a:Math.round(v*MON().rate*100)/100, g:v} : {a:v};
 function monDate(s){
   s = s.trim(); let m, y, mo, d;
   if((m = s.match(/^(\d{4})-(\d\d?)-(\d\d?)$/))) [y, mo, d] = [+m[1], +m[2], +m[3]];
@@ -4779,7 +4782,7 @@ function monParse(txt){
     let c = line.split("\t");
     if(c.length<2){ const m = line.trim().match(/^([a-z]{3,9}\.? \d\d?(?:, \d{4})?|[\d\/-]+)\s+(\S+)(?:\s+(\S+))?(?:\s+(.*))?$/i); if(!m) return; c = m.slice(1); }
     const d = monDate(c[0]||""), x = monNum(c[1]), y = monNum(c[2]); if(!d || x===null) return;
-    out.push(y===null ? {d, m:null, a:x, n:""} : {d, m:x, a:y, n:String(c[3]||"").trim().slice(0,100)});
+    out.push(y===null ? {d, m:null, ...monAmt(x, monGb(c[1])), n:""} : {d, m:x, ...monAmt(y, monGb(c[2])), n:String(c[3]||"").trim().slice(0,100)});
   });
   return out;
 }
@@ -4799,13 +4802,13 @@ function renderMoney(){
 $("monDays").addEventListener("toggle", e=>{ const d = e.target.dataset && e.target.dataset.d; if(d) e.target.open ? monOpen.add(d) : monOpen.delete(d); }, true);
 $("monForm").addEventListener("submit", e=>{
   e.preventDefault(); const f = e.target.elements, v = monNum(f.a.value), m = monNum(f.m.value); if(!(v>0)){ toast("Type the amount you earned."); return; }
-  const gb = f.c.value==="£", x = {id:uid(), d:f.d.value || today(), m:m || null, a:Math.round(v*(gb ? MON().rate : 1)*100)/100, n:f.n.value.trim().slice(0,100)}; if(gb) x.g = v;
+  const x = {id:uid(), d:f.d.value || today(), m:m || null, ...monAmt(Math.round(v*100)/100, f.c.value==="£" || monGb(f.a.value)), n:f.n.value.trim().slice(0,100)};
   monLog().push(x); f.m.value = f.a.value = f.n.value = ""; toast(`💵 ${usd(x.a)} added`); save(); renderAll(); f.m.focus();
 });
 $("monPaste").addEventListener("submit", e=>{
   e.preventDefault(); const f = e.target.elements, rows = monParse(f.t.value); if(!rows.length){ toast("I couldn't find any rows in that. Copy the cells from the sheet, dates included."); return; }
   // two tasks can really be identical, so skip only as many copies as are already here
-  const key = x => [x.d, x.m||0, x.a].join("|"), have = {}; monLog().forEach(x=>have[key(x)] = (have[key(x)]||0)+1);
+  const key = x => [x.d, x.m||0, x.g ? "£"+x.g : x.a].join("|"), have = {}; monLog().forEach(x=>have[key(x)] = (have[key(x)]||0)+1);
   const add = rows.filter(x=>{ const k = key(x); if(have[k]>0){ have[k]--; return false; } return true; }), s = monSum(add), skip = rows.length-add.length;
   if(!add.length){ toast("Every one of those rows is already here."); return; }
   if(!confirm(`Add ${add.length} ${add.length===1 ? "entry" : "entries"}, ${usd(s.a)} in total?${skip ? ` ${skip} already here will be skipped.` : ""}`)) return;
