@@ -425,7 +425,8 @@ body.nagfix{padding-bottom:190px}
 /* calories left: a big colored badge */
 .kleft{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:8px 16px;min-width:120px;line-height:1.1;border:2px solid;text-align:center}
 .kleft b{font-size:30px;font-variant-numeric:tabular-nums;font-weight:800}
-.kleft small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;opacity:.9}
+.kleft small{color:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.cday.hit small,.cday.miss small{color:inherit}
 .kleft.ok{background:color-mix(in srgb,#22a35a 16%,var(--panel));border-color:#22a35a;color:#1a8a4a}
 .kleft.low{background:color-mix(in srgb,#efc12f 22%,var(--panel));border-color:#d9a400;color:#9a7400}
 .kleft.over{background:color-mix(in srgb,#8b5cf6 16%,var(--panel));border-color:#8b5cf6;color:#6d3fd8}
@@ -3097,10 +3098,11 @@ function calLeft(eaten, target){
     return left>0 ? {k:"togo", n:left, lbl:"to go", c, ink, txt} : left===0 ? {k:"ok", n:target, lbl:"goal hit ✓", c, ink, txt} : {k:"ok", n:-left, lbl:"over goal ✓", c, ink, txt};
   }
   if(calMode()==="range"){
-    const lo = calLo(), hi = calHi();
-    if(eaten<lo) return {k:"togo", n:lo-eaten, lbl:"to your range", c:calScale(eaten, lo), ink:calInk(eaten, lo), txt:calScale(eaten, lo, 38)};
-    if(eaten<=hi) return {k:"ok", n:hi-eaten, lbl:"room left ✓", c:"#22a35a", ink:"#fff", txt:"#22a35a"};
-    return {k:"over", n:eaten-hi, lbl:"over your range", c:CAL_OVER, ink:"#fff", txt:CAL_OVER};
+    // always counted from the target itself, so eaten + left = target; the range only decides the color
+    const lo = calLo(), ok = "#22a35a";
+    if(eaten<lo) return {k:"togo", n:left, lbl:"left", c:calScale(eaten, lo), ink:calInk(eaten, lo), txt:calScale(eaten, lo, 38)};
+    if(eaten<=calHi()) return left>=0 ? {k:"ok", n:left, lbl:"left, in range ✓", c:ok, ink:"#fff", txt:ok} : {k:"ok", n:-left, lbl:"over, in range ✓", c:ok, ink:"#fff", txt:ok};
+    return {k:"over", n:-left, lbl:"over", c:CAL_OVER, ink:"#fff", txt:CAL_OVER};
   }
   if(left<0) return {k:"over", n:-left, lbl:"over"};
   return {k: left <= target*.15 ? "low" : "ok", n:left, lbl:"left"};
@@ -4623,7 +4625,7 @@ function renderLights(){
   const add = (st, ic, nm, sub, attrs, tip) => L.push({st, html:`<button type="button" class="lchip ${st==="g" ? "grn" : st==="a" ? "amb" : st==="p" ? "pur" : ""}" ${attrs} title="${esc(tip)}"><i class="ld"></i>${ic} ${esc(nm)}${sub ? ` <small>${esc(sub)}</small>` : ""}</button>`});
   // calories
   { const logged = dayFood(t).length>0, e = dayKcal(t), tg = calTarget(), st = !logged ? "r" : !tg ? "g" : calDayState(t)==="miss" && calOverV(e) ? "p" : {hit:"g", open:"a", miss:"r"}[calDayState(t)] || "a";
-    add(st, "🔥", "Calories", logged ? `${fmtK(e)}${tg ? (calMode()==="range" ? ` / ${fmtK(calLo())}–${fmtK(calHi())}` : ` / ${fmtK(tg)}`) : ""}` : "not logged", `data-act="lightCal"`,
+    add(st, "🔥", "Calories", logged ? `${fmtK(e)}${tg ? ` / ${fmtK(tg)}` : ""}` : "not logged", `data-act="lightCal"`,
       st==="p" ? "Over your calorie range today" : "Log food"); }
   // weigh-in (takes the place of the Weigh in routine)
   { const w = (WT().log[t] || {}).am;
@@ -4682,7 +4684,7 @@ function nowItems(d){
   // calories (and the protein still missing) at 10 PM
   { const e = dayKcal(d), tg = calTarget(), lo = calMode()==="range" ? calLo() : tg, logged = dayFood(d).length>0;
     const done = !tg || calMode()==="max" ? logged : logged && e>=lo, pg = (BD().protein||100) - dayProtein(d);
-    add("kcal", 0, 22, "🔥", tg && !done && calMode()!=="max" ? `Eat ${fmtK(lo-e)} more kcal` : "Log your food", pg>0 ? `${pg} g protein to go` : "", done, {kind:"kcal"}); }
+    add("kcal", 0, 22, "🔥", tg && !done && calMode()!=="max" ? `Eat ${fmtK(tg-e)} more kcal` : "Log your food", pg>0 ? `${pg} g protein to go` : "", done, {kind:"kcal"}); }
   // push-ups: three sets, hours apart
   { const n = puDay(d).length; for(let i=0;i<PU_SETS;i++) add("pu"+i, 1, Math.max(PU_AT[i], d===t ? rested("pu") : 0), "💪", `Push-ups ${i+1} of ${PU_SETS}`, "", n>i, {kind:"pu"}); }
   // workout: three short rounds, one set of each move per round
