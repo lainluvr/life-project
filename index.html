@@ -146,7 +146,7 @@ details summary{cursor:pointer;color:var(--muted);margin-top:8px}
 .montab td{text-align:right;padding:8px 4px;border-top:1px solid var(--line)}
 .montab td:first-child{text-align:left}
 .monday{border-top:1px solid var(--line)}
-.monday summary{display:grid;grid-template-columns:minmax(0,2fr) 1fr 1fr 1fr;gap:6px;padding:12px 0;cursor:pointer;font-variant-numeric:tabular-nums;list-style:none}
+.monday summary{display:grid;grid-template-columns:minmax(0,2fr) 1fr 1fr;gap:6px;padding:12px 0;cursor:pointer;font-variant-numeric:tabular-nums;list-style:none}
 .monday summary>:not(:first-child){text-align:right}
 .monday .item{padding-left:12px}
 .jot textarea{width:100%;box-sizing:border-box;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:var(--panel2);color:var(--text)}
@@ -1512,7 +1512,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <form id="monForm" class="row" style="align-items:flex-end">
       <input name="m" type="number" inputmode="decimal" min="0" max="1440" step="any" placeholder="minutes" aria-label="Minutes spent">
       <input name="a" type="text" inputmode="decimal" maxlength="12" placeholder="amount" aria-label="Amount earned" required>
-      <select name="c" aria-label="Currency" style="flex:0 1 80px"><option value="$">$</option><option value="£">£</option></select>
       <input name="n" type="text" maxlength="100" placeholder="note (optional)" aria-label="Note">
       <input name="d" type="date" aria-label="Date" required>
       <button class="btn primary">Add</button>
@@ -1523,20 +1522,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <h2>By day</h2>
     <p class="sub">Tap a day to see each task.</p>
     <div id="monDays"></div>
-  </div>
-  <div class="card">
-    <h2>£ to $</h2>
-    <div class="row" style="align-items:center">
-      <input id="monGbp" type="number" inputmode="decimal" step="any" placeholder="£ pounds" aria-label="Pounds">
-      <span>=</span>
-      <input id="monUsd" type="number" inputmode="decimal" step="any" placeholder="$ dollars" aria-label="US dollars">
-    </div>
-    <div class="row" style="align-items:center;margin-top:8px"><label class="sub" for="monRate">£1 in dollars</label><input id="monRate" type="number" inputmode="decimal" step="any" min="0.1" max="10" style="flex:0 1 110px"><small class="sub">Change it when the rate moves. Past entries keep their dollar amount.</small></div>
-  </div>
-  <div class="card">
-    <h2>📋 Paste from the spreadsheet</h2>
-    <p class="sub">Select the rows in Google Sheets, copy, and paste them here. Works with <b>Tracker</b> (date, minutes, amount, notes) and <b>Legacy</b> (date, amount). Amounts with a £ sign are turned into dollars. Rows already here are skipped, so pasting twice is safe. Don't paste the All Time tab: it's the same money added up.</p>
-    <form id="monPaste"><textarea name="t" rows="4" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text)" aria-label="Rows from the spreadsheet"></textarea><button class="btn primary" style="margin-top:8px">Add these rows</button></form>
   </div>
 </section>
 
@@ -4859,70 +4844,32 @@ $("dWtForm").addEventListener("submit", e=>{
   lightWtOpen = false; e.target.elements.am.value = ""; $("wtForm").requestSubmit();
 });
 /* ---------- earnings: small paid tasks, minutes and dollars ---------- */
-// S.money.log = [{id, d:"YYYY-MM-DD", m:minutes or null, a:dollars, n:note, g:pounds if it was paid in £}]
+// S.money.log = [{id, d:"YYYY-MM-DD", m:minutes or null, a:dollars, n:note, g:pounds on old entries paid in £}]
 const MON = () => S.money || (S.money = {log:[], rate:1.28});
 const monLog = () => MON().log || (MON().log = []);
 const usd = n => "$" + (Math.round(n*100)/100).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
 let monAll = false, monDay = ""; const monOpen = new Set();
-// pay per hour only counts entries that have minutes
-function monSum(L){ const t = L.filter(x=>x.m>0), m = t.reduce((a,x)=>a+x.m, 0); return {a:L.reduce((a,x)=>a+x.a, 0), m, hr:m ? t.reduce((a,x)=>a+x.a, 0)/m*60 : null}; }
+const monSum = L => ({a:L.reduce((a,x)=>a+x.a, 0), m:L.reduce((a,x)=>a+(x.m||0), 0)});
 const monMin = m => m ? (m>=60 ? `${Math.floor(m/60)}h ${Math.round(m%60)}m` : `${Math.round(m*10)/10} min`) : "—";
-function monNum(s){ s = String(s==null ? "" : s).replace(/usd|gbp|[$£,\s]/gi,""); return s!=="" && isFinite(s) && +s>=0 ? +s : null; }
-// an amount marked £ becomes dollars at the saved rate, and keeps its pounds in g
-const monGb = s => /£|gbp/i.test(String(s||""));
-const monAmt = (v, gb) => gb ? {a:Math.round(v*MON().rate*100)/100, g:v} : {a:v};
-function monDate(s){
-  s = s.trim(); let m, y, mo, d;
-  if((m = s.match(/^(\d{4})-(\d\d?)-(\d\d?)$/))) [y, mo, d] = [+m[1], +m[2], +m[3]];
-  else if((m = s.match(/^(\d\d?)\/(\d\d?)(?:\/(\d{2,4}))?$/))) [mo, d, y] = [+m[1], +m[2], m[3] ? +m[3] : null];
-  else if((m = s.match(/^([a-z]{3})[a-z]*\.? (\d\d?)(?:,? (\d{4}))?$/i))) [mo, d, y] = [["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(m[1].toLowerCase())+1, +m[2], m[3] ? +m[3] : null];
-  else return null;
-  if(y && y<100) y += 2000;
-  const mk = yy => `${yy}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-  if(!y){ y = +today().slice(0,4); if(mk(y)>today()) y--; }   // the sheet shows no year: take the latest one that isn't in the future
-  const x = new Date(y, mo-1, d); return x.getMonth()===mo-1 && x.getDate()===d ? mk(y) : null;
-}
-function monParse(txt){
-  const out = [];
-  txt.split(/\r?\n/).forEach(line=>{
-    let c = line.split("\t");
-    if(c.length<2){ const m = line.trim().match(/^([a-z]{3,9}\.? \d\d?(?:, \d{4})?|[\d\/-]+)\s+(\S+)(?:\s+(\S+))?(?:\s+(.*))?$/i); if(!m) return; c = m.slice(1); }
-    const d = monDate(c[0]||""), x = monNum(c[1]), y = monNum(c[2]); if(!d || x===null) return;
-    out.push(y===null ? {d, m:null, ...monAmt(x, monGb(c[1])), n:""} : {d, m:x, ...monAmt(y, monGb(c[2])), n:String(c[3]||"").trim().slice(0,100)});
-  });
-  return out;
-}
+function monNum(s){ s = String(s==null ? "" : s).replace(/usd|[$,\s]/gi,""); return s!=="" && isFinite(s) && +s>=0 ? +s : null; }
 function renderMoney(){
   const L = monLog(), t = today(), f = $("monForm").elements; if(!f.d.value || (monDay!==t && f.d.value===monDay)) f.d.value = t;   // follows the day unless another date was picked
   monDay = t;
-  const row = (l, X) => { const s = monSum(X); return `<tr><td>${l}</td><td>${monMin(s.m)}</td><td><b>${usd(s.a)}</b></td><td>${s.hr===null ? "—" : usd(s.hr)}</td></tr>`; };
-  $("monTot").innerHTML = `<table class="montab"><tr><th></th><th>Time</th><th>Earned</th><th>Per hour</th></tr>${row("Today", L.filter(x=>x.d===t))}${row("Last 7 days", L.filter(x=>x.d>shiftDate(t,-7) && x.d<=t))}${row("This month", L.filter(x=>x.d.slice(0,7)===t.slice(0,7)))}${row("All time", L)}</table>${L.some(x=>!x.m) ? `<small class="sub">Entries without minutes count as money earned, but not in time or per hour.</small>` : ""}`;
+  const row = (l, X) => { const s = monSum(X); return `<tr><td>${l}</td><td>${monMin(s.m)}</td><td><b>${usd(s.a)}</b></td></tr>`; };
+  $("monTot").innerHTML = `<table class="montab"><tr><th></th><th>Time</th><th>Earned</th></tr>${row("Today", L.filter(x=>x.d===t))}${row("Last 7 days", L.filter(x=>x.d>shiftDate(t,-7) && x.d<=t))}${row("This month", L.filter(x=>x.d.slice(0,7)===t.slice(0,7)))}${row("All time", L)}</table>${L.some(x=>!x.m) ? `<small class="sub">Entries without minutes count as money earned, but not in time.</small>` : ""}`;
   const by = {}; L.forEach(x=>(by[x.d] || (by[x.d] = [])).push(x));
   const days = Object.keys(by).sort().reverse(), show = monAll ? days : days.slice(0, 14);
-  $("monDays").innerHTML = !days.length ? `<div class="empty">Nothing here yet. Add one above, or paste your spreadsheet below.</div>` : show.map(d=>{ const s = monSum(by[d]);
-    return `<details class="monday" data-d="${d}"${monOpen.has(d) ? " open" : ""}><summary><span>${d.slice(0,4)===t.slice(0,4) ? shortDate(d) : niceDate(d)}</span><span>${monMin(s.m)}</span><b>${usd(s.a)}</b><span>${s.hr===null ? "" : usd(s.hr)+"/h"}</span></summary>${by[d].map(x=>
+  $("monDays").innerHTML = !days.length ? `<div class="empty">Nothing here yet. Add one above.</div>` : show.map(d=>{ const s = monSum(by[d]);
+    return `<details class="monday" data-d="${d}"${monOpen.has(d) ? " open" : ""}><summary><span>${d.slice(0,4)===t.slice(0,4) ? shortDate(d) : niceDate(d)}</span><span>${monMin(s.m)}</span><b>${usd(s.a)}</b></summary>${by[d].map(x=>
       `<div class="item"><div class="grow">${usd(x.a)}${x.g ? ` <small class="sub">(£${x.g.toFixed(2)})</small>` : ""}${x.m ? ` · ${monMin(x.m)}` : ""}${x.n ? `<br><small class="sub">${esc(x.n)}</small>` : ""}</div><button type="button" class="x" data-act="monDel" data-id="${x.id}" aria-label="Delete this entry">×</button></div>`).join("")}</details>`; }).join("")
     + (days.length>14 ? `<button type="button" class="btn" style="margin-top:10px" data-act="monMore">${monAll ? "Show fewer" : `Show all ${days.length} days`}</button>` : "");
-  if(document.activeElement!==$("monRate")) $("monRate").value = MON().rate;
 }
 $("monDays").addEventListener("toggle", e=>{ const d = e.target.dataset && e.target.dataset.d; if(d) e.target.open ? monOpen.add(d) : monOpen.delete(d); }, true);
 $("monForm").addEventListener("submit", e=>{
-  e.preventDefault(); const f = e.target.elements, v = monNum(f.a.value), m = monNum(f.m.value); if(!(v>0)){ toast("Type the amount you earned."); return; }
-  const x = {id:uid(), d:f.d.value || today(), m:m || null, ...monAmt(Math.round(v*100)/100, f.c.value==="£" || monGb(f.a.value)), n:f.n.value.trim().slice(0,100)};
+  e.preventDefault(); const f = e.target.elements, v = monNum(f.a.value), m = monNum(f.m.value); if(!(v>0)){ toast("Type the amount you earned, in dollars."); return; }
+  const x = {id:uid(), d:f.d.value || today(), m:m || null, a:Math.round(v*100)/100, n:f.n.value.trim().slice(0,100)};
   monLog().push(x); f.m.value = f.a.value = f.n.value = ""; toast(`💵 ${usd(x.a)} added`); save(); renderAll(); f.m.focus();
 });
-$("monPaste").addEventListener("submit", e=>{
-  e.preventDefault(); const f = e.target.elements, rows = monParse(f.t.value); if(!rows.length){ toast("I couldn't find any rows in that. Copy the cells from the sheet, dates included."); return; }
-  // two tasks can really be identical, so skip only as many copies as are already here
-  const key = x => [x.d, x.m||0, x.g ? "£"+x.g : x.a].join("|"), have = {}; monLog().forEach(x=>have[key(x)] = (have[key(x)]||0)+1);
-  const add = rows.filter(x=>{ const k = key(x); if(have[k]>0){ have[k]--; return false; } return true; }), s = monSum(add), skip = rows.length-add.length;
-  if(!add.length){ toast("Every one of those rows is already here."); return; }
-  if(!confirm(`Add ${add.length} ${add.length===1 ? "entry" : "entries"}, ${usd(s.a)} in total?${skip ? ` ${skip} already here will be skipped.` : ""}`)) return;
-  add.forEach(x=>monLog().push({id:uid(), ...x, m:x.m || null})); f.t.value = ""; toast(`💵 Added ${add.length}`); save(); renderAll();
-});
-$("monGbp").addEventListener("input", e=>{ const v = monNum(e.target.value); $("monUsd").value = v===null ? "" : (v*MON().rate).toFixed(2); });
-$("monUsd").addEventListener("input", e=>{ const v = monNum(e.target.value); $("monGbp").value = v===null ? "" : (v/MON().rate).toFixed(2); });
-$("monRate").addEventListener("change", e=>{ const v = +e.target.value; if(!(v>=.1 && v<=10)){ e.target.value = MON().rate; return; } MON().rate = v; $("monUsd").value = $("monGbp").value ? ($("monGbp").value*v).toFixed(2) : ""; save(); });
 /* ---------- jot box: a plain note becomes entries to check, then log ---------- */
 // Notes made only of known words are read right here. Anything else goes to the owner's own server, where an AI reads it.
 // S.words = [{say, txt, to, name, k, p}]: what this person means by a word. Saving a checked note is what teaches it.
