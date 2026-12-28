@@ -140,6 +140,23 @@ details summary{cursor:pointer;color:var(--muted);margin-top:8px}
 .nowf input::placeholder{color:#6b6580}
 .nowgo{flex:2 1 150px;min-height:52px;border:0;border-radius:12px;background:#fff;color:#1d1a2b;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
 .nowgo:active{transform:scale(.98)}
+.jot h2{margin:0 0 8px}
+.jot textarea{width:100%;box-sizing:border-box;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:var(--panel2);color:var(--text)}
+.jotgo{display:flex;gap:8px;align-items:center;margin-top:8px}
+.jotgo .btn{min-height:44px;padding:8px 18px;font-weight:700}
+.jotgo small{color:var(--muted);flex:1}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.jrow.bad{box-shadow:inset 3px 0 0 #e5484d;padding-left:10px}
+.jrow select,.jrow input{font:inherit;font-size:16px;min-width:0;min-height:42px;box-sizing:border-box;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.jrow .jsay{font-size:13px;color:var(--muted);grid-column:1/-1;overflow-wrap:anywhere}
+.jrow .jf{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.jrow .jf label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);flex:1 1 70px;min-width:0}
+.jrow .jf label.w{flex:3 1 150px}
+@media (max-width:600px){ .jrow .jf label.w{flex-basis:100%} }
+.jrow .x{min-width:44px;min-height:42px}
+.jotsum{margin:10px 0;font-weight:700}
+.jotw{margin-top:10px}
+.jotw summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8px 0}
 .nowc button:focus-visible,.nowc input:focus-visible{outline:3px solid #ffd65a;outline-offset:2px}
 .nowft{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
 .nowft button{border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:10px 4px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -1008,6 +1025,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <button class="btn" data-act="dashEdit" id="dashEditBtn">✏️ Edit layout</button>
   </div>
   <div id="dNow"></div>
+  <div class="card jot" id="jotCard">
+    <h2>✍️ What did you do?</h2>
+    <form id="jotForm">
+      <textarea name="text" rows="2" maxlength="800" placeholder="3 eggs, 2 tortillas, 20 pushups, showered" aria-label="Type what you ate and did"></textarea>
+      <div class="jotgo"><button class="btn primary" id="jotBtn">Read it</button><small id="jotMsg" role="status"></small></div>
+    </form>
+    <div id="jotRows"></div>
+    <details class="jotw" id="jotWords"><summary id="jotWordsHead">My words</summary><div id="jotWordsBody"></div></details>
+  </div>
   <div id="dReview"></div>
   <div class="dlights" id="dLights">
     <div class="lhead" id="dLightsHead"></div>
@@ -1776,7 +1802,7 @@ function CAT_SEED(){
     C("🎮","Fun on purpose","life","#e3a92b","mental")
   ];
 }
-const DATA_V = 36;
+const DATA_V = 37;
 function defaults(){
   return {
     v:DATA_V, totalXp:0, maxLevel:1, best:0,
@@ -2180,6 +2206,11 @@ Quiz, 8 questions, about 5 right. Strong on: airplane mode, 5G vs 4G, MDM, BYOD 
     // v36: the phone alert server's address, shared by both devices
     if(!s.push || typeof s.push!=="object") s.push = {url:""};
     s.v = 36;
+  }
+  if(s.v<37){
+    // v37: words the jot box has learned: [{say, to, name, k, p}]
+    if(!Array.isArray(s.words)) s.words = [];
+    s.v = 37;
   }
   return s;
 }
@@ -4671,6 +4702,155 @@ $("dWtForm").addEventListener("submit", e=>{
   const wf = $("wtForm").elements; wf.date.value = today(); wtFilledFor = today(); wf.am.value = v;
   lightWtOpen = false; e.target.elements.am.value = ""; $("wtForm").requestSubmit();
 });
+/* ---------- jot box: a plain note becomes entries to check, then log ---------- */
+// Notes made only of known words are read right here. Anything else goes to the owner's own server, where an AI reads it.
+// S.words = [{say, txt, to, name, k, p}]: what this person means by a word. Saving a checked note is what teaches it.
+// to = food | pu | x:<exercise> | r:<routine id> | n:<tracker id> | weigh
+let jotRows = [], jotBusy = false;
+const JOT_NUM = {a:1, an:1, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, half:.5};
+const JOT_MOVE = {pushup:"pu", pressup:"pu", squat:"x:squat", crunch:"x:crunch", crunche:"x:crunch", situp:"x:crunch", plank:"x:plank"};
+const JOT_AI = {pushups:"pu", squats:"x:squat", crunches:"x:crunch", six_inches:"x:six", plank:"x:plank"};
+const JOT_SKIP = new Set(["a","an","the","of","my","some","i","did","ate","had","just","and","for"]);
+const jotToks = s => String(s||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim().split(" ").filter(w=>w && !JOT_SKIP.has(w))
+  .map(w=>w.length<4 || /ss$/.test(w) ? w : w.replace(/ies$/,"y").replace(/oes$/,"o").replace(/s$/,""));
+const jotKey = s => jotToks(s).join("");
+function jotLive(to){   // is the thing a word points at still there?
+  if(to==="food" || to==="pu" || to==="weigh") return true;
+  const id = String(to).slice(2);
+  return to[0]==="x" ? WK_EX.some(x=>x[0]===id) : to[0]==="r" ? S.routines.some(r=>r.id===id) : to[0]==="n" ? S.nutri.some(n=>n.id===id) : false;
+}
+function jotFind(say){
+  const k = jotKey(say); if(!k) return null;
+  const w = (S.words||[]).find(x=>x.say===k && jotLive(x.to)); if(w) return w;
+  const m = S.myFoods.find(x=>jotKey(x.name)===k); if(m) return {say:k, to:"food", name:m.name, k:m.kcal, p:m.p||0};
+  if(JOT_MOVE[k]) return {say:k, to:JOT_MOVE[k]};
+  const r = S.routines.find(x=>jotKey(x.name)===k); if(r) return {say:k, to:"r:"+r.id};
+  const n = S.nutri.find(x=>jotKey(x.name)===k); return n ? {say:k, to:"n:"+n.id} : null;
+}
+// closest routine or tracker, by shared words
+function jotGuess(s){
+  const a = jotToks(s); let best = "", top = .49;
+  [...S.routines.map(r=>["r:"+r.id, r.name]), ...S.nutri.map(n=>["n:"+n.id, n.name])].forEach(([to, nm])=>{
+    const b = jotToks(nm), hit = a.filter(x=>b.some(y=>x===y || (x.length>3 && y.length>3 && (x.startsWith(y) || y.startsWith(x))))).length, sc = hit/Math.max(1, Math.min(a.length, b.length));
+    if(sc>top){ top = sc; best = to; } });
+  return best;
+}
+const jotNew = o => ({say:"", to:"", name:"", q:1, k:"", p:"", reps:"", src:"", ...o});
+// one piece of a note, read without the AI. ok = every word in it was understood
+function jotPiece(txt){
+  let s = txt.toLowerCase().replace(/[.!]+$/,"").trim().replace(/^((i|just|also|then|aswell|as well|did|ate|had|log|logged|drank)\s+)+/,""), k = "", p = "", m;
+  if(!s) return null;
+  if((m = s.match(/^(?:weighed|weigh(?:ed)? in|weight)(?: in)?(?: at| is| was)?\s+(\d{2,3}(?:\.\d+)?)\s*(?:lbs?|pounds)?$/))) return {ok:true, row:jotNew({say:"weight", to:"weigh", q:+m[1], src:"known"})};
+  if((m = s.match(/(\d+)\s*(?:g|grams?)\s*(?:of\s*)?protein/))){ p = +m[1]; s = s.replace(m[0]," "); }
+  if((m = s.match(/(\d+)\s*(?:kcals?|cals?|calories?)\b/))){ k = +m[1]; s = s.replace(m[0]," "); }
+  s = s.replace(/\b(each|reps?|seconds?|secs?)\b/g," ").replace(/\s+/g," ").trim().replace(/^of /,"");
+  let sets = null, q = null;
+  if((m = s.match(/^(\d+)\s*(?:x|sets? of)\s*(\d+)\s+(.+)$/))){ sets = Array(Math.min(10, +m[1])).fill(+m[2]); s = m[3]; }
+  else if((m = s.match(/^(\d+(?:\.\d+)?)\s*x?\s+(.+)$/))){ q = +m[1]; s = m[2]; }
+  else if((m = s.match(/^([a-z]+)\s+(.+)$/)) && JOT_NUM[m[1]]){ q = JOT_NUM[m[1]]; s = m[2]; }
+  else if((m = s.match(/^(.+?)\s+x?(\d+)$/))){ q = +m[2]; s = m[1]; }
+  const w = jotFind(s), row = jotNew({say:s, name:s.charAt(0).toUpperCase()+s.slice(1), to:w ? w.to : k!=="" ? "food" : "", src:w ? "known" : ""});
+  if(row.to==="food"){ row.q = q || 1; if(w){ row.name = w.name; row.k = w.k; row.p = w.p; } if(k!=="") row.k = k; if(p!=="") row.p = p; }
+  else if(row.to==="pu" || row.to[0]==="x") row.reps = sets ? sets.join(", ") : q ? String(q) : "";
+  else row.q = q || 1;
+  return {ok:!!w && !(sets && row.to==="food"), row};
+}
+const jotLocal = text => text.split(/[,;\n+&]+|\band\b|\.\s/i).map(x=>x.trim()).filter(Boolean).map(jotPiece).filter(Boolean);
+function jotFromAI(x){
+  const w = jotFind(x.said) || jotFind(x.name), row = jotNew({say:x.said, name:x.name, src:x.kcal_stated ? "" : "guess"});
+  row.to = w && (w.to==="food")===(x.type==="food") ? w.to : x.type==="food" ? "food" : x.type==="weight" ? "weigh" : x.type==="exercise" ? JOT_AI[x.move] || jotGuess(x.said+" "+x.name) : jotGuess(x.said+" "+x.name);
+  row.q = x.qty || 1;
+  if(row.to==="food"){ row.k = x.kcal_each; row.p = x.protein_each; if(w && w.to==="food" && !x.kcal_stated){ row.name = w.name; row.k = w.k; row.p = w.p; row.src = "known"; } }
+  else { row.src = w ? "known" : ""; row.reps = x.reps.length ? x.reps.join(", ") : x.qty>1 ? String(x.qty) : ""; if(x.type==="exercise" && /^[rn]:/.test(row.to)) row.q = 1; }
+  return row;
+}
+function jotCode(){ const a = crypto.getRandomValues(new Uint8Array(32)); return [...a].map(x=>(x%36).toString(36)).join(""); }
+async function jotAsk(text){
+  const has = jotKey(text), seen = new Set(), words = [...(S.words||[]), ...S.myFoods.map(m=>({say:jotKey(m.name), to:"food", name:m.name, k:m.kcal, p:m.p||0}))]
+    .filter(w=>w.to==="food" && w.say && has.includes(w.say) && !seen.has(w.say) && seen.add(w.say)).slice(0, 40).map(w=>({say:w.name, k:w.k, p:w.p||0}));
+  const code = (S.push && S.push.code) || jotCode(), ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 30000);
+  try{
+    const r = await fetch(pushUrl()+"/jot", {method:"POST", body:JSON.stringify({code, text, words}), signal:ac.signal}), j = await r.json();
+    if(!r.ok) throw new Error(j.error || r.status);
+    if(!Array.isArray(j.items)) throw new Error("old");
+    if(S.push.code!==code){ S.push.code = code; save(); }   // kept only once the server has accepted it
+    return j.items;
+  } finally { clearTimeout(tm); }
+}
+const JOT_ERR = {"no-ai":"The AI isn't connected on Cloudflare yet.", "not found":"The server needs the new code pasted in.", old:"The server needs the new code pasted in.",
+  code:"This device doesn't have the access code yet. Let it sync with your other device, then try again.", limit:"That's today's limit for AI notes."};
+const jotNote = s => { $("jotMsg").textContent = s; };
+$("jotForm").addEventListener("submit", async e=>{
+  e.preventDefault(); if(jotBusy) return;
+  const text = e.target.elements.text.value.trim(); if(!text){ jotNote("Type something first."); return; }
+  const loc = jotLocal(text);
+  if(loc.length && loc.every(x=>x.ok)){ jotRows = loc.map(x=>x.row); jotNote("Check it, then save."); return renderJot(); }
+  const fall = why => { jotRows = loc.map(x=>x.row); jotNote(why + " I read what I could. Fill in the rest."); };
+  if(!pushUrl()) fall("No server address is saved in Settings → Reminder.");
+  else {
+    jotBusy = true; $("jotBtn").disabled = true; jotNote("Reading…");
+    try{ const items = await jotAsk(text); jotRows = items.map(jotFromAI); jotNote(jotRows.length ? "Check it, then save." : "I didn't find anything to log in that."); }
+    catch(err){ fall(JOT_ERR[err.message] || "Couldn't reach the AI."); }
+    jotBusy = false; $("jotBtn").disabled = false;
+  }
+  renderJot();
+});
+$("jotForm").elements.text.value = lsGet(KEY+".jot") || "";
+$("jotForm").elements.text.addEventListener("input", e=>lsSet(KEY+".jot", e.target.value || null));
+const jotIsMove = to => to==="pu" || to[0]==="x";
+function jotSum(){
+  const f = jotRows.filter(r=>r.to==="food"), k = f.reduce((a,r)=>a+Math.round((+r.k||0)*(+r.q||0)), 0), p = f.reduce((a,r)=>a+Math.round((+r.p||0)*(+r.q||0)), 0);
+  return f.length ? `Food: ${fmtK(k)} kcal · ${p} g protein` : "";
+}
+function renderJot(){
+  const box = $("jotRows"); if(!jotRows.length){ box.innerHTML = ""; return; }
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v===cur ? " selected" : ""}>${esc(l)}</option>`;
+  const inp = (i, f, v, l, cls) => `<label class="${cls||""}">${l}<input data-i="${i}" data-f="${f}" value="${esc(String(v))}" ${f==="name" ? 'maxlength="60"' : f==="reps" ? 'inputmode="text" placeholder="12, 12"' : 'inputmode="decimal"'}></label>`;
+  box.innerHTML = jotRows.map((r, i)=>{
+    const sel = `<select data-i="${i}" data-f="to" aria-label="What this is">${opt("", "Pick what this is…", r.to)}${opt("food","🍽️ Food",r.to)}<optgroup label="Exercise">${opt("pu","💪 Push-ups",r.to)}${WK_EX.map(x=>opt("x:"+x[0], "🏋️ "+x[1].split(",")[0], r.to)).join("")}</optgroup><optgroup label="Routines">${S.routines.map(x=>opt("r:"+x.id, x.icon+" "+x.name, r.to)).join("")}</optgroup><optgroup label="Trackers">${S.nutri.map(x=>opt("n:"+x.id, x.icon+" "+x.name, r.to)).join("")}${opt("weigh","⚖️ Weigh-in",r.to)}</optgroup></select>`;
+    const f = r.to==="food" ? inp(i,"name",r.name,"Food","w") + inp(i,"q",r.q,"How many") + inp(i,"k",r.k,"kcal each") + inp(i,"p",r.p,"protein g each")
+      : jotIsMove(r.to) ? inp(i,"reps",r.reps, r.to==="x:plank" || r.to==="x:six" ? "Seconds (comma between sets)" : "Reps (comma between sets)") : r.to==="weigh" ? inp(i,"q",r.q,"Pounds") : r.to[0]==="n" ? inp(i,"q",r.q,"How many") : "";
+    const tip = r.src==="known" ? "✓ your word" : r.src==="guess" ? "estimate, check it" : "";
+    return `<div class="jrow" data-row="${i}"><div class="jsay">“${esc(r.say)}”${tip ? " · "+tip : ""}</div>${sel}<button type="button" class="x" data-act="jotDel" data-i="${i}" aria-label="Remove this one">×</button>${f ? `<div class="jf">${f}</div>` : ""}</div>`; }).join("")
+    + `<div class="jotsum" id="jotSum">${jotSum()}</div><div class="jotgo"><button type="button" class="btn primary" data-act="jotSave">Save ${jotRows.length===1 ? "it" : "all "+jotRows.length}</button><button type="button" class="btn" data-act="jotClear">Cancel</button></div>`;
+}
+$("jotRows").addEventListener("input", e=>{ const f = e.target.dataset.f, r = jotRows[e.target.dataset.i]; if(!r || !f || f==="to") return; r[f] = e.target.value; e.target.closest(".jrow").classList.remove("bad"); $("jotSum").textContent = jotSum(); });
+$("jotRows").addEventListener("change", e=>{ if(e.target.dataset.f!=="to") return; const r = jotRows[e.target.dataset.i]; if(!r) return;
+  r.to = e.target.value; r.src = ""; if(jotIsMove(r.to) && !r.reps && +r.q>1) r.reps = String(r.q); renderJot(); });
+const jotReps = s => String(s).split(/[^\d]+/).filter(Boolean).map(Number).filter(n=>n>0 && n<1000).slice(0, 10);
+const jotOk = r => { const q = +r.q;
+  return r.to==="food" ? r.k!=="" && +r.k>=0 && q>0 && +r.k*q<10000 && !(+r.p<0) && !isNaN(+r.p) : jotIsMove(r.to) ? jotReps(r.reps).length>0 : r.to==="weigh" ? q>=40 && q<=700 : r.to[0]==="n" ? q>=1 && q<=50 : !!r.to; };
+function jotLearn(r){
+  const say = jotKey(r.say); if(!say || say.length>60 || r.to==="weigh") return;
+  const w = {say, txt:String(r.say).trim().slice(0,60), to:r.to}; if(r.to==="food") Object.assign(w, {name:String(r.name).trim().slice(0,60) || r.say, k:Math.round(+r.k), p:Math.round((+r.p||0)*10)/10});
+  if(r.to!=="food"){ const old = jotFind(r.say); if(old && old.to===r.to) return; }   // already understood
+  S.words = [w, ...(S.words||[]).filter(x=>x.say!==say)].slice(0, 300);
+}
+function jotSave(){
+  const bad = jotRows.findIndex(r=>!jotOk(r));
+  if(bad>=0){ const el = $("jotRows").querySelector(`[data-row="${bad}"]`); el.classList.add("bad"); (el.querySelector(jotRows[bad].to ? "input" : "select") || el).focus(); toast("Fill in the marked one, or remove it with ×."); return; }
+  const rows = jotRows, t = today(), B = BD(); jotRows = [];   // emptied first, so a double tap can't log twice
+  rows.forEach(r=>{
+    jotLearn(r); const id = r.to.slice(2), q = +r.q;
+    if(r.to==="food"){ const nm = String(r.name).trim() || r.say; calLog(t, mealNow(), q!==1 ? `${nm} ×${q}` : nm, r.k*q, (+r.p||0)*q); }
+    else if(r.to==="pu"){ const a = PU()[t] || (PU()[t] = []); jotReps(r.reps).forEach(v=>{ a.push(Math.min(200, v)); addLog(`Push-ups set ${a.length}: ${v}`); }); restSet("pu"); }
+    else if(r.to[0]==="x"){
+      B.wk = B.wk || []; let w = B.wk.find(x=>x.date===t); if(!w) B.wk.push(w = {id:uid(), date:t, sets:{}, t:Date.now(), part:true});
+      w.sets = w.sets || {}; (w.sets[id] || (w.sets[id] = [])).push(...jotReps(r.reps)); w.t = Date.now(); restSet("wk");
+      if(w.part && wkSets(w)>=WK_ALL){ delete w.part; addLog(`Workout ${niceDate(t)}`); } }
+    else if(r.to[0]==="r") rDo(id);
+    else if(r.to[0]==="n") for(let i=0;i<Math.round(q);i++) nStep(id, 1);
+    else if(r.to==="weigh"){ $("dWtForm").elements.am.value = q; $("dWtForm").requestSubmit(); }
+  });
+  $("jotForm").reset(); lsSet(KEY+".jot", null); jotNote("✓ Saved."); renderJot(); save(); renderAll();
+  toast(`✍️ Logged ${rows.length} thing${rows.length===1 ? "" : "s"}`);
+}
+function renderWords(){
+  const L = (S.words||[]).filter(w=>jotLive(w.to)); $("jotWords").hidden = !L.length; $("jotWordsHead").textContent = `My words (${L.length})`;
+  const nm = w => { const id = w.to.slice(2); if(w.to==="food") return `${w.name}: ${fmtK(w.k)} kcal, ${w.p||0} g protein each`; if(w.to==="pu") return "Push-ups";
+    return w.to[0]==="x" ? WK_EX.find(x=>x[0]===id)[1].split(",")[0] : ((w.to[0]==="r" ? S.routines : S.nutri).find(x=>x.id===id)||{}).name || ""; };
+  $("jotWordsBody").innerHTML = `<p class="sub" style="margin:0 0 6px">What the app has learned from notes you saved. To change one, jot it again and fix it before saving.</p>` + L.map(w=>`<div class="item"><div class="grow"><b>${esc(w.txt || w.say)}</b><br><small class="sub">${esc(nm(w))}</small></div><button type="button" class="x" data-act="wordDel" data-say="${esc(w.say)}" aria-label="Forget this word">×</button></div>`).join("");
+}
 /* ---------- do this now: one thing at a time, and the plan the phone alerts read ---------- */
 // Lower r = sooner. from = the hour it opens. Calories are made up at night, sets are spread through the day.
 const NOW_FROM = 9, NOW_TO = 23, PU_AT = [10,14,18], WK_AT = [11,15,19];
@@ -4829,7 +5009,7 @@ $("pushForm").addEventListener("submit", e=>{
   e.preventDefault(); let u = e.target.elements.url.value.trim().replace(/\/+$/,"");
   if(u && !/^https?:\/\//i.test(u)) u = "https://" + u;
   if(u){ try{ const x = new URL(u); if(x.protocol!=="https:" && !TEST_HOST) throw 0; u = x.origin; }catch(err){ toast("That doesn't look like a web address."); return; } }
-  S.push = {url:u}; pushMsg = ""; planSent = ""; save(); renderPush(); planQueue(); toast(u ? "Address saved. It syncs to your phone too." : "Address removed.");
+  S.push = {...(u===pushUrl() ? S.push : {}), url:u}; pushMsg = ""; planSent = ""; save(); renderPush(); planQueue(); toast(u ? "Address saved. It syncs to your phone too." : "Address removed.");
 });
 function calAvgHtml(){
   const ds = dRange(shiftDate(today(),-7), shiftDate(today(),-1)).filter(d=>dayFood(d).length);
@@ -4922,7 +5102,7 @@ function renderAll(){
   TT = timeTotals();
   renderHeader(); renderRoutines(); renderNutri(); renderWeight(); renderBody(); renderPushups(); calTgtLabel(); renderCareTop();
   renderBrain(); renderTime(); renderPut(); renderProgress(); renderReview(); renderLog();
-  applyTheme(); renderDash(); renderAlarm(); renderPush(); renderSetTabs(); renderYou(); lrTabApply();
+  applyTheme(); renderDash(); renderAlarm(); renderPush(); renderSetTabs(); renderYou(); lrTabApply(); renderWords();
 }
 
 /* ---------- tabs ---------- */
@@ -5026,6 +5206,10 @@ document.addEventListener("click", e=>{
     case "nowEarly": nowKey = b.dataset.k; renderNow(); break;
     case "nowAll": nowAll = !nowAll; renderNow(); break;
     case "pushOn": pushTurnOn(); break;
+    case "jotDel": jotRows.splice(+b.dataset.i, 1); renderJot(); break;
+    case "jotSave": jotSave(); break;
+    case "jotClear": jotRows = []; jotNote(""); renderJot(); break;
+    case "wordDel": S.words = S.words.filter(w=>w.say!==b.dataset.say); save(); renderWords(); break;
     case "pushTest": pushPost("/test", {}).then(j=>toast(j.sent ? "📲 Test sent. It should land in a few seconds." : "No phone is signed up yet. Turn alerts on from your phone first.")).catch(()=>toast("Couldn't reach the alert server. Check the address.")); break;
     case "lightCal": { if(dashLay().hide.includes("food")){ S.careFocus = "nutrition"; save(); showTab("care"); careApply(); window.scrollTo(0,0); break; }
       const k = $("dCalForm").elements.kcal; k.scrollIntoView({block:"center", behavior:"smooth"}); k.focus({preventScroll:true}); break; }
