@@ -1847,7 +1847,7 @@ function CAT_SEED(){
     C("🎮","Fun on purpose","life","#e3a92b","mental")
   ];
 }
-const DATA_V = 38;
+const DATA_V = 39;
 function defaults(){
   return {
     v:DATA_V, totalXp:0, maxLevel:1, best:0,
@@ -2262,6 +2262,8 @@ Quiz, 8 questions, about 5 right. Strong on: airplane mode, 5G vs 4G, MDM, BYOD 
     if(!s.money || typeof s.money!=="object") s.money = {log:[], rate:1.28};
     s.v = 38;
   }
+  // v39: sync combines both devices. No data change; the new number pauses devices still on the old replace-everything sync
+  if(s.v<39) s.v = 39;
   return s;
 }
 function load(){
@@ -2314,7 +2316,7 @@ async function fileLink(){
       const when = new Date(f.lastModified).toLocaleString([], {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
       const nCards = (p.learn && p.learn.cards || []).length, nDays = Object.keys(p.tlog || {}).length;
       if(confirm(`${hd.name} already has your Life Login data in it (last saved ${when}: ${nCards} cards, ${nDays} days of time logged).\n\nLoad it into the app?\n\nOK = load the file (recommended)\nCancel = don't load it`)){
-        S = migrate(p); fileH = hd; await idbSet(hd); fileState = "ok"; S.fileAsk = false; save(); renderAll();
+        S = migrate(p); fileH = hd; await idbSet(hd); fileState = "ok"; S.fileAsk = false; save(); renderAll(); syncForget();
         toast(`📂 Loaded ${hd.name}. Saving to it again.`, true); return;
       }
       if(!confirm(`Write over ${hd.name} with what's in the app right now instead?\n\nThe data in the file (last saved ${when}) will be replaced.`)) return;
@@ -2331,7 +2333,7 @@ async function fileOpen(){
     if(!confirm(`Load everything from ${hd.name}? It replaces what's in the app right now, and the app keeps saving to that file from now on.`)) return;
     S = migrate(p);
     if((await hd.requestPermission({mode:"readwrite"}))==="granted"){ fileH = hd; await idbSet(hd); fileState = "ok"; }
-    S.fileAsk = false; save(); renderAll(); toast(`📂 Loaded ${hd.name}.`, true);
+    S.fileAsk = false; save(); renderAll(); syncForget(); toast(`📂 Loaded ${hd.name}.`, true);
   }catch(e){ if(!(e && e.name==="AbortError")) toast("That file doesn't look like a Life Login save file."); }
 }
 async function fileInit(){
@@ -2477,7 +2479,8 @@ function dataScore(s){
 }
 // [have, would have] when replacing `from` with `to` throws away most of it
 const bigLoss = (from, to) => { const a = dataScore(from), b = dataScore(to); return a>=20 && b < a*0.5 ? [a, b] : null; };
-const lossWarn = (L, what) => `⚠️ Careful: ${what} has much less in it than you'd be replacing (about ${L[1]} things instead of ${L[0]}).\n\nThis can happen when a new or empty device syncs first.`;
+// after loading a file, what this device last agreed on no longer applies: the next sync only adds, never removes
+function syncForget(){ lsSet(SK_BASE, null); lsSet(SK_SNAP, null); if(syncState==="on") syncStart(); }
 function syncPause(msg){ syncStop(); syncState = "paused"; syncMsg = msg; renderSync(); }
 const bytesEq = (a, b) => a && b && a.length===b.length && a.every((x,i)=>x===b[i]);
 
@@ -2541,8 +2544,114 @@ async function syncLock(msg){
   renderSync();
 }
 
+// --- combining two devices (pure: base = what both last agreed on, or null; M = this device; T = the synced copy)
+/*MERGE-START*/
+function mergeState(base, M, T, stock){
+  const cp = x => x===undefined ? undefined : JSON.parse(JSON.stringify(x));
+  const isO = x => !!x && typeof x==="object" && !Array.isArray(x);
+  const eq = (a, b) => {
+    if(a===b) return true;
+    if(Array.isArray(a)) return Array.isArray(b) && a.length===b.length && a.every((x,i)=>eq(x, b[i]));
+    if(!isO(a) || !isO(b)) return false;
+    const k = Object.keys(a); return k.length===Object.keys(b).length && k.every(x=>x in b && eq(a[x], b[x]));
+  };
+  M = cp(M); T = cp(T);
+  // a side that lost most of the shared copy was wiped or reset: its gaps are not deletions
+  if(base && (bigLoss(base, M) || bigLoss(base, T))) base = null;
+  const B = base || {}, has = !!base, mine = has || dataScore(M) > dataScore(T);   // who wins when one value differs
+  const pick = (m, t) => m==null ? t : t==null ? m : mine ? m : t;
+
+  // the same thing added on both devices under two ids (a starter routine, a pasted row) becomes one
+  const low = s => String(s||"").trim().toLowerCase(), at = (o, p) => p.split(".").reduce((x,k)=>x && x[k], o) || [];
+  const TWIN = {routines:x=>low(x.name), nutri:x=>low(x.name), myFoods:x=>low(x.name), hurdles:x=>low(x.text), "learn.skills":x=>low(x.name),
+    "learn.cards":x=>low(x.q), "money.log":x=>[x.d, x.m||0, x.g ? "£"+x.g : x.a, low(x.n)].join("|")};
+  const ren = {}, flip = !has && mine;                           // first sync: the fuller side keeps its ids
+  for(const p in TWIN){
+    const ids = a => new Set(a.map(x=>x.id)), b = ids(at(B, p)), m = at(M, p), t = at(T, p), mi = ids(m), ti = ids(t);
+    const free = t.filter(x=>!mi.has(x.id) && !b.has(x.id));
+    for(const x of m){
+      if(ti.has(x.id) || b.has(x.id)) continue;
+      const i = free.findIndex(y=>TWIN[p](y)===TWIN[p](x)); if(i>=0){ const y = free.splice(i, 1)[0].id; if(flip) ren[y] = x.id; else ren[x.id] = y; }
+    }
+  }
+  const reId = s => JSON.parse(JSON.stringify(s), (k, v)=>{
+    if(typeof v==="string" && Object.hasOwn(ren, v)) return ren[v];
+    if(isO(v) && Object.keys(v).some(q=>Object.hasOwn(ren, q))) return Object.fromEntries(Object.entries(v).map(([q, w])=>[Object.hasOwn(ren, q) ? ren[q] : q, w]));
+    return v;
+  });
+  if(Object.keys(ren).length){ if(flip) T = reId(T); else M = reId(M); }
+  // first sync: starter routines and to-dos the emptier side never touched stay out
+  if(!has && stock){
+    const p = mine ? T : M, r = mine ? M : T, inR = k => new Set((r[k]||[]).map(x=>x.id)), names = (k, f) => new Set((stock[k]||[]).map(x=>low(x[f])));
+    const trim = (k, f, used) => { const i = inR(k), n = names(k, f); if(p[k]) p[k] = p[k].filter(x=>i.has(x.id) || !n.has(low(x[f])) || used(x)); };
+    trim("routines", "name", x=>((p.rdone||{})[x.id]||[]).length>0);
+    trim("nutri", "name", x=>Object.values(p.nlog||{}).some(d=>d && d[x.id]>0));
+    trim("hurdles", "text", x=>!!x.done || x.steps>0);
+  }
+
+  const ADD = /^(totalXp|areaXp\.[^.]+|act\.[^.]+\.[^.]+|stats\.[^.]+|nlog\.[^.]+\.[^.]+)$/, MAX = /^(maxLevel|best|hurdles\.[^.]+\.steps)$/;
+  const WHOLE = /^(weight\.start|cal\.est|learn\.summary|tlog\.[^.]+\.\d+)$/, REPS = /^body\.(pu\.[^.]+|wk\.[^.]+\.sets\.[^.]+)$/;
+  const times = {}; for(const s of [T, M]) for(const r of s.routines||[]) times[r.id] = Math.max(times[r.id]||1, r.times||1);
+  // every entry in a list gets a name: its id, or the date for workouts (one a day), or the phrase for learned words
+  const keyed = (path, a) => { const seen = {}; return (a||[]).map(x=>{ const k = String(path==="body.wk" ? x.date : path==="words" ? low(x.say) : x.id); seen[k] = (seen[k]||0) + 1; return [seen[k]>1 ? k+"#"+seen[k] : k, x]; }); };
+
+  function ticks(b, m, t, cap){
+    const n = (a, d) => (a||[]).filter(x=>x===d).length, out = [];
+    for(const d of [...new Set([...(m||[]), ...(t||[])])].sort()){
+      const nb = n(b, d), nm = n(m, d), nt = n(t, d);
+      const c = !has ? Math.max(nm, nt) : nm===nb ? nt : nt===nb ? nm : Math.min(Math.max(cap, nm, nt), Math.max(0, nm + nt - nb));
+      for(let i=0;i<c;i++) out.push(d);
+    }
+    return out;
+  }
+  function reps(b, m, t){
+    b = b || []; const starts = a => b.every((x,i)=>a[i]===x);
+    if(has && starts(m) && starts(t)) return [...m, ...t.slice(b.length)];
+    return t.length > m.length ? t : m;
+  }
+  function list(b, m, t, path){
+    const kb = keyed(path, b), km = keyed(path, m), kt = keyed(path, t), mb = new Map(kb), mm = new Map(km), mt = new Map(kt), out = new Map();
+    for(const k of new Set([...mm.keys(), ...mt.keys()])){ const v = val(mb.get(k), mm.get(k), mt.get(k), path+"."+k.replace(/\./g,"_")); if(v!==undefined) out.set(k, v); }
+    // keep the order of whichever side rearranged things; slot the other side's new entries in after their neighbour
+    const ks = a => a.map(x=>x[0]), [first, second] = eq(ks(kt), ks(kb)) || !kt.length ? [ks(km), ks(kt)] : [ks(kt), ks(km)];
+    const order = [...first]; second.forEach((k, i)=>{ if(order.includes(k)) return; const p = i ? order.indexOf(second[i-1]) : -1; order.splice(p+1, 0, k); });
+    return order.filter(k=>out.has(k)).map(k=>out.get(k));
+  }
+  function obj(b, m, t, path){
+    const o = {}; b = isO(b) ? b : {};
+    for(const k of new Set([...Object.keys(t), ...Object.keys(m)])){
+      const v = path ? val(b[k], m[k], t[k], path+"."+k) : !(k in t) ? m[k] : !(k in m) ? t[k] : val(b[k], m[k], t[k], k);
+      if(v!==undefined) o[k] = v;
+    }
+    return o;
+  }
+  function val(b, m, t, path){
+    if(path==="log"){
+      const s = new Set(); return [...(m||[]), ...(t||[])].filter(x=>{ const k = x.t+"|"+x.text; return s.has(k) ? false : s.add(k); }).sort((x,y)=>y.t-x.t).slice(0, 300);
+    }
+    if(has){ if(eq(b, m)) return t; if(eq(b, t)) return m; }        // only one side changed it (or deleted it)
+    if(path.startsWith("rdone.")) return ticks(b, m, t, times[path.slice(6)]||1);
+    if(m==null || t==null) return pick(m, t);                         // removed on one, changed on the other: keep it
+    if(ADD.test(path)) return has ? Math.max(0, m + t - (b||0)) : Math.max(m, t);
+    if(MAX.test(path)) return Math.max(m, t);
+    if(WHOLE.test(path)) return pick(m, t);
+    if(REPS.test(path) && Array.isArray(m) && Array.isArray(t)) return reps(b, m, t);
+    if(/^learn\.cards\.[^.]+$/.test(path) && m.due!==t.due) return {...obj(b, m, t, path), box:(m.due>t.due ? m : t).box, due:(m.due>t.due ? m : t).due};
+    if(isO(m) && isO(t)) return obj(b, m, t, path);
+    if(Array.isArray(m) && Array.isArray(t)){
+      if(/^tlog\.[^.]+$/.test(path)) return Array.from({length:Math.max(m.length, t.length)}, (_, i)=>{ const v = val((b||[])[i], m[i], t[i], path+"."+i); return v===undefined ? null : v; });
+      if([...m, ...t].every(x=>isO(x) && (x.id || path==="words" || path==="body.wk"))) return list(b, m, t, path);
+    }
+    return pick(m, t);
+  }
+  return {S:obj(B, M, T, ""), eq};
+}
+/*MERGE-END*/
+
 // --- something changed online (or this is the first look after unlocking)
+let syncSeq = 0;
 async function syncOnRemote(snap){
+  const seq = ++syncSeq;
   if(!syncKey || syncState!=="on") return;
   if(!snap.exists()) return syncPush(true);                    // nothing online yet: upload this device
   const d = snap.data(), base = lsGet(SK_BASE);
@@ -2553,40 +2662,33 @@ async function syncOnRemote(snap){
     if(!bytesEq(d.salt.toUint8Array(), syncSalt)) throw new Error("passphrase changed");
     p = JSON.parse(await unseal(syncKey, d.iv.toUint8Array(), d.ct.toUint8Array(), fbUser.uid));
   }catch(e){ return syncLock("Your passphrase was changed on another device. Enter the new one."); }
+  if(seq!==syncSeq || base!==lsGet(SK_BASE) || syncState!=="on") return;   // something newer arrived while unlocking this one
   if(p.v > DATA_V){ syncState = "error"; syncMsg = "Your other device has a newer version of the app. Reload this page to get it, then sync works again."; syncStop(); return renderSync(); }
-  if(!base){
-    // first sync on this device
-    if(confirm("Your synced data was found.\n\nLoad it onto this device? It replaces what's on this device right now.")){
-      const L = bigLoss(S, p);
-      if(L && !confirm(lossWarn(L, "the synced copy") + "\n\nOK: load it anyway (this device's data is kept, and Undo last sync brings it back).\nCancel: change nothing and pause sync here.")) return syncPause("Sync paused. Nothing was changed on this device.");
-      return syncApply(p, d.t);
-    }
-    if(confirm("Upload THIS device's data instead? It replaces the synced copy, and your other devices will get this device's data.")){
-      const L = bigLoss(p, S);
-      if(L && !confirm(lossWarn(L, "this device") + " Your other devices would get this smaller copy.\n\nOK: upload it anyway.\nCancel: change nothing and pause sync here.")) return syncPause("Sync paused. Nothing was uploaded.");
-      return syncPush(true);
-    }
-    return syncPause("Sync paused. Nothing was changed.");
-  }
-  if(syncDirty()){
-    // both devices changed things since they last synced
-    if(!confirm("This device and your other device both changed things since they last synced.\n\nOK: use the OTHER device's version (this device's version is kept, and Undo last sync brings it back).\nCancel: keep THIS device's version and upload it.")){
-      const L = bigLoss(p, S);
-      if(L && !confirm(lossWarn(L, "this device") + "\n\nOK: upload it anyway.\nCancel: change nothing and pause sync here.")) return syncPause("Sync paused. Nothing was uploaded.");
-      return syncPush(true);
-    }
-  }
-  const L = bigLoss(S, p);
-  if(L && !confirm(lossWarn(L, "the copy from your other device") + "\n\nOK: use it anyway (this device's data is kept, and Undo last sync brings it back).\nCancel: change nothing and pause sync here.")) return syncPause("Sync paused. Nothing was changed on this device.");
-  syncApply(p, d.t);
+  syncCombine(p, d);
 }
-function syncApply(p, t){
-  lsSet(SK_BEFORE, JSON.stringify(S));
-  const keep = {}; for(const k of SYNC_LOCAL) if(k in S) keep[k] = S[k];
-  S = Object.assign(migrate(p), keep);
+const syncOnly = s => Object.fromEntries(Object.entries(s).filter(([k])=>!SYNC_LOCAL.includes(k)));
+function syncCombine(p, d){
+  let r, T, old = null;
+  try{
+    T = syncOnly(migrate(p));
+    const raw = lsGet(SK_SNAP);
+    // an upload of ours that landed without us hearing back is itself the last agreed copy
+    if(raw) old = d.dev===devName() ? T : syncOnly(migrate(JSON.parse(raw)));
+    r = mergeState(old, syncSubset(), T, defaults());
+  }catch(e){ return syncPause("Sync paused: the two copies couldn't be combined. Nothing was changed. Send Claude a screenshot of this."); }
+  const have = syncSubset(), N = r.S;
+  if(bigLoss(have, N) || bigLoss(T, N)) return syncPause("Sync paused: combining would have dropped a lot of your entries, so nothing was changed.");
+  if(!r.eq(have, N)){
+    lsSet(SK_BEFORE, JSON.stringify(S));
+    const keep = {}; for(const k of SYNC_LOCAL) if(k in S) keep[k] = S[k];
+    S = Object.assign(migrate(N), keep);
+  }
+  const same = r.eq(syncSubset(), T);
+  lsSet(SK_BASE, String(d.t)); lsSet(SK_SNAP, same ? syncJson() : JSON.stringify(T));
   syncApplying = true; save(); syncApplying = false;
-  lsSet(SK_BASE, String(t)); lsSet(SK_SNAP, syncJson()); syncLastOk = Date.now(); syncMsg = "";
+  syncLastOk = Date.now(); syncMsg = "";
   renderAll(); renderSync();
+  if(!same) syncQueue(true);                                     // send the combined version back
 }
 
 // --- upload this device's changes
@@ -2598,6 +2700,10 @@ async function syncPush(force){
   if(syncState!=="on" || !syncKey) return;
   if(syncBusy){ syncQueue(); return; }
   if(!force && !syncDirty()) return;
+  if(!force){
+    let L = null; try{ L = bigLoss(JSON.parse(lsGet(SK_SNAP)||"{}"), S); }catch(e){}
+    if(L) return syncPause(`Sync paused: this device suddenly has much less in it (about ${L[1]} things instead of ${L[0]}), so nothing was uploaded. Resume to bring the rest back.`);
+  }
   syncBusy = true; clearTimeout(syncTimer);
   const json = syncJson(), base = lsGet(SK_BASE), me = fbUser.uid;
   try{
@@ -2675,10 +2781,10 @@ function renderSync(){
         <label>New passphrase${pw("syncNew1","4 or 5 random words","new-password")}</label>
         <label>Type it again${pw("syncNew2","same again","new-password")}</label>
         <div class="row"><button class="btn primary">Save new passphrase</button><button type="button" class="btn" data-act="syncNewCancel">Cancel</button></div></form>`,
-    paused:`<p class="sub" style="margin:6px 0 0">Nothing syncs on this device until you resume. Resuming asks again whether to load the synced copy or upload this device's data.</p>
+    paused:`<p class="sub" style="margin:6px 0 0">Nothing syncs on this device until you resume. Resuming combines this device with the synced copy.</p>
       <div class="row"><button class="btn primary" data-act="syncResume">Resume sync</button><button class="btn" data-act="syncOut">Sign out</button></div>`,
     on:`<div class="row"><button class="btn" data-act="syncNow">Sync now</button><button class="btn" data-act="syncNewPassForm">Change passphrase</button><button class="btn" data-act="syncOut">Sign out</button></div>
-      ${lsGet(SK_BEFORE) ? `<small class="sub" style="display:block;margin-top:8px">Did a sync replace something it shouldn't have? <button class="linkbtn" data-act="syncUndo">Undo last sync</button> puts back what this device had just before it.</small>` : ""}`
+      ${lsGet(SK_BEFORE) ? `<small class="sub" style="display:block;margin-top:8px">Did a sync change something it shouldn't have? <button class="linkbtn" data-act="syncUndo">Undo last sync</button> puts back what this device had just before it.</small>` : ""}`
   }[syncState] || "";
 }
 document.addEventListener("submit", async e=>{
@@ -5534,10 +5640,10 @@ document.addEventListener("click", e=>{
       if(!em){ syncMsg = "Type your email first, then press Forgot password."; renderSync(); break; }
       fb.auth.sendPasswordResetEmail(fb.A, em).then(()=>{ syncMsg = `If there's an account for ${em}, a reset email is on its way.`; renderSync(); }).catch(err=>{ syncMsg = authMsg(err); renderSync(); }); break; }
     case "syncOut": if(confirm("Sign out of sync on this device? Everything stays on this device; it just stops syncing.")){
-      syncStop(); syncKey = null; idbPutK("skey", null); lsSet(SK_BASE, null); syncMsg = ""; fb.auth.signOut(fb.A); } break;
+      syncStop(); syncKey = null; idbPutK("skey", null); lsSet(SK_BASE, null); lsSet(SK_SNAP, null); syncMsg = ""; fb.auth.signOut(fb.A); } break;
     case "syncResume": lsSet(SK_BASE, null); syncState = "on"; syncMsg = ""; renderSync(); syncStart(); break;
     case "syncUndo": { const raw = lsGet(SK_BEFORE); if(!raw) break;
-      if(!confirm("Put back what this device had just before the last sync replaced it? That version then syncs to your other devices too.")) break;
+      if(!confirm("Put back what this device had just before the last sync changed it? That version then syncs to your other devices too.")) break;
       try{ const keep = {}; for(const k of SYNC_LOCAL) if(k in S) keep[k] = S[k];
         S = Object.assign(migrate(JSON.parse(raw)), keep); lsSet(SK_BEFORE, null); save(); renderAll(); syncBodyFor = ""; renderSync(); toast("↩️ Put back. It syncs to your other devices in a few seconds."); }
       catch(e){ toast("Couldn't undo: that saved copy is damaged."); }
@@ -5570,7 +5676,7 @@ $("importFile").addEventListener("change", e=>{
   f.text().then(txt=>{
     const p = JSON.parse(txt); if(!p || typeof p!=="object" || !(Number.isInteger(p.v) && p.v>=1 && p.v<=DATA_V)) throw new Error("bad");
     if(!confirm("Replace your current progress with this backup?")) return;
-    S = migrate(p); save(); renderAll(); toast("Backup restored!");
+    S = migrate(p); save(); renderAll(); syncForget(); toast("Backup restored!");
   }).catch(()=>toast("That file doesn't look like a Life Login backup.")).finally(()=>{ e.target.value = ""; });
 });
 // editing a routine reuses the add form: name, emoji and how often (daily, a few times a week, or on a schedule)
