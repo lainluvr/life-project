@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>Life Login</title>
-<meta name="theme-color" content="#7867d6">
+<meta name="theme-color" id="themeCol" content="#0f1211">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,21 +15,21 @@
 <link rel="icon" type="image/png" id="favIco" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAA4xSURBVHhe1Zv5U9T3Hcb5W/pTf+g0zX2YJk3b/JBMmrbTZtJ2Op1mOmkEll12uZdDERQRBeQ+5BC55KuioKzcx97AcookxhjTnJM2nbSJufXpPJ/9fpfd77EHoG1/eGZFheH1fD7v53Mn5by6mVFsfl/K/euGZN8bVH6YCpPXhYpCWpP2yyoOaUUqoVJXpFKhZaFDlCmoMqGAVB6mI6ZFoaOUeV46al6UjpnnhaoUWfxSdUheqUbIL9VavCHVWzxSvdUjNYTkkppkNdu21GpzCp2Q1Ze/LCXlvXbVUZF9Cwcs76HE8h5Khd7FQcu7OJT+N6EyWYfT30G59R2U297BEdtNoQrbTRy1vS10LIO6gcqMG6gSegvVmW/huNB11GReRy2V9SbqZNVnXUND1htoyL6Gxuw3hJqyX0czlbOJlpxNtMo6kXMVJ3Kvok1oA+25G+jI3UBn7hV05l3Bybwr6MpbFzpF2dfQLavHvope+yr68qkV9OevYLj0BpLY8oS3791A/t4rKJBVmLwuVCRrX/Ia9lMp1CqKU1ZxIGUVJSkrKEldQanQMg7KOmRaQpmsw0IBlJsCOJJGLaJC1tG0BRw1L+CY0DwqzfOooix+VFv8OC7kQw2V7kNtuleoLt2LeiEPGqxBNVrdQk1WN5ptrpBabE602pw4kUHNoU1Wf/4Sktjl2fIR8LIB4fDCgJS1EHhQBvBhBoTDlycIHzTAFzKgVjYgFnxTCNwlwBXRAAW+PWMOpxUD2O3jhd8y4N7Ai5bfJrzS8nrw7RmzGChYQhKDjjVvBK90+3B4w25/N+AF+Pbhg91eC9+RGWYAAy9azccFb1rShU+05rXwidW8Fn6r5sPhOzNnIRUEggYw6Y3g72Xg7RQ+WuCFwwcNmMEZGlC4d10YYFTz9zbwtgzYTrdvDQs9o26vwJ8MGZC8LnGM14O/14G3E/hYgaeGp84WLCKJszsaYARv2O13Gf5upr0efFfWDM4WygZwhrcbgbcj+ATS3jjw4oWfxqmsaZwLGrAmcXq7U/h7HXha+OiBp4anBgsXkMRFDef24YF3t+Hv5vQ2XvjucAO4qLk7gbeggY8VeHUWry58vNPbaPCKAd1ZU0LnaQCXszRgt+Er2DNSVlCZtqCB1ws8qtoUQK15HsfTAsIAAb4rgaeF78mewvmi+aABXNIm2u2jwR9OXkPfgX6sdlmDrW+e16n5cHgfatIWMFd/GO8Nv4TZuiOoM8/HqPmdwVMXivw0YEXiWj4R+Og1v4Cy5HVs9u8FAt/HQGkPjqSsRa35KtMSpAN9gPchwH8fbnsegVQ8gNq0RQP47dR8OPwkerMnMcQewJ0cGqAHv53p7aG9G2i3j+Cr2R8LmM2+ZJS9toGqtAVdeAZeVeoyrnRbAN/9+HruSfG51mVFjWkpbnjO7ROB7xMG+JHEbSzu5Oy05oNdfx11tjm8OfCqaM1vnXvwjfMJOI7V4ZhpCVVpAdSleyLga8yLOGl34Nb0M/jO9bgwgJ+fTf0MXXkONFp8u1PzsgEKPDVc5EMS9/C4jbUTeH4eNQXgbS3ClzNPAZ6HBQj1rfMJ3PE8jI9HfgWppE8EXfhQV5myCndjSaj1FfFrT8NB1JmW0LrTmteB78+ewPA+YcCyxD287cKz24tPUwCu5mLcmv6pAA4Z4Hoct92P4MPh32LgwGnZgCB8ncWHJpsTfx/5paj7cAP49ceXfo0TmbNosbm3Dy8Hnhq+P2cCFxUDuIG5vcCLnOSUJ6+h1urG6wxA74Oi9b+e24ORo42oTF3G8bRFNFjdoXG+OnUZjoomUS7h8NQ3c3twx/sQRiua0JC2uAP4rZoPhz+dM4FL+7xI4tY1d2+3E3h6k5zyvevoyLuEL2efAubvw9XeVBxJvoJaiz9ihteQ7kFt2gLePvMK4HtQY4AoA++DeFt6Bc0WH9ps0eFjBZ4afiBnfMsAbl2r4WN1ez14TnFrzD4cTVnF6/3JYhg8U9ojWl89va0xBTCwXxIhSanhKdGDnHtwrvi0MMEIXm2AUc0r8KdzxoUBI8IA07LEffudw8vT23SfSHyppBdrJ61iaqud3npQlbKK9S4r4HtAAx7RC3wPYKMrHY1pAXRkzBnCxwo8NbxEA/Z7kcQTGx5a7BRePb09ztmfaVEMeeHwnOFVJq+L2mdAGrW+IqWHjFc0otG0hHare1fgpdxxOPZ7aEBA4onNjuE109vgWK/As94Zeh0545hvKRLh+J37MQ2wnr5zPYav5p5EoLUQ/fYRtFr8aLe5cSprJq6018KP4UzuGC7TAJ7R8bhqO4EXbXqr1HxN2iKqTUvoLTyPpfZc/HvyWdGt2fpq0Gji/+f3fTb5LNY6sjG4/wza073otLliBp4e/NncMYyGDMh6MyH4eNfzteYF9BYOYrM3FV9xVPDdL1pTDZeI+P00gj/vet9eDBUPoCtjzhCe4HrwZ3NHMbrfHTSAh5TxwkcEns56nqu6OotfqC17Av8cfR6Y/2HCLR5L3zofF8Psp2PPY8A+gp7MGQ280vLCABk+aMAozuWOYowG8HhaMSBeeHXgKfBcy5+0jwhwrul7CoYEePjMcDfF2SJ//vl9Z9GdMasLH97y4fDn8kYxViwbwCPqhOBVgRfcyfGj0ebCJ5dfwGZvCo6bllBv8cPdWIovZ54Odn/3oxqI7Yg/h2XAdUeguRjdSusnAD+YN4rxYheSeDmB5/OJwWtrvsq0gotHWgD/j/DFzNM4Zb8khjyu6fnnhdYifDr2nPjF1fP+eMU1Bb//X2PPYeVEPgaLBtFldW0D/rLQhDDAPC81ZL9hCB9P4PGTXf76wF/EtFas5JpKUGNaFuv5BosftaYldGZPYK72CP7heFFMczkUqiGNxPXCJ44X4as/LGq+M92Lbp7xx+j2SuCp4c8LA5w0YFHirQw9+FiBF76k7S0aFL8op69sKUI22dxoMM+H1vItVg/qTQG0Z85gs8ckm6CFVYuLomu9qejNmUCHxYeezNm4Ak+BVwxgt1fgqUkawPs4NMAI3ijw6q1u1FrmUZm6io6cUdw8+yfc8Wyt6hh8yx05aLXNBdf0NhfaMmbFqq4l3YcTVhc+HH4pZkDy3z8afgmnOPvLcOoOdXrwEd1eA+/ABbsDkwdkA3gnxxBeJ/DY8lzddeY5sNSRjc+nIvcAgtoT7LaXX4Cn8SA6sydxwuYSS1ouaJrMi5isrMOdGL2ArT9bVYOOdF9U+Og1r4UfsjswRQN4E4sXkozhtTXPbl+VugJn/SFg9Xua3RxF3zj3AAs/EBo62I1mTmHlJW1bhhNd2ZP4xPEL3DYYHfj3rPu+nLGo43x0+K2aD4enpg/MyQbkbCYEH1zPe9GSMYvJ6mp8dPE3uK3qAcwCztpunvkzRsrb5M2MYOsrS9oW8wIWW/YZrgj594Hm/eiUWz8WfLTAi4QfwbB9RDbA4pd4FU2d+HrdPnxVxz37RqZ/6rIwY4O7usrOjpMLnUfhrCsXuzlN5gUNPFd0XNmdKRrEF9M/0cwU+fWtqWfEUGeU9trA2zJAHXgXVAZctI9ghgbwAiLv4MWT9lvr+cgTmzox1o/gi+lnQjO/D4ZeRrMIO7fxTk7mDNrSfSLh1b2AX1/rMaHL6o4Jr3R7fXhHBDxbnvDCgJLZLQMM0z4GfHDf3oX6tMXg0OZ7QGiutgKNaYshcA28vJ5vt3pxuaxD9BhmBuH5SSNHyzpwyubSwBvWvB68PRJeMeBS/iXMBg3wSryBaZT2evB6x1UN5gUMHeoSM8HPJ3+O7txR0frR4MU2lhjeZvHBhd+FhlF+vn/+DyL4+rMn44OPkvZ68NQcDeDdW14/jRZ4seA5yQnez3Hh3cE/YqU9F03meUN49QZme7oP7toKYR7Dk6OKu6YSXVaPAI8PPnrgqeFHhAEzNMAv8e5tIvBG5/Mc5zuzptDBgBP7d7HhuZnBnZ3+3FF8eOFlcZz2wfnf43TuGPqyprbqXRN48cErBqjhR/IvwkkDeNuaF49jwcd7Pt9mc6I9w6kLH20Pr5v39vIcGCtrh2R3oC9rOgQff+BFpn144F1UwTtoQKlsAG9dxwu/a+fzmg3MCfRmTqOb090weMNur4HXpn3IAB14R8FFuEqngwbwyrkRvFHN7wh+GxuY2prXBp4evLrbK/CXC4bhpgF8bMD79onB6x9R68Hr1XyiG5haeKOajx9+tGAYHmGA1SPxsYERvFHgqeH1an434Hcr8MLhqTFhwBSS+MSELy2Maj5a4EVreU2319S8Pnx44MVaz6trPlrghcOz9WmA96BsAJ+Y6MHfvcCLDb/bgRcJP4SxwiHFAJcwwAj+/ynwEoEfLxyC7+Akkviyig+MdiPw9OETq3ktvFHNxx94evAThUPwhwywryUUeHrw9zrwdgZ/QUgYwPd0fFYWDLzE7turW14xYDs1n+h6PrFuHzSA8IoBk4UXMB9pwH8/8PThtYGXWNoP6cILAw5NBA3go8J7CW9Y83rwuxR4avipovNYoAF8SsoXlf+rab8bgacHTy0qBvA56b0OPC383Q08Nfy0MGAcScFHxCt3DT5U75rAiw8+keltIvAzRYMIKAbwIbEaXju3nwmDl9M+RrePhB83gFelvarbK4EXDX4r6Ycjxvlo8NRS2TiS2m1zI8MlN8RDYr6l5WtKio8K+ayM4usqPjDiGxu+sqD42ID37XnlnLeuefGYd295/ZQ3MHkHj+JVNN7G4oUk3snhtRTezODlBJ7P84iap7Q8qORZHY+reGLDPXtqpoSaFRuY3MPjNhZ3criZwfU8l7Rc1XFhw6ktxRkex3iKSU8x8Fjz7PaBsnEBf73ag/8Atho+swU/6V4AAAAASUVORK5CYII=">
 <style>
 :root{
-  --bg:#f3f1f9; --panel:#ffffff; --panel2:#f0edf8; --text:#1d1a2b; --muted:#6b6580; --line:#e1dbee;
-  --accent:#7c4dff; --accent2:#ff5fa2; --good:#18a46b; --warn:#d98200; --bad:#d64545; --gold:#e8a000; --rare:#2f7cf6;
+  --bg:#ecefec; --panel:#ffffff; --panel2:#f1f4f1; --text:#16201b; --muted:#5c6a63; --line:#dde3de;
+  --accent:#7c4dff; --accent2:#ff5fa2; --good:#1f8a5b; --warn:#935600; --bad:#cc3f35; --gold:#e8a000; --rare:#2f7cf6;
   --shadow:0 2px 10px rgba(40,20,90,.07);
   --wood:#8a5a32; --wood2:#5f3b1d; --shelfback:#efe3d3;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0e0c16; --panel:#181524; --panel2:#221e31; --text:#ece9f6; --muted:#958fac; --line:#2e2942;
-    --good:#2fd08e; --warn:#ffb340; --bad:#ff6b6b; --gold:#ffc23d; --rare:#5a9bff;
+    --bg:#0f1211; --panel:#1a1e1c; --panel2:#252b28; --text:#eef2ef; --muted:#97a39d; --line:#303834;
+    --good:#4cc38a; --warn:#f0b04a; --bad:#f2695c; --gold:#ffc23d; --rare:#5a9bff;
     --shadow:0 2px 14px rgba(0,0,0,.4); --shelfback:#2a2119;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e0c16; --panel:#181524; --panel2:#221e31; --text:#ece9f6; --muted:#958fac; --line:#2e2942;
-  --good:#2fd08e; --warn:#ffb340; --bad:#ff6b6b; --gold:#ffc23d; --rare:#5a9bff;
+  --bg:#0f1211; --panel:#1a1e1c; --panel2:#252b28; --text:#eef2ef; --muted:#97a39d; --line:#303834;
+  --good:#4cc38a; --warn:#f0b04a; --bad:#f2695c; --gold:#ffc23d; --rare:#5a9bff;
   --shadow:0 2px 14px rgba(0,0,0,.4); --shelfback:#2a2119;
 }
 *{box-sizing:border-box}
@@ -38,20 +38,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-a
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px 60px}
 
-/* header + tabs */
-header.top{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;padding:12px 0 14px}
-header .wrap{padding-bottom:0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.brand{font-weight:800;font-size:20px;letter-spacing:.3px}
-.stats{display:flex;gap:6px;flex-wrap:wrap}
-.pill{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lvl{flex-basis:100%;display:flex;align-items:center;gap:10px;font-size:14px}
-.lvl b{white-space:nowrap}
-.bar{flex:1;height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
-.lvl small{opacity:.9;white-space:nowrap;color:#fff}
-nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
-nav.tabs button{border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:10px;cursor:pointer;white-space:nowrap}
-nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* tabs */
+.bar{flex:1;height:8px;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.stats{display:none}
 section{display:none}
 section.on{display:block}
 
@@ -192,7 +182,6 @@ details summary{cursor:pointer;color:var(--muted);margin-top:8px}
 .rclear{margin:2px 0 12px;font-size:14px;color:var(--muted)}
 .dnutri:not(:empty){margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
 /* ---- tidy-up: shared bits ---- */
-header.top .stats{display:none}
 .qh{border:1px solid var(--line);background:none;color:var(--muted);width:22px;height:22px;border-radius:50%;font:inherit;font-size:12px;font-weight:700;cursor:pointer;flex:none;padding:0;vertical-align:middle;margin-left:4px;line-height:1}
 .qh:hover{border-color:var(--accent);color:var(--accent)}
 .hint{margin-top:0}
@@ -315,7 +304,7 @@ dialog.wide{width:min(640px,94vw)}
 .mini .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .loglist div{font-size:12.5px;padding:3px 0;border-bottom:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nline{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-body.widget header.top, body.widget nav.tabs{display:none}
+body.widget header.top{display:none}
 body.widget .wrap{max-width:none;padding:12px}
 
 /* wellbeing */
@@ -587,7 +576,7 @@ body.nagfix{padding-bottom:190px}
 .cday.today{box-shadow:0 0 0 2px var(--today)}
 .cy.today.sel,.cday.today.sel{outline-color:var(--today)}
 .wm .wltoday{background:color-mix(in srgb,var(--today) 28%,transparent);border-radius:6px;padding:1px 5px;font-weight:700;color:var(--text)}
-.wm i.nowc{outline:2px solid var(--today);outline-offset:0;position:relative;z-index:1}
+.wm i.wmnow{outline:2px solid var(--today);outline-offset:0;position:relative;z-index:1}
 .stchart text.today{fill:var(--today);font-weight:800}
 #alarmStatus{display:block;margin-top:6px}
 @media (max-width:520px){ .cyear{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px} }
@@ -752,7 +741,7 @@ input.emo{cursor:pointer;text-align:center;font-size:19px;padding-right:20px!imp
 .rcgrid.wk .rcd span{white-space:normal;letter-spacing:0;font-size:15px;text-align:center;overflow-wrap:anywhere}
 .rcd{cursor:default}
 /* ---- Learning record: a calmer, more formal look ---- */
-.lr{--serif:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+.lr{--serif:var(--disp)}
 .lr .eyebrow,.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
 .lrtitle{font-family:var(--serif);font-size:26px;font-weight:600;margin:2px 0 0;letter-spacing:.2px}
 .lrh{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);flex:1}
@@ -884,15 +873,7 @@ a.btn{text-decoration:none}
 
 /* ---------- calm theme: quiet at rest, color shows up when you interact ---------- */
 :root{--tint:color-mix(in srgb,var(--accent) 12%,var(--panel));--tint2:color-mix(in srgb,var(--accent) 22%,var(--panel));--ring:color-mix(in srgb,var(--accent) 55%,transparent);--ease:cubic-bezier(.2,.7,.3,1)}
-header.top{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,var(--panel)),color-mix(in srgb,var(--accent2) 10%,var(--panel)));color:var(--text);border-bottom:1px solid var(--line)}
-header.top .brand{color:color-mix(in srgb,var(--accent) 70%,var(--text))}
-.pill{background:var(--panel);border:1px solid var(--line);color:var(--text);transition:border-color .2s var(--ease),background .2s var(--ease),transform .15s var(--ease)}
-.pill[data-act]:hover{border-color:var(--accent);background:var(--tint);transform:translateY(-1px)}
 .bar{background:color-mix(in srgb,var(--accent) 15%,var(--panel2))} .bar i{background:var(--accent)} .lvl small{color:var(--muted)}
-/* tabs: a soft tint and an underline instead of a solid block */
-nav.tabs button{transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease);position:relative}
-nav.tabs button:hover{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
-nav.tabs button.on{background:var(--tint2);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
 /* buttons respond to hover and press */
 .btn{transition:background .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease),box-shadow .2s var(--ease)}
 .btn:not(:disabled):hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--tint)}
@@ -901,9 +882,6 @@ nav.tabs button.on{background:var(--tint2);border-color:color-mix(in srgb,var(--
 .btn:not(:disabled):active,nav.tabs button:active,.pill[data-act]:active{transform:scale(.96)}
 :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);outline:none}
-/* cards wake up a little under the pointer */
-.card{transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
-@media (hover:hover){ .card:hover{border-color:color-mix(in srgb,var(--accent) 28%,var(--line));box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 10%,transparent)} }
 /* to-do bar: still changes look every time, but in soft tints instead of neon */
 .nag[class*="nv-c"]{--nc:var(--warn)}
 .nag.nv-c1{--nc:#d9a52b} .nag.nv-c2{--nc:#3fa89e} .nag.nv-c3{--nc:#c9608a} .nag.nv-c4{--nc:#4f82d1}
@@ -919,13 +897,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} .btn:active,nav.tabs button:active{transform:none} }
 
 /* ===== phone layout: app-style bottom bar (Home, Time, Cards, Care, You) ===== */
-.bnav, #dQuick, .mback{display:none}
+#dQuick{display:none}
 @media (max-width:700px){
   html, body{overflow-x:hidden;overscroll-behavior:none;touch-action:pan-y}
   input, textarea, select{font-size:16px!important}   /* 16px stops the phone zooming in when you tap a box */
-  nav.tabs, header.top .stats, .mhide, #tab-dash .panel.core{display:none!important}
-  header.top{padding:10px 0}
-  header.top .brand{font-size:18px}
+  .mhide, #tab-dash .panel.core{display:none!important}
   .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   #nagBar, body:not([data-tab="dash"]) #fileBar{display:none!important}
   /* Time: just the day, no intro text or color key */
@@ -935,12 +911,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   #todoDlg[open]{display:flex;flex-direction:column}
   section{padding-top:12px}
   .toasts{bottom:calc(76px + env(safe-area-inset-bottom))}
-  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:600;padding:4px 0;cursor:pointer;border-radius:10px}
-  .bnav button span{font-size:22px;line-height:1;filter:grayscale(.7);opacity:.75;transition:transform .15s var(--ease)}
-  .bnav button.on{color:var(--text)}
-  .bnav button.on span{filter:none;opacity:1;transform:translateY(-1px) scale(1.08)}
-  .bnav button.on::after{content:"";width:18px;height:3px;border-radius:2px;background:var(--accent);margin-top:1px}
   /* Home */
   #dQuick{display:grid;gap:8px;margin-bottom:12px}
   .dlights.shut{display:none}
@@ -957,8 +927,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   .rtiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rtile{font-size:15px;min-height:54px}
   .dash .panel{padding:14px}
-  /* back to You */
-  .mback{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;font-size:15px;padding:2px 0 10px;cursor:pointer}
   /* Care / Body switch */
   .mseg{display:flex}
   /* Cards: one big card at a time */
@@ -975,10 +943,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 .cardshead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}
 .cardshead h2{margin:0;font-size:22px}
 .cardshead small{color:var(--muted)}
-.youhead{display:flex;align-items:center;gap:14px}
-.youav{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--accent),var(--accent2));flex:none}
-.youhead b{display:block;font-size:20px}
-.youhead small{color:var(--muted)}
 .youstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center}
 .youstats div{background:var(--panel2);border-radius:12px;padding:10px 4px}
 .youstats b{display:block;font-size:18px}
@@ -991,39 +955,207 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 .yrow b{display:block;font-size:15.5px}
 .yrow small{display:block;color:var(--muted);font-size:13px}
 .yrow .qa{color:var(--muted);font-size:20px}
+/* ==================== the 2027 look ====================
+   Surfaces and controls stay neutral. Color is for meaning: red = behind, amber = started, green = done, purple = over.
+   --accent (picked in Settings) marks today, progress and links. The floating dock is the only thing that hovers. */
+:root{--disp:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --r:24px;--r2:16px;--link:color-mix(in srgb,var(--accent) 70%,var(--text));--dock:color-mix(in srgb,var(--panel2) 94%,transparent);--dockline:color-mix(in srgb,var(--text) 9%,transparent);
+  --tint:color-mix(in srgb,var(--text) 5%,var(--panel2));--tint2:color-mix(in srgb,var(--accent) 16%,var(--panel));--shadow:none}
+html{background:var(--bg)}
+body{font:16px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;padding:0 20px calc(140px + env(safe-area-inset-bottom))}
+.ic24{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* page title */
+header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px}
+header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+header.top h1{margin:0;font:700 32px/1.1 var(--disp);letter-spacing:-.6px}
+body[data-tab="dash"] header.top{display:none}
+.hback{display:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);color:var(--text);place-items:center;cursor:pointer;margin-left:-4px}
+.dashbar{margin:0 0 18px;padding-top:calc(26px + env(safe-area-inset-top))}
+.dashbar b{font:700 32px/1.1 var(--disp);letter-spacing:-.6px}
+.dashbar small{font-size:15px;display:block;margin-top:5px}
+.dashbar{flex-wrap:nowrap;align-items:flex-start} .dashbar .btn{background:none;color:var(--muted);font-size:14px;padding:8px 0;flex:none} .dashbar .btn.primary{padding:8px 18px;color:var(--bg);background:var(--text)}
+
+/* the dock */
+.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
+.dock nav{display:flex;gap:2px;padding:6px;border-radius:999px;background:var(--dock);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--dockline);box-shadow:0 10px 34px rgba(0,0,0,.22)}
+.dock nav button{border:0;background:none;color:var(--muted);font:600 11.5px/1 var(--disp);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:82px;height:56px;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.dock nav button:hover{color:var(--text)}
+.dock nav button.on{background:color-mix(in srgb,var(--text) 11%,transparent);color:var(--text)}
+.dock .bnav{display:none}
+.plus{width:68px;height:68px;flex:none;border:0;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.22);transition:transform .15s var(--ease)}
+.plus .ic24{width:28px;height:28px;stroke-width:2.2}
+.plus:active{transform:scale(.92)}
+body.widget .dock{display:none}
+.toasts{bottom:calc(104px + env(safe-area-inset-bottom))}
+.toast{border-radius:999px;padding:12px 20px;font-weight:600;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.toast.big{background:var(--text);color:var(--bg);border:0;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+
+/* surfaces */
+.card,.panel,.dlights,.tdrow{border:0;border-radius:var(--r);background:var(--panel);box-shadow:none}
+.card{padding:22px;margin-bottom:16px}
+.panel{padding:20px}
+.card:hover{border-color:transparent;box-shadow:none}
+.core{background:var(--panel)}
+.card h2,.panel h3,.lrh,.lrtitle,dialog h2,.twocol h3{font-family:var(--disp);font-weight:700;letter-spacing:-.2px}
+.card h2{font-size:20px;margin-bottom:10px}
+.panel h3{font-size:18px;text-transform:none;color:var(--text);margin-bottom:14px}
+.panel h3 small{font-size:13px;font-weight:500;letter-spacing:0;font-family:"Segoe UI",system-ui,sans-serif}
+.lrh{font-size:19px;border-bottom:0;padding-bottom:0} .lr .cardhead:has(.lrh){border-bottom:0;padding-bottom:0}
+.lrtitle{font-size:24px} .lr .eyebrow,.eyebrow{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
+.lrstats{border-top:0;gap:8px} .lrstats div{background:var(--panel2);border:0!important;border-radius:var(--r2);padding:12px 14px}
+.lrstats b{font-family:var(--disp);font-weight:700} .lrstats small{text-transform:none;letter-spacing:0;font-size:12.5px}
+.sectlabel{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;margin:20px 0 6px}
+.ctile .tl,.kleft small{text-transform:none;letter-spacing:0}
+.stat,.kpi,.wtstats div,.youstats div,.recap,.estres{border-radius:var(--r2)}
+.kpi b,.calbig b,.kleft b,.protnow b,.wtstats b,.youstats b,.stat b,.ctile .big,.nowt,.montab b{font-family:var(--disp);letter-spacing:-.3px}
+.calbig b,.protnow b{font-size:40px;line-height:1}
+.item,.story,.hd,.mini,.wtrow,.purow,.wkhrow{border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.item{padding:12px 2px}
+.settitle,.cardshead h2,.mback{display:none!important}
+.cardshead{justify-content:flex-end}
+
+/* controls */
+.btn{border:0;border-radius:999px;padding:10px 18px;min-height:42px;font-weight:600;background:var(--panel2);color:var(--text)}
+.btn.sm{padding:6px 13px;min-height:34px}
+.btn:not(:disabled):hover{background:color-mix(in srgb,var(--text) 10%,var(--panel2))}
+.btn.primary,.btn.primary:not(:disabled):hover{background:var(--text);color:var(--bg);box-shadow:none}
+.btn.primary:not(:disabled):hover{opacity:.88}
+input:where(:not([type=checkbox],[type=radio],[type=range],[type=color])),select,textarea{border:1px solid transparent!important;border-radius:14px!important;background-color:var(--panel2);min-height:44px}
+select{padding:8px 12px}
+textarea{padding:12px 14px!important}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:none}
+.chip,.lchip,.brush,.tag{border-color:transparent}
+.chip{padding:9px 15px}
+.chip.on{background:var(--text);border-color:var(--text);color:var(--bg)} .chip.on small{color:inherit;opacity:.75}
+.seg{border:0;border-radius:999px;padding:5px;background:var(--panel)}
+.seg button{border-radius:999px;padding:10px 12px}
+.seg button.on{background:color-mix(in srgb,var(--text) 11%,var(--panel));box-shadow:none}
+.settabs{top:calc(10px + env(safe-area-inset-top));box-shadow:0 0 0 6px var(--bg)}
+.check{border-radius:50%;width:30px;height:30px}
+.linkbtn,.pgo:hover,.wkhow summary,.calyear summary,.calest summary,.ufoot a,.kc.unk{color:var(--link)}
+.gbar i,.exdom .bar i{background:var(--accent)}
+.qh{border:0;background:var(--panel2);width:26px;height:26px}
+.x{min-width:32px;min-height:32px}
+dialog{border:0;border-radius:28px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(6,10,8,.55)}
+.more .menu{border:0;border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.32)}
+
+/* tiles and lists */
+.rtile,.rr,.ctile,.ucard{border-radius:var(--r2);border-color:transparent}
+.rtile{padding:12px 14px;min-height:56px;font-size:14.5px}
+.rtile.done,.rr.full{border:0;opacity:.45}
+.rtile.over,.rr.over{border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.rr.due{border-color:transparent}
+.rmain .rck,.rtile .rck{border:0;width:auto;height:auto;margin:0;font-size:17px;color:var(--good)}
+.hr small{margin-bottom:3px;line-height:1.2} .drow{margin-bottom:9px}
+.blk{border-color:transparent;border-radius:8px;height:34px}
+.cday{border-radius:14px;border-color:transparent}
+.cday.hit{background:#1b8048} .cday.miss:not(.over){background:#c73a3a} .cday.miss.over{background:#7c4be0}
+.fcbox,#wkStatus .due{color:var(--link)}
+.dreview,.qbtn{border:0!important;border-radius:var(--r)!important;box-shadow:none!important}
+.yrow{padding:16px 22px;border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.yrow .yi{width:44px;height:44px;border-radius:14px;background:var(--panel2);display:grid;place-items:center}
+.card.ylist{padding:6px 0}
+.youstats{margin-top:0}
+.fcf,.fcb{border-radius:28px!important;border-color:transparent!important}
+.fcf p,.fca{font-family:var(--disp)}
+
+/* do this now */
+.nowc{border-radius:28px;padding:22px;margin-bottom:16px;background:color-mix(in srgb,var(--accent) 74%,#000)}
+.nowc.late{background:#c0392b}
+.nowc.clear{background:#1d6b49}
+.nowtop{font-size:14px}
+.nowt{font-size:32px;line-height:1.12}
+.nowbar{height:5px;margin:12px 0 22px}
+.nowc p{margin:8px 0 20px;font-size:15.5px}
+.nowf input,.nowf input:focus{background:rgba(255,255,255,.18)!important;color:#fff;font-size:20px;font-weight:600;padding:12px 20px;border-radius:999px!important}
+.nowf input:focus{border-color:#fff!important}
+.nowf input::placeholder{color:rgba(255,255,255,.72)}
+.nowgo{border-radius:999px;min-height:58px}
+.nowft button{text-decoration:none;opacity:.92}
+.nowft button:hover{text-decoration:underline}
+
+/* log something: a sheet that opens from the + or the home bar */
+.jotbar{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:999px;background:var(--panel);color:var(--muted);font:inherit;text-align:left;padding:18px 22px;margin-bottom:16px;cursor:pointer}
+.jotbar .ic24{color:var(--text)}
+#logDlg{width:min(94vw,560px);max-height:86vh;overflow:auto}
+#logDlg .jot{padding:0;margin:0;background:none}
+#logDlg .jothead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px} #logDlg h2{font-size:24px;margin:0}
+#logDlg textarea{min-height:110px;font-size:18px}
+
+/* home panels pack together at their own height (JS sets --span) */
+@media (min-width:701px){ .dash{grid-auto-rows:1px;row-gap:0!important} .dash > .panel{align-self:start;grid-row:span var(--span,200)} }
+
+/* the to-do bar on the PC: same changing tints and spots, no stripe */
+.nag,.nag[class*="nv-c"]:not(.nv-c0),.nag.filebar{border:0;border-radius:var(--r);padding:14px 18px;box-shadow:none}
+.nag.nv-p2,.nag.nv-p3,.nag.nv-p4{bottom:calc(104px + env(safe-area-inset-bottom));box-shadow:0 10px 34px rgba(0,0,0,.25)!important}
+body.nagfix{padding-bottom:120px}
+#nagBar:not(.nv-p2):not(.nv-p3):not(.nv-p4){margin-top:20px}
+
+@media (min-width:1000px){
+  #tab-dash.on{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr;column-gap:16px;align-items:start}
+  #tab-dash > *{grid-column:1/-1}
+  #dNow,#tab-dash > .jotbar,#tab-dash > #dReview{grid-column:1}
+  #tab-dash > #dLights{grid-column:2;grid-row:2/5;align-self:stretch;margin:0 0 16px;padding:22px}
+  .dlights .lhead{font-size:18px} .dlights .lhead small{font-size:13px} .lchip{padding:9px 14px 9px 12px;font-size:13.5px}
+  .dash{gap:16px}
+}
+@media (max-width:700px){
+  .wrap{padding:0 16px calc(124px + env(safe-area-inset-bottom))}
+  header.top{padding:calc(18px + env(safe-area-inset-top)) 0 6px}
+  .dashbar{padding-top:calc(6px + env(safe-area-inset-top))}
+  header.top h1,.dashbar b{font-size:30px}
+  body:is([data-tab="brain"],[data-tab="putoff"],[data-tab="money"],[data-tab="settings"]) .hback{display:grid}
+  .dock{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;gap:8px;max-width:none}
+  .dock .bnav{display:flex;flex:1;min-width:0;gap:0}
+  .dock nav.tabs{display:none}
+  .dock nav button{flex:1;min-width:0;height:52px;font-size:11px;gap:4px}
+  .plus{width:66px;height:66px}
+  .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
+  .card{padding:18px;border-radius:22px;margin-bottom:12px} .dash .panel{padding:18px;border-radius:22px}
+  .nowc{padding:22px;margin-bottom:12px} .nowt{font-size:32px} .jotbar{margin-bottom:12px}
+  .qbtn{padding:16px 18px;background:var(--panel)} .qbtn.go{background:var(--tint2)} .qbtn b{font-size:16.5px}
+  #tab-cards .fcbtns{bottom:calc(88px + env(safe-area-inset-bottom))} #tab-cards .fcbtns .btn{border-radius:999px;min-height:58px}
+  .yrow b{font-size:17px}
+  .settabs{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;scrollbar-width:none;border-radius:999px}
+  #logDlg{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;margin:0;border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));bottom:var(--kb,0px);max-height:calc(100dvh - var(--kb,0px) - 40px);animation:sheet .28s var(--ease)}
+}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){ #logDlg{animation:none} }
 </style>
 </head>
 <body>
-<nav class="bnav" id="bnav" aria-label="Main">
-  <button data-tab="dash"><span>🏠</span>Home</button>
-  <button data-tab="time"><span>⏳</span>Time</button>
-  <button data-tab="cards"><span>🃏</span>Cards</button>
-  <button data-tab="care"><span>🌿</span>Care</button>
-  <button data-tab="you"><span>👤</span>You</button>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="4" y="7.5" width="12" height="12.5" rx="2.5"/><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"/></symbol><symbol id="i-care" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20z"/></symbol><symbol id="i-you" viewBox="0 0 24 24"><circle cx="12" cy="8.300" r="3.800"/><path d="M5 20c.8-4 3.600-6 7-6s6.200 2 7 6"/></symbol><symbol id="i-skills" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></symbol><symbol id="i-todo" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.500 12.200l2.500 2.500 4.600-5"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M14.700 9.400c-.6-.9-1.600-1.300-2.700-1.300-1.500 0-2.700.7-2.700 1.900s1.100 1.700 2.700 2 2.800.8 2.800 2.100-1.300 1.900-2.800 1.900c-1.200 0-2.300-.5-2.900-1.400M12 6.300v1.800M12 16v1.700"/></symbol><symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.500M17 7h3M4 17h3M11.500 17H20"/><circle cx="14.800" cy="7" r="2.200"/><circle cx="9.200" cy="17" r="2.200"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.500 19.500l1-4L16 5a2.100 2.100 0 0 1 3 3L8.500 18.500zM14 7l3 3"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol></svg>
+<div class="dock">
+  <nav class="bnav" id="bnav" aria-label="Main">
+    <button data-tab="dash"><svg class="ic24" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+    <button data-tab="time"><svg class="ic24" aria-hidden="true"><use href="#i-time"/></svg>Time</button>
+    <button data-tab="cards"><svg class="ic24" aria-hidden="true"><use href="#i-cards"/></svg>Cards</button>
+    <button data-tab="care"><svg class="ic24" aria-hidden="true"><use href="#i-care"/></svg>Care</button>
+    <button data-tab="you"><svg class="ic24" aria-hidden="true"><use href="#i-you"/></svg>You</button>
+  </nav>
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <button data-tab="dash"><svg class="ic24" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+    <button data-tab="brain"><svg class="ic24" aria-hidden="true"><use href="#i-skills"/></svg>Skills</button>
+    <button data-tab="time"><svg class="ic24" aria-hidden="true"><use href="#i-time"/></svg>Time</button>
+    <button data-tab="putoff"><svg class="ic24" aria-hidden="true"><use href="#i-todo"/></svg>To do</button>
+    <button data-tab="care"><svg class="ic24" aria-hidden="true"><use href="#i-care"/></svg>Care</button>
+    <button data-tab="money"><svg class="ic24" aria-hidden="true"><use href="#i-money"/></svg>Earnings</button>
+    <button data-tab="settings"><svg class="ic24" aria-hidden="true"><use href="#i-settings"/></svg>Settings</button>
+  </nav>
+  <button class="plus" data-act="logOpen" aria-label="Log something"><svg class="ic24" aria-hidden="true"><use href="#i-plus"/></svg></button>
+</div>
 <header class="top">
   <div class="wrap">
-    <div class="brand">✨ Life Login</div>
-    <div class="stats">
-      <span class="pill" title="Skill sessions logged" data-act="goto" data-tab="brain" style="cursor:pointer">📘 <b id="hBrain">0</b></span>
-      <span class="pill" title="Productive hours so far">⏳ <b id="hHours">0</b></span>
-      <span class="pill" title="Things on your to-do list" data-act="goto" data-tab="putoff" style="cursor:pointer">✅ <b id="hPut">0</b></span>
-      <span class="pill" title="Streak: days in a row you logged something">🔥 <b id="hStreak">0</b></span>
-    </div>
+    <button class="hback" data-act="goto" data-tab="you" aria-label="Back to You"><svg class="ic24" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <h1 id="pageT"></h1>
+    <div class="stats"><b id="hBrain">0</b><b id="hHours">0</b><b id="hPut">0</b><b id="hStreak">0</b></div>
   </div>
 </header>
 
 <div class="wrap">
-<nav class="tabs" id="tabs">
-  <button data-tab="dash">🏠 Dashboard</button>
-  <button data-tab="brain">📘 Skills</button>
-  <button data-tab="time">⏳ Time</button>
-  <button data-tab="putoff">✅ To do</button>
-  <button data-tab="care">🌿 Care</button>
-  <button data-tab="money">💵 Earnings</button>
-  <button data-tab="settings">⚙️ Settings</button>
-</nav>
-
 <div id="nagBar" class="nag" hidden></div>
 <div id="fileBar" class="nag filebar" hidden></div>
 
@@ -1031,18 +1163,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 <section id="tab-dash">
   <div class="dashbar">
     <div><b id="dGreet">Hello</b><small id="dDate"></small><small id="dFocus" class="dfocus"></small></div>
-    <button class="btn" data-act="dashEdit" id="dashEditBtn">✏️ Edit layout</button>
+    <button class="btn" data-act="dashEdit" id="dashEditBtn">Edit layout</button>
   </div>
   <div id="dNow"></div>
-  <div class="card jot" id="jotCard">
-    <h2>✍️ What did you do?</h2>
-    <form id="jotForm">
-      <textarea name="text" rows="2" maxlength="800" placeholder="3 eggs, 2 tortillas, 20 pushups, showered" aria-label="Type what you ate and did"></textarea>
-      <div class="jotgo"><button class="btn primary" id="jotBtn">Read it</button><small id="jotMsg" role="status"></small></div>
-    </form>
-    <div id="jotRows"></div>
-    <details class="jotw" id="jotWords"><summary id="jotWordsHead">My words</summary><div id="jotWordsBody"></div></details>
-  </div>
+  <button type="button" class="jotbar" data-act="logOpen"><svg class="ic24" aria-hidden="true"><use href="#i-pen"/></svg><span>What did you do?</span></button>
   <div id="dReview"></div>
   <div class="dlights" id="dLights">
     <div class="lhead" id="dLightsHead"></div>
@@ -1056,19 +1180,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   <div id="dQuick"></div>
   <div class="dash">
     <div class="panel core" data-pid="time">
-      <h3><span>⏳ Where today is going</span><button class="pgo" data-act="goto" data-tab="time" title="Week and patterns">›</button></h3>
+      <h3><span>Where today is going</span><button class="pgo" data-act="goto" data-tab="time" title="Week and patterns">›</button></h3>
       <div id="dBrush"></div>
       <div id="dDay"></div>
       <div id="dSum"></div>
     </div>
 
     <div class="panel" data-pid="today">
-      <h3><span>🧼 Routines</span><small id="dDueCount"></small></h3>
+      <h3><span>Routines</span><small id="dDueCount"></small></h3>
       <div id="dDue"></div>
     </div>
 
     <div class="panel" data-pid="food">
-      <h3><span>🍽️ Food today</span><button class="pgo" data-act="careGo" data-f="nutrition" title="Open Food">›</button></h3>
+      <h3><span>Food today</span><button class="pgo" data-act="careGo" data-f="nutrition" title="Open Food">›</button></h3>
       <div id="dCal"></div>
       <form id="dCalForm" class="dcalform">
         <input name="kcal" type="number" min="0" max="9999" placeholder="kcal" required aria-label="Calories">
@@ -1080,33 +1204,33 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     </div>
 
     <div class="panel" data-pid="todo">
-      <h3><span>✅ To do</span><button class="pgo" data-act="goto" data-tab="putoff" title="Open To do">›</button></h3>
+      <h3><span>To do</span><button class="pgo" data-act="goto" data-tab="putoff" title="Open To do">›</button></h3>
       <div id="dTodo"></div>
     </div>
 
     <div class="panel" data-pid="skills">
-      <h3><span>📘 Skills</span><button class="pgo" data-act="goto" data-tab="brain" title="Open Skills">›</button></h3>
+      <h3><span>Skills</span><button class="pgo" data-act="goto" data-tab="brain" title="Open Skills">›</button></h3>
       <div id="dBrain"></div>
     </div>
 
     <div class="panel" data-pid="glance">
-      <h3><span>📊 <span id="dKpiLbl">This week</span></span><button class="pgo" data-act="setGo" data-g="stats" title="More stats">›</button></h3>
+      <h3><span><span id="dKpiLbl">This week</span></span><button class="pgo" data-act="setGo" data-g="stats" title="More stats">›</button></h3>
       <div class="kpis" id="dKpi"></div>
     </div>
 
     <div class="panel" data-pid="cal">
-      <h3><span>🔥 Calories</span><small id="stCalSum"></small></h3>
+      <h3><span>Calories</span><small id="stCalSum"></small></h3>
       <div id="stCal"></div>
     </div>
 
     <div class="panel" data-pid="heat">
-      <h3><span title="Each square is a day (columns are weeks). Greener means more things done.">🗓️ Consistency</span></h3>
+      <h3><span title="Each square is a day (columns are weeks). Greener means more things done.">Consistency</span></h3>
       <div id="heat"></div>
       <small id="heatInfo" style="display:block;margin-top:6px"></small>
     </div>
 
     <div class="panel" data-pid="weight">
-      <h3><span>⚖️ Weight</span><button class="pgo" data-act="goto" data-tab="body" title="Log your weight">›</button></h3>
+      <h3><span>Weight</span><button class="pgo" data-act="goto" data-tab="body" title="Log your weight">›</button></h3>
       <div id="dWeight"></div>
     </div>
   </div>
@@ -1115,7 +1239,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 
 <!-- CARDS (phone): one big flashcard at a time -->
 <section id="tab-cards">
-  <div class="cardshead"><h2>🃏 Cards</h2><small id="cardsSum"></small></div>
+  <div class="cardshead"><h2>Cards</h2><small id="cardsSum"></small></div>
   <div id="cardsStudy"></div>
   <p class="sub" style="text-align:center;margin-top:14px"><button class="linkbtn" data-act="goto" data-tab="brain">Add or paste cards</button></p>
 </section>
@@ -1123,7 +1247,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 <!-- YOU (phone): profile and everything else -->
 <section id="tab-you">
   <div class="card">
-    <div class="youhead"><div class="youav">✨</div><div><b>You</b><small id="youDate"></small></div></div>
+    <small id="youDate" hidden></small>
     <div class="youstats" id="youStats"></div>
   </div>
   <div class="card ylist" id="youList"></div>
@@ -1131,15 +1255,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 
 <!-- CARE -->
 <section id="tab-care" data-focus="all">
-  <div class="seg mseg" id="careSeg"><button data-act="careGo" data-f="nutrition">🍽️ Food</button><button data-act="careGo" data-f="routines">🧼 Routines</button><button data-act="goto" data-tab="body">💪 Body</button></div>
+  <div class="seg mseg" id="careSeg"><button data-act="careGo" data-f="nutrition">Food</button><button data-act="careGo" data-f="routines">Routines</button><button data-act="goto" data-tab="body">Body</button></div>
  <div class="card covw" hidden>
-  <div class="cardhead"><h2>🌿 Care overview</h2></div>
+  <div class="cardhead"><h2>Care overview</h2></div>
   <div class="ctiles" id="careTiles"></div>
   <div class="sectlabel" style="margin-top:16px">How each day went</div>
   <div id="cdWeek"></div>
   <div id="cdInfo"></div>
   <details class="calyear" id="cdYearBox">
-    <summary>📅 Show the whole year</summary>
+    <summary>Show the whole year</summary>
     <div class="chips" id="cdYearMode" style="margin:8px 0 0"></div>
     <div class="cardhead" style="margin-top:8px">
       <div class="daynav"><button class="btn sm" data-act="cdYearPrev" aria-label="Previous year">◀</button><b id="cdYearLbl"></b><button class="btn sm" data-act="cdYearNext" aria-label="Next year">▶</button></div>
@@ -1151,7 +1275,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
  <div class="care">
   <div class="carel">
   <div class="card core" id="calCard">
-    <div class="cardhead"><h2>🍽️ Food</h2>
+    <div class="cardhead"><h2>Food</h2>
       <div class="daynav"><button class="btn sm" data-act="calPrev" aria-label="Previous day">◀</button><b id="calDate"></b><button class="btn sm" data-act="calNext" aria-label="Next day">▶</button></div></div>
     <div id="calSum"></div>
     <form id="calForm" class="row">
@@ -1184,12 +1308,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   </div>
 
   <div class="card" id="foodCard">
-    <h2>📈 Calories this week</h2>
+    <h2>Calories this week</h2>
     <div class="cweek" id="week"></div>
     <div id="calWeekBar"></div>
     <small class="sub" id="calWeekSub"></small>
     <details class="calyear" id="calYearBox">
-      <summary>📅 Show the whole year</summary>
+      <summary>Show the whole year</summary>
       <div class="cardhead" style="margin-top:8px">
         <div class="daynav"><button class="btn sm" data-act="calYearPrev" aria-label="Previous year">◀</button><b id="calYearLbl"></b><button class="btn sm" data-act="calYearNext" aria-label="Next year">▶</button></div>
         <small id="calYearSum"></small></div>
@@ -1197,7 +1321,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
       <div class="cyear" id="calYear"></div>
     </details>
     <details class="calest" id="calTgtBox">
-      <summary id="calTgtSum">🎯 Daily calorie target</summary>
+      <summary id="calTgtSum">Daily calorie target</summary>
       <div style="margin-top:8px">
     <div class="row">
       <input type="number" id="calTarget" min="800" max="6000" step="10" placeholder="e.g. 2000" style="flex:0 1 140px" aria-label="Daily calorie target">
@@ -1236,15 +1360,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 
   <div class="carer">
   <div class="card" id="routCard">
-    <div class="cardhead"><h2>🧼 Routines <button type="button" class="qh" data-act="hint" data-k="rout" title="How this works">?</button></h2><span class="tight"><small id="careCount"></small><button type="button" class="btn sm" data-act="rEditMode" id="rEditBtn">✎ Edit</button></span></div>
+    <div class="cardhead"><h2>Routines <button type="button" class="qh" data-act="hint" data-k="rout" title="How this works">?</button></h2><span class="tight"><small id="careCount"></small><button type="button" class="btn sm" data-act="rEditMode" id="rEditBtn">✎ Edit</button></span></div>
     <p class="sub hint" data-k="rout" hidden>Tap a routine when you've done it, and tap a done one to undo it. Everything you keep up with, in one list. Daily ones reset every day, "× a week" ones just need doing that many times by Sunday, and things like cutting your nails come back on their own schedule and light up when due. Did something on an earlier day? Tap ✎ Edit, then 📅 to log it.</p>
     <div id="routines"></div>
     <div id="rcWrap" hidden>
-     <details class="calest"><summary>📅 What's coming up this week</summary>
+     <details class="calest"><summary>What's coming up this week</summary>
       <div class="rcgrid wk" id="rcWeek"></div>
       <div class="ksum" style="margin-top:6px"><span><i class="rck due"></i>due</span><span><i class="rck over"></i>overdue</span><small class="sub" style="margin:0">Mark one done and it leaves the calendar, then comes back on its next date.</small></div>
       <details class="calyear" id="rcMonBox">
-        <summary>📅 Show the month</summary>
+        <summary>Show the month</summary>
         <div class="cardhead" style="margin-top:8px">
           <span></span>
           <div class="daynav"><button class="btn sm" data-act="rcPrev" aria-label="Previous month">◀</button><b id="rcLbl"></b><button class="btn sm" data-act="rcNext" aria-label="Next month">▶</button></div>
@@ -1290,7 +1414,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   <button class="mback" data-act="goto" data-tab="you">‹ You</button>
   <div class="card lr lrhead">
     <div class="cardhead">
-      <div><div class="eyebrow">Skills · CompTIA A+</div><h2 class="lrtitle" id="lrTitle">Core 1</h2></div>
+      <div><div class="eyebrow">CompTIA A+</div><h2 class="lrtitle" id="lrTitle">Core 1</h2></div>
     </div>
     <div class="lrstats" id="lrStats"></div>
   </div>
@@ -1299,7 +1423,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <div>
       <div class="card lr" id="lrGuide" data-lt="study"></div>
       <div class="card lr" data-lt="cards">
-        <div class="cardhead"><h3 class="lrh">🃏 Flashcards</h3><small id="fcSum"></small></div>
+        <div class="cardhead"><h3 class="lrh">Flashcards</h3><small id="fcSum"></small></div>
         <div id="fcStudy"></div>
         <details class="fcmore" id="fcAddBox"><summary id="fcAddSum">+ Add a card</summary>
           <form id="fcForm">
@@ -1309,7 +1433,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
             <div class="row"><button class="btn primary">Save card</button><button type="button" class="btn" data-act="fcCancel" id="fcCancel" hidden>Cancel edit</button></div>
           </form>
         </details>
-        <details class="fcmore" id="fcPasteBox"><summary>📋 Paste cards</summary>
+        <details class="fcmore" id="fcPasteBox"><summary>Paste cards</summary>
           <p class="sub" style="margin:8px 0 4px">One card per line: <b>question | answer</b>. Paste the list Claude gives you after a quiz.</p>
           <textarea id="fcPasteIn" rows="6" placeholder="What does NFC stand for? | Near Field Communication&#10;How far does Bluetooth reach? | About 10 meters (33 feet)"></textarea>
           <div class="row" style="align-items:center"><label class="sub">Section <input id="fcPasteSec" maxlength="12" style="width:70px" placeholder="1.4"></label><button type="button" class="btn primary" data-act="fcPaste">Add cards</button></div>
@@ -1343,7 +1467,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
         <div class="cardhead"><h3 class="lrh">Overview</h3><small id="lrSumDate"></small></div>
         <div id="lrSum"></div>
         <div class="row lrsumbtns">
-          <button class="btn primary" data-act="lrCopy">📋 Copy for AI</button>
+          <button class="btn primary" data-act="lrCopy">Copy for AI</button>
           <button class="btn" data-act="lrPaste">Paste summary</button>
         </div>
         <div id="lrPasteBox" hidden>
@@ -1361,7 +1485,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
  <div class="care">
   <div class="carel">
   <div class="card core">
-    <div class="cardhead"><h2>⏳ Your day in half-hours <button type="button" class="qh" data-act="hint" data-k="time" title="How this works">?</button></h2>
+    <div class="cardhead"><h2>Your day in half-hours <button type="button" class="qh" data-act="hint" data-k="time" title="How this works">?</button></h2>
       <span class="tight"><button class="btn sm" data-act="dayPrev" aria-label="Previous day">◀</button><b id="tDate" style="white-space:nowrap"></b><button class="btn sm" data-act="dayNext" aria-label="Next day">▶</button></span></div>
     <p class="sub hint" data-k="time" hidden>Tap a block, or drag across several, then write a quick summary of what you did and pick green (productive), yellow (neutral) or red (dead time).
       It doesn't have to be live. Hours later, or the next morning, is fine. Dead time isn't "bad". It's data. <button class="linkbtn" data-act="setGo" data-g="remind" id="tAlarm"></button></p>
@@ -1372,16 +1496,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <div id="tStory"></div>
   </div>
   <div class="card">
-    <h2>🗓️ Last 7 days</h2>
+    <h2>Last 7 days</h2>
     <div id="weekMap"></div>
   </div>
   </div>
   <div class="carer">
   <div class="card">
-    <h2>📊 This week</h2>
+    <h2>This week</h2>
     <div class="twocol">
-      <div><div class="cardhead"><h3>🟢 Green time</h3><small id="greenSum"></small></div><div id="greenTop"></div></div>
-      <div><div class="cardhead"><h3>🔴 Dead time</h3><small id="deadSum"></small></div><div id="dead"></div></div>
+      <div><div class="cardhead"><h3>Green time</h3><small id="greenSum"></small></div><div id="greenTop"></div></div>
+      <div><div class="cardhead"><h3>Dead time</h3><small id="deadSum"></small></div><div id="dead"></div></div>
     </div>
   </div>
   </div>
@@ -1392,13 +1516,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 <section id="tab-putoff">
   <button class="mback" data-act="goto" data-tab="you">‹ You</button>
   <div class="card">
-    <div class="cardhead"><h2>✅ To do <button type="button" class="qh" data-act="hint" data-k="todo" title="How this works">?</button></h2><small id="putCount"></small></div>
+    <div class="cardhead"><h2>Add something <button type="button" class="qh" data-act="hint" data-k="todo" title="How this works">?</button></h2><small id="putCount"></small></div>
     <p class="sub hint" data-k="todo" hidden>Out of sight is out of mind, so this list stays in sight. One item always sits in the bar at the top of every tab until it's done or you snooze it. No deadlines needed.</p>
     <form id="putForm" class="putform">
       <input name="text" placeholder="What do you need to do?" required maxlength="100" aria-label="To-do item">
       <div class="row">
         <select name="kind" aria-label="Kind">
-          <option value="task">✅ Task</option>
+          <option value="task">📌 Task</option>
           <option value="buy">🛒 Buy something</option><option value="msg">📞 Call / message someone</option>
           <option value="admin">🧾 Paperwork / admin</option><option value="fix">🔧 Fix or set up</option>
           <option value="errand">📦 Errand / go somewhere</option><option value="clean">🧹 Clean / sort</option>
@@ -1424,15 +1548,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     </form>
   </div>
   <div class="card">
-    <div class="cardhead"><h2>📋 My list</h2></div>
+    <div class="cardhead"><h2>My list</h2></div>
     <div id="putList"></div>
   </div>
   <div class="card" id="putSnoozeCard">
-    <h2>💤 Snoozed</h2>
+    <h2>Snoozed</h2>
     <div id="putSnoozed"></div>
   </div>
   <details class="card putdone">
-    <summary><h2>🎉 Done</h2><small class="sub" id="putDoneSub"></small></summary>
+    <summary><h2>Done</h2><small class="sub" id="putDoneSub"></small></summary>
     <div id="putDone"></div>
   </details>
 </section>
@@ -1442,11 +1566,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 <!-- PROGRESS -->
 <!-- BODY -->
 <section id="tab-body">
-  <div class="seg mseg"><button data-act="careGo" data-f="nutrition">🍽️ Food</button><button data-act="careGo" data-f="routines">🧼 Routines</button><button class="on">💪 Body</button></div>
+  <div class="seg mseg"><button data-act="careGo" data-f="nutrition">Food</button><button data-act="careGo" data-f="routines">Routines</button><button class="on">Body</button></div>
  <div class="bodyg">
   <div>
   <div class="card" id="puCard">
-    <div class="cardhead"><h2>💪 Push-ups <button type="button" class="qh" data-act="hint" data-k="pu" title="How this works">?</button></h2><small id="puToday"></small></div>
+    <div class="cardhead"><h2>Push-ups <button type="button" class="qh" data-act="hint" data-k="pu" title="How this works">?</button></h2><small id="puToday"></small></div>
     <p class="sub hint" data-k="pu" style="margin:2px 0 8px" hidden>Three sets a day, a few hours apart (morning, afternoon, evening). Each set: 10–15 clean, slow reps: 2–3 seconds down, chest about a fist from the floor. Stop the set when your form breaks, not at a number. Type the reps and tap Log set.</p>
     <form id="puForm" class="puform">
       <label>Reps<input name="reps" type="number" min="1" max="200" inputmode="numeric" aria-label="Push-ups in this set"></label>
@@ -1456,7 +1580,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <div id="puBody"></div>
   </div>
   <div class="card" id="wkCard">
-    <div class="cardhead"><h2>🏋️ Workout <button type="button" class="qh" data-act="hint" data-k="wk" title="How this works">?</button></h2><small id="wkStatus"></small></div>
+    <div class="cardhead"><h2>Workout <button type="button" class="qh" data-act="hint" data-k="wk" title="How this works">?</button></h2><small id="wkStatus"></small></div>
     <p class="sub hint" data-k="wk" style="margin:2px 0 8px" hidden>Type the reps you did in each set (seconds for the plank). The faint numbers are last time: try to match or beat them.</p>
     <form id="wkForm">
       <div id="wkRows"></div>
@@ -1474,7 +1598,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   </div>
   <div>
   <div class="card" id="protCard">
-    <div class="cardhead"><h2>🥚 Protein <button type="button" class="qh" data-act="hint" data-k="prot" title="How this works">?</button></h2><small id="protHead"></small></div>
+    <div class="cardhead"><h2>Protein <button type="button" class="qh" data-act="hint" data-k="prot" title="How this works">?</button></h2><small id="protHead"></small></div>
     <div id="protBody"></div>
     <details class="calest">
       <summary>Change the daily goal</summary>
@@ -1483,7 +1607,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     </details>
   </div>
   <div class="card" id="wtCard">
-    <div class="cardhead"><h2>⚖️ Weight</h2><small id="wtToday"></small></div>
+    <div class="cardhead"><h2>Weight</h2><small id="wtToday"></small></div>
     <form id="wtForm" class="wtform">
       <label>🌅 Morning<span class="wtin"><input name="am" type="number" step="0.1" min="40" max="700" inputmode="decimal" placeholder="—" aria-label="Morning weight in pounds"><small>lb</small></span></label>
       <label>Day<input name="date" type="date" required></label>
@@ -1508,11 +1632,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 <section id="tab-money">
   <button class="mback" data-act="goto" data-tab="you">‹ You</button>
   <div class="card">
-    <h2>💵 Earnings</h2>
+    <h2>Log a task</h2>
     <form id="monForm" class="row" style="align-items:flex-end">
       <input name="m" type="number" inputmode="decimal" min="0" max="1440" step="any" placeholder="minutes" aria-label="Minutes spent">
       <input name="a" type="text" inputmode="decimal" maxlength="12" placeholder="amount" aria-label="Amount earned" required>
-      <input name="n" type="text" maxlength="100" placeholder="note (optional)" aria-label="Note">
+      <input name="n" type="text" maxlength="100" placeholder="note" aria-label="Note (optional)">
       <input name="d" type="date" aria-label="Date" required>
       <button class="btn primary">Add</button>
     </form>
@@ -1527,7 +1651,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 
 <section id="tab-settings" data-sg="look">
   <button class="mback" data-act="goto" data-tab="you">‹ You</button>
-  <h2 class="settitle">⚙️ Settings</h2>
+  <h2 class="settitle">Settings</h2>
   <div class="seg settabs" id="setTabs"></div>
   <div class="card" data-sg="look">
     <h2>Look</h2>
@@ -1542,7 +1666,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <label class="chk" style="margin-top:10px;white-space:normal"><input type="checkbox" id="nagMix"> Keep changing the to-do bar's color and spot, so it keeps catching your eye</label>
   </div>
   <div class="card" data-sg="help">
-    <h2>🖥️ Keep it on your desktop</h2>
+    <h2>Keep it on your desktop</h2>
     <ol class="steps">
       <li>Open this file in <b>Chrome</b> or <b>Edge</b>, and always use that same browser (your progress is saved inside it).</li>
       <li>Chrome: <b>⋮ menu → Cast, save and share → Create shortcut…</b> and tick <b>Open as window</b>. Edge: <b>⋮ → Apps → Install this site as an app</b>, if it's offered.</li>
@@ -1551,12 +1675,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     </ol>
   </div>
   <div class="card" data-sg="save" id="brainOldCard" hidden>
-    <h2>🗄️ Old Brain Map backup</h2>
+    <h2>Old Brain Map backup</h2>
     <p class="sub" id="brainOldTxt"></p>
-    <div class="row"><button class="btn primary" data-act="brainOldDl">⬇ Download it</button><button class="btn" data-act="brainOldDel">🗑 Delete it for good</button></div>
+    <div class="row"><button class="btn primary" data-act="brainOldDl">Download it</button><button class="btn" data-act="brainOldDel">Delete it for good</button></div>
   </div>
   <div class="card" data-sg="remind">
-    <h2>📲 Phone alerts</h2>
+    <h2>Phone alerts</h2>
     <p class="sub">Your phone nudges you every hour from 9 AM to 11 PM until the day's list is done, even with the app closed. The alert server only learns which hours to nudge you, never what's on your list.</p>
     <form id="pushForm" class="row" style="align-items:center">
       <input name="url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="your-alerts.workers.dev address" aria-label="Alert server address" style="flex:1 1 220px">
@@ -1566,7 +1690,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <small id="pushStatus" style="display:block;margin-top:6px"></small>
   </div>
   <div class="card" data-sg="remind">
-    <h2>⏰ Half-hour reminder</h2>
+    <h2>Half-hour reminder</h2>
     <p class="sub">A nudge at :00 and :30 to jot down what the last half-hour went to on the Time tab. It only rings while Life Login is open in a browser tab, but that tab can be in the background.</p>
     <div class="row" style="align-items:center">
       <button class="btn primary" data-act="alarmToggle" id="alarmBtn">Turn on</button>
@@ -1575,36 +1699,36 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
       <label class="chk"><input type="checkbox" id="alarmSound"> play a sound</label>
       <label class="chk"><input type="checkbox" id="alarmSkip"> skip it if that half-hour is already filled in</label>
       <label class="chk"><input type="checkbox" id="alarmStudy"> 📚 Study mode: 5 flashcards first, then fill in your time</label>
-      <button class="btn" data-act="alarmTest">🔔 Test it</button>
+      <button class="btn" data-act="alarmTest">Test it</button>
     </div>
     <small id="alarmStatus"></small>
   </div>
   <div class="card" data-sg="save" id="syncCard">
-    <h2>🔒 Sync between devices</h2>
+    <h2>Sync between devices</h2>
     <p class="sub">Keeps your PC and phone in step. Everything is locked with your passphrase on this device before it's uploaded, so the copy online can't be read without it, not even by Google. The theme, reminders and widget mode stay separate on each device.</p>
     <small id="syncStatus"></small>
     <div id="syncBody"></div>
   </div>
   <div class="card" data-sg="save">
-    <h2>💾 Save file</h2>
+    <h2>Save file</h2>
     <p class="sub">The app keeps your progress inside this browser, which is easy to lose (clearing browser data, switching browsers). Pick a save file and every change is also written to that file on your PC within a second. If the browser ever forgets everything, use <b>Open a save file</b> to get it all back.</p>
     <small id="fileStatus"></small>
     <div class="row">
-      <button class="btn primary" data-act="fileLink" id="fileLinkBtn">📁 Choose save file</button>
-      <button class="btn" data-act="fileOpen" id="fileOpenBtn">📂 Open a save file</button>
+      <button class="btn primary" data-act="fileLink" id="fileLinkBtn">Choose save file</button>
+      <button class="btn" data-act="fileOpen" id="fileOpenBtn">Open a save file</button>
       <button class="btn" data-act="fileUnlink" id="fileUnlinkBtn" hidden>Stop auto-saving</button>
     </div>
     <div class="sectlabel">Daily backups</div>
     <p class="sub" style="margin:0 0 6px">Pick a folder, like the <b>backups</b> folder inside your <b>life</b> folder, and the app keeps one dated copy per day in it (for example <i>life-login-2026-11-10.json</i>), updated as you go. It keeps the last 30 days and removes older ones. To go back to a day, use <b>Import a backup</b> and pick that day's file.</p>
     <small id="bkStatus"></small>
     <div class="row">
-      <button class="btn" data-act="bkLink" id="bkLinkBtn">🗂️ Choose backup folder</button>
+      <button class="btn" data-act="bkLink" id="bkLinkBtn">Choose backup folder</button>
       <button class="btn" data-act="bkNow" id="bkNowBtn" hidden>Back up now</button>
       <button class="btn" data-act="bkUnlink" id="bkUnlinkBtn" hidden>Stop daily backups</button>
     </div>
     <div class="sectlabel">Extra copies</div>
     <div class="row" style="margin-top:0">
-      <button class="btn" data-act="export">⬇ Download a backup copy</button>
+      <button class="btn" data-act="export">Download a backup copy</button>
       <button class="btn" data-act="import">Import a backup</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </div>
@@ -1624,18 +1748,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   </div>
   <!-- Stats (used to be its own tab) -->
   <div class="card" data-sg="stats">
-    <div class="cardhead"><h2>📊 Stats</h2><div class="chips" id="stPeriod" style="margin:0"></div></div>
+    <div class="cardhead"><h2>Stats</h2><div class="chips" id="stPeriod" style="margin:0"></div></div>
     <p class="sub" id="stRange" style="margin-top:4px"></p>
     <div class="kpis" id="stKpi"></div>
   </div>
-    <div class="card" data-sg="stats"><div class="cardhead"><h2>⏳ Where your time went</h2><small id="stTimeSum"></small></div><div id="stTime"></div></div>
+    <div class="card" data-sg="stats"><div class="cardhead"><h2>Where your time went</h2><small id="stTimeSum"></small></div><div id="stTime"></div></div>
   <div class="card" data-sg="stats" id="reviewCard"></div>
   <div class="card" data-sg="stats">
-    <h2>🗂️ All-time numbers</h2>
+    <h2>All-time numbers</h2>
     <div class="kpis" id="statGrid"></div>
   </div>
   <div class="card" data-sg="stats">
-    <h2>📏 Measurements</h2>
+    <h2>Measurements</h2>
     <p class="sub">Optional. Track any number you care about over time, like weight, steps, screen time or savings.</p>
     <div id="metrics"></div>
     <form id="metricForm" class="row">
@@ -1645,7 +1769,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     </form>
   </div>
   <div class="card" data-sg="stats">
-    <div class="cardhead"><h2>🗒️ Activity log</h2><small>everything you've logged, newest first</small></div>
+    <div class="cardhead"><h2>Activity log</h2><small>everything you've logged, newest first</small></div>
     <div class="log" id="log"></div>
   </div>
   <div class="card" data-sg="save">
@@ -1658,6 +1782,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 
 
 <!-- skill dialog -->
+<dialog id="logDlg" aria-label="Log something">
+  <div class="jot" id="jotCard">
+    <div class="jothead"><h2>What did you do?</h2><button type="button" class="tdx" data-act="logClose" aria-label="Close"><svg class="ic24" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <form id="jotForm">
+      <textarea name="text" rows="2" maxlength="800" placeholder="3 eggs, 2 tortillas, 20 pushups, showered" aria-label="Type what you ate and did"></textarea>
+      <div class="jotgo"><button class="btn primary" id="jotBtn">Read it</button><small id="jotMsg" role="status"></small></div>
+    </form>
+    <div id="jotRows"></div>
+    <details class="jotw" id="jotWords"><summary id="jotWordsHead">My words</summary><div id="jotWordsBody"></div></details>
+  </div>
+</dialog>
 <dialog id="skDlg">
   <form id="skForm">
     <h2 id="skDlgTitle">New skill</h2>
@@ -1686,7 +1821,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <div class="row">
       <button class="btn primary">Save</button>
       <button type="button" class="btn" data-act="blkOne" id="blkOne" hidden>Only this half-hour</button>
-      <button type="button" class="btn" data-act="blkClear" id="blkClear" hidden>🧽 Clear</button>
+      <button type="button" class="btn" data-act="blkClear" id="blkClear" hidden>Clear</button>
       <button type="button" class="btn" data-act="blkCancel">Cancel</button>
     </div>
   </form>
@@ -1696,7 +1831,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 
 <!-- phone: the whole to-do list, full screen, on launch and every 10 minutes -->
 <dialog id="todoDlg" aria-label="Your to-do list">
-  <div class="tdtop"><h2 id="tdTitle">📌 To do</h2><button class="tdx" data-act="tdClose" aria-label="Close">✕</button></div>
+  <div class="tdtop"><h2 id="tdTitle">To do</h2><button class="tdx" data-act="tdClose" aria-label="Close">✕</button></div>
   <div class="tdlist" id="tdList"></div>
   <div class="tdfoot"><button class="btn primary" data-act="tdClose">Got it</button></div>
 </dialog>
@@ -1704,7 +1839,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
 <!-- study break: 5 flashcards before filling in the half-hour -->
 <dialog id="sbDlg">
   <small id="sbWhen"></small>
-  <h2 style="margin:4px 0 8px">📚 Study break</h2>
+  <h2 style="margin:4px 0 8px">Study break</h2>
   <div id="sbBody"></div>
 </dialog>
 
@@ -2292,6 +2427,7 @@ async function fileWrite(){
   renderFile();
 }
 async function fileLink(){
+  if(dataScore(S)<60 && !confirm("The app looks empty or new. If you already have a save file, press Cancel and use Open a save file instead: choosing it here could wipe it.\n\nOK = make a NEW save file\nCancel = go back")) return;
   try{
     const hd = await window.showSaveFilePicker({suggestedName:"life-login-data.json", types:JSON_TYPES});
     // If you picked a file that already holds your data, offer to load it instead of writing over it
@@ -2356,7 +2492,15 @@ function renderFile(){
   $("fileLinkBtn").textContent = fileH ? "📁 Use a different file" : "📁 Choose save file";
   renderBk();
   $("fileUnlinkBtn").hidden = !fileH;
-  if((bkState==="ask" || bkState==="error") && fileState!=="ask" && fileState!=="error"){
+  const again = (t, s, act, lbl, tryAct) => `<span class="ic">💾</span><div class="grow"><b>${t}</b><small>${s}</small></div>
+      <div class="acts"><button class="btn sm primary" data-act="${act}">${lbl}</button><button class="btn sm" data-act="${tryAct}">Try again</button></div>`;
+  if(fileNo && fileH && (fileState==="ask" || fileState==="error")){
+    bar.hidden = false;
+    bar.innerHTML = again("Chrome isn't letting the app save to your file", `Pick <b>${esc(fileH.name)}</b> again. If Windows asks whether to replace it, say Yes: the app writes your current data into it.`, "fileRepick", "Pick the file", "fileReconnect");
+  } else if(bkNo && bkH && fileState!=="ask" && fileState!=="error" && (bkState==="ask" || bkState==="error")){
+    bar.hidden = false;
+    bar.innerHTML = again("Chrome isn't letting the app use your backup folder", `Pick the <b>${esc(bkH.name)}</b> folder again.`, "bkLink", "Pick the folder", "bkReconnect");
+  } else if((bkState==="ask" || bkState==="error") && fileState!=="ask" && fileState!=="error"){
     bar.hidden = false;
     bar.innerHTML = `<span class="ic">🗂️</span><div class="grow"><b>${bkState==="ask" ? "Reconnect your backup folder" : "Daily backups aren't updating"}</b><small>${bkState==="ask" ? `Chrome asks again after a restart. Click anywhere in the app, then pick Allow (or "Allow on every visit" if Chrome offers it, so it stops asking).` : esc(bkErr)}</small></div>
       <div class="acts"><button class="btn sm primary" data-act="bkReconnect">Reconnect</button></div>`;
@@ -2395,30 +2539,56 @@ async function bkWrite(){
 async function bkLink(){
   try{
     const hd = await window.showDirectoryPicker({id:"lifeLoginBackups", mode:"readwrite"});
-    bkH = hd; await idbSetB(hd); bkState = "ok"; await bkWrite();
+    bkH = hd; await idbSetB(hd); bkState = "ok"; bkNo = false; await bkWrite();
     if(bkState==="ok") toast(`🗂️ Daily backups go into the "${hd.name}" folder now.`, true);
   }catch(e){ if(!(e && e.name==="AbortError")) toast("Couldn't set up the backup folder: " + (e && e.message || e)); }
 }
 // After a restart Chrome needs one click from you before the app may write to the save file and backup
 // folder again. The first click or key press anywhere asks for both, one after the other. If you say no,
 // it stops asking on its own until the next restart (the Reconnect button still works).
-let reBusy = false, reOff = false;
+let reBusy = false, reOff = false, fileNo = false, bkNo = false;   // fileNo / bkNo: Reconnect was pressed and it still failed, so offer to pick it again
 async function reAsk(hd){
   try{ return await hd.requestPermission({mode:"readwrite"}); }
   catch(e){ return e && e.name==="SecurityError" ? "later" : "error"; }   // "later": the click had expired, so the next one asks
 }
 async function reconnectAll(manual){
-  if(reBusy || (reOff && !manual)) return; reBusy = true;
-  let got = 0, no = false;
-  if(fileState==="ask" && fileH){ const r = await reAsk(fileH); if(r==="granted"){ fileState = "ok"; await fileWrite(); got++; } else if(r!=="later") no = true; }
-  if(!no && bkState==="ask" && bkH){ const r = await reAsk(bkH); if(r==="granted"){ bkState = "ok"; await bkWrite(); got++; } else if(r!=="later") no = true; }
+  if(!manual && (reBusy || reOff)) return; reBusy = true;
+  const need = s => s==="ask" || (manual && s==="error");
+  let got = 0, no = false, later = false;
+  try{
+    if(need(fileState) && fileH){
+      const r = await reAsk(fileH);
+      if(r==="granted"){ await fileWrite(); if(fileState==="ok"){ got++; fileNo = false; } else if(manual) fileNo = true; }
+      else if(r==="later") later = true; else { no = true; if(manual) fileNo = true; }
+    }
+    if(!(no && !manual) && need(bkState) && bkH){
+      const r = await reAsk(bkH);
+      if(r==="granted"){ await bkWrite(); if(bkState==="ok"){ got++; bkNo = false; } else if(manual) bkNo = true; }
+      else if(r==="later") later = true; else { no = true; if(manual) bkNo = true; }
+    }
+  } finally { reBusy = false; }
   if(no) reOff = true;
-  if(got) toast(fileState==="ask" || bkState==="ask" ? "💾 Reconnected one. Click again for the other." : "💾 Reconnected. Saving to your file and backups again.");
-  reBusy = false; renderFile();
+  const left = need(fileState) || need(bkState);
+  if(got) toast(left ? "Reconnected one. Click again for the other." : "Reconnected. Saving to your file and backups again.");
+  else if(manual) toast(fileNo || bkNo ? "Chrome didn't allow it. Use the button in the bar to pick it again." : later ? "Click Reconnect once more." : "Already connected.");
+  renderFile();
+}
+// Chrome can stop showing its Allow box. Picking the file by hand gives permission without it.
+async function fileRepick(){
+  if(dataScore(S)<60){ toast("This app looks empty, so it won't save over your file. Use Open a save file in Settings → Save."); return; }   // Chrome may blank a file the moment it's picked
+  try{
+    const o = {suggestedName:fileH ? fileH.name : "life-login-data.json", types:JSON_TYPES}; if(fileH) o.startIn = fileH;
+    const hd = await window.showSaveFilePicker(o);
+    let p = null; try{ const f = await hd.getFile(); if(f.size) p = JSON.parse(await f.text()); }catch(e){}
+    if(p && bigLoss(p, S)){ toast("Stopped: that file has much more in it than the app does right now. Nothing was changed."); return; }
+    fileH = hd; await idbSet(hd); await fileWrite();
+    if(fileState==="ok"){ fileNo = false; toast(`Saving to ${hd.name} again.`, true); } else toast("Still couldn't write to it: " + fileErr);
+    renderFile();
+  }catch(e){ if(!(e && e.name==="AbortError")) toast("Couldn't open that: " + (e && e.message || e)); }
 }
 function reOnInput(e){
   if(fileState!=="ask" && bkState!=="ask") return;
-  if(e.target && e.target.closest && e.target.closest('[data-act="fileReconnect"],[data-act="bkReconnect"]')) return;
+  if(e.target && e.target.closest && e.target.closest('[data-act="fileReconnect"],[data-act="bkReconnect"],[data-act="fileRepick"],[data-act="bkLink"],[data-act="fileLink"],[data-act="fileOpen"]')) return;
   reconnectAll(false);
 }
 document.addEventListener("click", reOnInput, true);
@@ -3421,7 +3591,7 @@ function fillEst(){
 function findFood(id){ for(const d in S.food){ const f = S.food[d].find(x=>x.id===id); if(f) return {d,f}; } return null; }
 
 /* ---------- put off (hurdles) ---------- */
-const PUT_KIND = {task:"✅",buy:"🛒",msg:"📞",admin:"🧾",fix:"🔧",errand:"📦",clean:"🧹",other:"🪨"};
+const PUT_KIND = {task:"📌",buy:"🛒",msg:"📞",admin:"🧾",fix:"🔧",errand:"📦",clean:"🧹",other:"🪨"};
 const PUT_KIND_AREA = {task:null,buy:"home",msg:"social",admin:"money",fix:"home",errand:"home",clean:"home",other:null};
 const PUT_TIP = {
   forget:"It's on the bar at the top now, so it can't hide anymore.",
@@ -3470,7 +3640,7 @@ function renderTodoDlg(){
   $("tdList").innerHTML = list.map(h=>`<div class="tdrow"><span class="ic">${esc(h.icon||PUT_KIND[h.kind]||"🪨")}</span>
     <div class="grow"><b>${esc(h.text)}</b><small>${ageTxt(putAge(h))}</small>${h.step ? `<small>👉 ${esc(h.step)}</small>` : ""}
       <div class="tdacts">
-        <button class="btn sm primary" data-act="putDone" data-id="${h.id}">✅ Done</button>
+        <button class="btn sm primary" data-act="putDone" data-id="${h.id}">Done</button>
         ${h.step ? `<button class="btn sm" data-act="putStep" data-id="${h.id}">✓ Did the step</button>` : ""}
         <select data-snooze="${h.id}" aria-label="Snooze"><option value="">💤 Snooze…</option><option value="1">until tomorrow</option><option value="3">3 days</option><option value="7">a week</option><option value="30">a month</option></select>
       </div></div></div>`).join("");
@@ -3496,7 +3666,7 @@ function renderNag(){
     <div class="acts">
       ${stepBtn(h,"sm")}
       ${h.step?`<button class="btn sm" data-act="putStep" data-id="${h.id}" title="I did the tiny step">✓ Did the step</button>`:""}
-      <button class="btn sm primary" data-act="putDone" data-id="${h.id}">✅ Done!</button>
+      <button class="btn sm primary" data-act="putDone" data-id="${h.id}">Done!</button>
       <select data-snooze="${h.id}" aria-label="Snooze"><option value="">💤 Snooze…</option><option value="1">until tomorrow</option><option value="3">3 days</option><option value="7">a week</option><option value="30">a month</option></select>
       ${list.length>1?`<button class="btn sm" data-act="nagNext" title="Show another one">Next ›</button>`:""}
     </div>`;
@@ -3509,13 +3679,13 @@ function putRow(h){
   const tip = !state && PUT_TIP[h.why] ? `<div class="tip">💡 ${PUT_TIP[h.why]}</div>` : "";
   const acts = state
     ? `<button class="x" data-act="putUndo" data-id="${h.id}" title="Put it back on the list">↶</button><button class="x" data-act="putDel" data-id="${h.id}" title="Delete for good">×</button>`
-    : `<button class="btn sm primary" data-act="putDone" data-id="${h.id}">✅ Done</button>
+    : `<button class="btn sm primary" data-act="putDone" data-id="${h.id}">Done</button>
        <details class="more"><summary class="x" title="More">⋯</summary><div class="menu">
          ${h.step?`<button data-act="putStep" data-id="${h.id}">✓ Did the step</button>`:""}
          ${h.link?`<a href="${esc(h.link)}" target="_blank" rel="noopener noreferrer">↗ Open link</a>`:""}
-         ${h.snooze && h.snooze>today()?`<button data-act="putWake" data-id="${h.id}">⏰ Wake up</button>`:`<button data-act="putShow" data-id="${h.id}">📌 Show in the top bar</button>`}
+         ${h.snooze && h.snooze>today()?`<button data-act="putWake" data-id="${h.id}">Wake up</button>`:`<button data-act="putShow" data-id="${h.id}">Show in the top bar</button>`}
          <button data-act="putEdit" data-id="${h.id}">✎ Edit</button>
-         <button data-act="putDrop" data-id="${h.id}">🗑 Let it go</button>
+         <button data-act="putDrop" data-id="${h.id}">Let it go</button>
        </div></details>`;
   return `<div class="hd ${state} ${!state && age>=30?"old":""}"><span class="ic">${esc(h.icon||PUT_KIND[h.kind]||"🪨")}</span>
     <div class="grow"><b>${esc(h.text)}</b><div class="meta">${meta}</div>
@@ -3643,7 +3813,7 @@ function alarmTick(){
   if(c.skip){ const cb = curBlock(), d = cb>0 ? today() : shiftDate(today(),-1), i = cb>0 ? cb-1 : 47; if(blkOf(d, i)) return; }
   alarmFire();
 }
-const SET_G = {stats:"📊 Stats", look:"🎨 Look", remind:"⏰ Reminder", save:"💾 Save", help:"❓ Help"};
+const SET_G = {stats:"Stats", look:"Look", remind:"Reminder", save:"Save", help:"Help"};
 function renderSetTabs(){
   const g = SET_G[S.setTab] ? S.setTab : "look";
   $("tab-settings").dataset.sg = g;
@@ -3678,7 +3848,7 @@ function lrWhen(d){ const n = daysBetween(today(), d); return n<=0 ? "today" : n
 function itGuideHtml(){
   const ex = lrExam(), X = APLUS[ex], last = lrLastSec(ex), t = today(), all = lrSessions();
   const done = all.some(e=>e.date===t), fz = all.find(e=>e.fuzzy), due = fcDue().length;
-  return `<div class="cardhead"><h3 class="lrh">🖥️ Today's study</h3>${done ? `<small class="ok">✓ logged today</small>` : ""}</div>
+  return `<div class="cardhead"><h3 class="lrh">Today's study</h3>${done ? `<small class="ok">✓ logged today</small>` : ""}</div>
     <p class="itday">Next up in <b>${X.name} (${X.code})</b>: ${last ? `the video after <b>${last}</b>` : `start at <b>1.1</b>`}.${fz ? `<br><small class="sub">Still fuzzy last time: <i>${esc(fz.fuzzy)}</i></small>` : ""}</p>
     <ol class="itsteps">
       <li><b>Flashcards, 5 min</b>: ${due ? `clear the <b>${due}</b> due below` : "nothing due today, so skip ahead"}.</li>
@@ -3985,7 +4155,7 @@ function skDashHtml(){
   const where = last ? (last.sec ? `section ${esc(last.sec)}` : esc(skOf(last.skill).name)) : "";
   return `<div class="skline"><div class="grow"><b>${fd ? `🃏 ${fd} card${fd>1?"s":""} due` : "🃏 No cards due"}</b>
     <small>${last ? `Last studied ${where}, ${lrAgo(last.date)}` : "No sessions logged yet"}${wk.length ? ` · ${wk.length} this week` : ""}</small></div>
-    <button class="btn sm primary" data-act="skStudy">▶ Study</button></div>`;
+    <button class="btn sm primary" data-act="skStudy">Study</button></div>`;
 }
 function skDashHtmlOld(){
   const L = LR(); if(!L.skills.length) return `<p class="sub" style="margin:0">Add a skill you're learning, like Networking or Cybersecurity, and log what you practise each day.</p>`;
@@ -4338,7 +4508,7 @@ function dayHintHtml(d){
   if((un<1 || !gaps.length) && !cp.length && !rep) return "";
   const end = g => isT && g[1]===curBlock()+1 ? "now" : blockLabel(g[1]%48);
   const txt = un>=1 && gaps.length ? `🕳️ ${gaps.length>1 ? "Biggest gaps to fill in" : "Gap to fill in"}: ${gaps.map(g=>`<b>${blockLabel(g[0])}–${end(g)}</b>`).join(", ")}` : "";
-  return `<div class="dayhint">${txt ? `<span>${txt}</span>` : ""}${rep}${cp.length ? `<button class="btn sm" data-act="sleepCopy" data-date="${d}" title="Copies yesterday's sleep blocks into the empty slots at the same times">😴 Same sleep as yesterday (${fmtH(cp.length/2)})</button>` : ""}</div>`;
+  return `<div class="dayhint">${txt ? `<span>${txt}</span>` : ""}${rep}${cp.length ? `<button class="btn sm" data-act="sleepCopy" data-date="${d}" title="Copies yesterday's sleep blocks into the empty slots at the same times">Same sleep as yesterday (${fmtH(cp.length/2)})</button>` : ""}</div>`;
 }
 function dayGrid(d){
   const arr = S.tlog[d]||[], t = today(), cb = d===t ? curBlock() : -1;
@@ -4467,7 +4637,7 @@ function weekMapHtml(){
     const d = shiftDate(today(),-k), arr = S.tlog[d]||[], cb = k===0 ? curBlock() : -1;
     const [y,m,dd] = d.split("-").map(Number);
     h += `<button class="wl linkbtn${k===0?" wltoday":""}" style="text-align:left;text-decoration:none;${k===0?"":"color:var(--muted)"}" data-act="openDay" data-d="${d}" title="Open this day">${k===0 ? "Today" : new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:"short",day:"numeric"})}</button>`;
-    for(let i=0;i<48;i++){ const b = arr[i]; h += `<i${i===cb?' class="nowc"':""} style="${b?`background:${RATE[b.r].c}`:""}" title="${blockLabel(i)}${b?` · ${RATE[b.r].nm}${b.s?": "+esc(b.s):""}`:""}"></i>`; }
+    for(let i=0;i<48;i++){ const b = arr[i]; h += `<i${i===cb?' class="wmnow"':""} style="${b?`background:${RATE[b.r].c}`:""}" title="${blockLabel(i)}${b?` · ${RATE[b.r].nm}${b.s?": "+esc(b.s):""}`:""}"></i>`; }
   }
   return h + `</div><small>Each row is a day, from midnight on the left to midnight on the right. Tap a day to open it.</small>`;
 }
@@ -4739,7 +4909,7 @@ function renderReview(){
   const wk = weekStart(today()), r = S.reviews[wk];
   const keep = {}; ["rvWins","rvHard","rvFocus"].forEach(id=>{ const el = $(id); if(el) keep[id] = el.value; });
   const past = Object.keys(S.reviews).sort().reverse().filter(k=>k!==wk);
-  let h = `<div class="cardhead"><h2>🔍 Weekly review</h2><small>${r ? "Done this week ✓" : "once a week"}</small></div>
+  let h = `<div class="cardhead"><h2>Weekly review</h2><small>${r ? "Done this week ✓" : "once a week"}</small></div>
     <div class="sectlabel">This week so far (since ${niceDate(wk)})</div>${weekRecap(wk)}`;
   if(r) h += reviewHtml(wk, r);
   else h += `<p class="sub" style="margin-bottom:0">Two minutes, once a week. Look back, then pick ONE small thing to focus on. It'll show on your Dashboard.</p>
@@ -4764,7 +4934,8 @@ function saveReview(){
 /* ---------- effects ---------- */
 function toast(msg, big){
   const el = document.createElement("div"); el.className = "toast"+(big?" big":""); el.textContent = msg;
-  $("toasts").appendChild(el); setTimeout(()=>el.remove(), big?3800:2400);
+  const box = $("toasts"), host = document.querySelector("dialog[open]") || document.body; if(box.parentNode!==host) host.appendChild(box);   // stay visible over an open window
+  box.appendChild(el); setTimeout(()=>el.remove(), big?3800:2400);
 }
 function flash(color){ const f = document.createElement("div"); f.className = "flash"; f.style.background = color; document.body.appendChild(f); setTimeout(()=>f.remove(),900); }
 function confetti(){
@@ -4833,7 +5004,7 @@ function renderLights(){
   L.forEach(x=>cnt[x.st]++);
   // red ones first, then started ones; green ones leave the row (the Routines panel still has undo)
   const left = L.filter(x=>x.st==="r").concat(L.filter(x=>x.st==="a"), L.filter(x=>x.st==="p"));
-  $("dLightsHead").innerHTML = `<b>🚦 Today</b><small>${left.length ? `${cnt.r ? `${cnt.r} red` : ""}${cnt.r && cnt.a ? " · " : ""}${cnt.a ? `${cnt.a} started` : ""}${cnt.p ? `${cnt.r||cnt.a ? " · " : ""}${cnt.p} over` : ""} · ${cnt.g} done · tap one to log it` : `✨ All green: ${cnt.g} done`}</small>`;
+  $("dLightsHead").innerHTML = `<b>Today</b><small>${left.length ? `${cnt.r ? `${cnt.r} red` : ""}${cnt.r && cnt.a ? " · " : ""}${cnt.a ? `${cnt.a} started` : ""}${cnt.p ? `${cnt.r||cnt.a ? " · " : ""}${cnt.p} over` : ""} · ${cnt.g} done · tap one to log it` : `✨ All green: ${cnt.g} done`}</small>`;
   $("dLightsChips").innerHTML = left.length ? left.map(x=>x.html).join("") : `<p class="sub" style="margin:0">Everything for today is logged.</p>`;
   const f = $("dWtForm"); f.hidden = !lightWtOpen;
   renderNow();
@@ -5010,8 +5181,8 @@ function jotSave(){
     else if(r.to[0]==="n") for(let i=0;i<Math.round(q);i++) nStep(id, 1);
     else if(r.to==="weigh"){ $("dWtForm").elements.am.value = q; $("dWtForm").requestSubmit(); }
   });
-  $("jotForm").reset(); lsSet(KEY+".jot", null); jotNote("✓ Saved."); renderJot(); save(); renderAll();
-  toast(`✍️ Logged ${rows.length} thing${rows.length===1 ? "" : "s"}`);
+  $("jotForm").reset(); lsSet(KEY+".jot", null); jotNote(""); renderJot(); $("logDlg").close(); save(); renderAll();
+  toast(`Logged ${rows.length} thing${rows.length===1 ? "" : "s"}`);
 }
 function renderWords(){
   const L = (S.words||[]).filter(w=>jotLive(w.to)); $("jotWords").hidden = !L.length; $("jotWordsHead").textContent = `My words (${L.length})`;
@@ -5234,22 +5405,24 @@ function renderDash(){
       + (fd ? `<button class="qbtn" data-act="goto" data-tab="cards"><span class="qi">🃏</span><div class="grow"><b>${fd} card${fd>1?"s":""} due</b><small>Tap to start</small></div><span class="qa">›</span></button>` : ""); }
 }
 // You: profile numbers and the way into Skills, To do, Stats and Settings
+const ICO = n => `<svg class="ic24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function renderYou(){
   if(!$("youList")) return;
   $("youDate").textContent = new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
   const st = (n, l) => `<div><b>${n}</b><small>${l}</small></div>`;
   $("youStats").innerHTML = st($("hStreak").textContent, "day streak") + st($("hBrain").textContent, "sessions") + st($("hHours").textContent, "productive") + st($("hPut").textContent, "to-dos");
-  const fd = fcDue().length, row = (tab, i, t, s) => `<button class="yrow" data-act="goto" data-tab="${tab}"><span class="yi">${i}</span><div class="grow"><b>${t}</b><small>${s}</small></div><span class="qa">›</span></button>`;
-  $("youList").innerHTML = row("brain", "📘", "Skills", `A+ plan, session log, add or paste cards${fd ? ` · ${fd} due` : ""}`)
-    + row("putoff", "✅", "To do", `${$("hPut").textContent} on your list`)
-    + row("money", "💵", "Earnings", `${usd(monSum(monLog().filter(x=>x.d===today())).a)} today`)
-    + `<button class="yrow" data-act="setGo" data-g="stats"><span class="yi">📊</span><div class="grow"><b>Stats</b><small>Weeks, patterns, activity log</small></div><span class="qa">›</span></button>`
-    + row("settings", "⚙️", "Settings", "Stats, reminder, study mode, sync, look");
+  const fd = fcDue().length, row = (tab, i, t, s) => `<button class="yrow" data-act="goto" data-tab="${tab}"><span class="yi">${ICO(i)}</span><div class="grow"><b>${t}</b><small>${s}</small></div><span class="qa">›</span></button>`;
+  $("youList").innerHTML = row("brain", "skills", "Skills", `A+ plan, session log, add or paste cards${fd ? ` · ${fd} due` : ""}`)
+    + row("putoff", "todo", "To do", `${$("hPut").textContent} on your list`)
+    + row("money", "money", "Earnings", `${usd(monSum(monLog().filter(x=>x.d===today())).a)} today`)
+    + `<button class="yrow" data-act="setGo" data-g="stats"><span class="yi">${ICO("stats")}</span><div class="grow"><b>Stats</b><small>Weeks, patterns, activity log</small></div><span class="qa">›</span></button>`
+    + row("settings", "settings", "Settings", "Stats, reminder, study mode, sync, look");
 }
 function applyTheme(){
   if(S.theme==="auto") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", S.theme);
   $("themeSel").value = S.theme;
+  $("themeCol").content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   if(!PALETTES[S.accent]) S.accent = "violet";
   const p = PALETTES[S.accent];
   document.documentElement.style.setProperty("--accent", p.a);
@@ -5260,7 +5433,7 @@ function applyTheme(){
   document.body.classList.toggle("widget", !!S.widget);
 }
 // Skills page sub-tabs (kept per device)
-const LR_T = {study:"🖥️ Study", cards:"🃏 Cards", log:"📝 Log", map:"🗺️ Exam map"};
+const LR_T = {study:"Study", cards:"Cards", log:"Log", map:"Exam map"};
 function lrTabApply(){
   const t = LR_T[S.lrTab] ? S.lrTab : "study", fd = fcDue().length;
   $("tab-brain").dataset.lt = t;
@@ -5283,12 +5456,16 @@ function showTab(name){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===(name==="body" ? "care" : name)));
   try{ localStorage.setItem(KEY+".tab", name); }catch(e){}
   document.body.dataset.tab = name;
+  $("pageT").textContent = {brain:"Skills", time:"Time", putoff:"To do", care:"Care", body:"Care", money:"Earnings", settings:"Settings", cards:"Cards", you:"You"}[name] || "Home";
   const bn = {dash:"dash", time:"time", cards:"cards", care:"care", body:"care"}[name] || "you";
   document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===bn));
   if(name==="dash") renderDash(); else if(name==="you") renderYou();   // fresh counts (cards due, to-dos) each time you land here
   nagRoll();
 }
-$("tabs").addEventListener("click", e=>{ const b = e.target.closest("button[data-tab]"); if(b) showTab(b.dataset.tab); });
+$("tabs").addEventListener("click", e=>{ const b = e.target.closest("button[data-tab]"); if(b){ showTab(b.dataset.tab); window.scrollTo(0,0); } });
+// the log sheet sits above the phone's keyboard
+if(window.visualViewport) visualViewport.addEventListener("resize", ()=>document.documentElement.style.setProperty("--kb", Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + "px"));
+$("logDlg").addEventListener("click", e=>{ if(e.target===$("logDlg")) $("logDlg").close(); });   // tap outside closes it; what you typed is kept
 // phone: block pinch-zoom (iPhone ignores the viewport setting on its own)
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t, e=>{ if(isPhone()) e.preventDefault(); }, {passive:false}));
 document.addEventListener("touchmove", e=>{ if(e.touches.length>1 && isPhone()) e.preventDefault(); }, {passive:false});
@@ -5297,6 +5474,7 @@ $("bnav").addEventListener("click", e=>{ const b = e.target.closest("button[data
 // S.dashLay = {order:[widgets], hide:[widgets]}, kept per device (dashLay is in SYNC_LOCAL).
 const DASH_ALL = ["time","today","todo","food","skills","glance","cal","heat","weight"];
 let dashEdit = false, dashDrag = null;
+if(window.ResizeObserver){ const ro = new ResizeObserver(L=>L.forEach(x=>{ const p = x.target, n = Math.ceil(p.getBoundingClientRect().height); if(n && +p.dataset.h!==n){ p.dataset.h = n; p.style.setProperty("--span", n+16); } })); document.querySelectorAll(".dash > .panel").forEach(p=>ro.observe(p)); }
 const hintOpen = new Set();
 document.addEventListener("click", e=>{
   document.querySelectorAll("details.more[open]").forEach(d=>{ if(!d.contains(e.target) || e.target.closest(".menu")) d.open = false; });
@@ -5324,7 +5502,7 @@ function applyDash(){
   const hid = L.order.filter(p=>L.hide.includes(p));
   $("dashTray").innerHTML = `<small>${hid.length ? "Hidden widgets, tap one to bring it back:" : "Hidden widgets show up here."} <button class="linkbtn" data-act="dashReset">Reset layout</button></small>`
     + hid.map(p=>`<button class="btn sm" data-act="pShow" data-p="${p}">+ ${esc(dashName(g.querySelector(`[data-pid="${p}"]`)))}</button>`).join("");
-  const b = $("dashEditBtn"); if(b){ b.textContent = dashEdit ? "✓ Done" : "✏️ Edit layout"; b.classList.toggle("primary", dashEdit); }
+  const b = $("dashEditBtn"); if(b){ b.textContent = dashEdit ? "✓ Done" : "Edit layout"; b.classList.toggle("primary", dashEdit); }
 }
 function dashSave(L){ S.dashLay = L; save(); applyDash(); }
 function dashAct(act, b){
@@ -5390,6 +5568,8 @@ document.addEventListener("click", e=>{
     case "tdClose": $("todoDlg").close(); break;
     case "fillLast": { const L = sbLast(); openBlk(L.d, L.i, L.i, false); break; }
     case "widget": setWidget(!S.widget); break;
+    case "logOpen": $("logDlg").showModal(); $("jotForm").elements.text.focus(); break;
+    case "logClose": $("logDlg").close(); break;
     case "dashEdit": dashEdit = !dashEdit; document.body.classList.toggle("dashedit", dashEdit); applyDash();
       if(dashEdit) toast("Drag ⠿ or use the arrows to move a widget. Hide tucks one away. Tap Done when finished."); break;
     case "pMove": case "pHide": case "pShow": case "dashReset": dashAct(b.dataset.act, b); break;
@@ -5598,6 +5778,7 @@ document.addEventListener("click", e=>{
     case "syncNow": if(syncDirty()) syncPush(false); else { syncLastOk = Date.now(); renderSync(); toast("✓ Already up to date."); } break;
     case "syncNewPassForm": syncState = "newpass"; syncMsg = ""; renderSync(); break;
     case "syncNewCancel": syncState = syncKey ? "on" : "locked"; syncMsg = ""; renderSync(); break;
+    case "fileRepick": fileRepick(); break;
     case "bkReconnect": reconnectAll(true); break;
     case "bkNow": bkWrite().then(()=>{ if(bkState==="ok") toast("🗂️ Backed up."); }); break;
     case "bkUnlink": if(confirm("Stop daily backups? The files already in the folder stay where they are.")){ bkH = null; bkState = "none"; idbSetB(null); renderFile(); } break;
