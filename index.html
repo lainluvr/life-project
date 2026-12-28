@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Life Login">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" id="favIco" href="data:image/png;base64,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">
 <style>
 :root{
@@ -124,6 +125,24 @@ details summary{cursor:pointer;color:var(--muted);margin-top:8px}
 .rtile.done .rn{text-decoration:line-through;text-decoration-color:var(--muted)}
 .rtile .rck{flex:none;color:var(--accent);font-weight:800}
 /* dashboard lights: red = not logged yet, amber = started, green = done */
+/* the one thing to do now */
+.nowc{border-radius:18px;padding:16px 18px;margin-bottom:12px;color:#fff;background:#5b3fc4;box-shadow:var(--shadow)}
+.nowc.late{background:#b3261e}
+.nowc.clear{background:#17754c}
+.nowtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:700}
+.nowtop span{font-weight:600;opacity:.9}
+.nowbar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin:8px 0 14px;overflow:hidden}
+.nowbar i{display:block;height:100%;background:#fff;border-radius:3px}
+.nowt{font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.nowc p{margin:4px 0 12px;font-size:14.5px;opacity:.95}
+.nowf{display:flex;gap:8px;flex-wrap:wrap}
+.nowf input{flex:1 1 90px;min-width:0;border:0;border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;background:#fff;color:#1d1a2b}
+.nowf input::placeholder{color:#6b6580}
+.nowgo{flex:2 1 150px;min-height:52px;border:0;border-radius:12px;background:#fff;color:#1d1a2b;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.nowgo:active{transform:scale(.98)}
+.nowc button:focus-visible,.nowc input:focus-visible{outline:3px solid #ffd65a;outline-offset:2px}
+.nowft{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.nowft button{border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:10px 4px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .dlights{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow)}
 .dlights .lhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:13.5px}
 .dlights .lhead small{color:var(--muted);font-size:12px}
@@ -898,6 +917,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
   .bnav button.on::after{content:"";width:18px;height:3px;border-radius:2px;background:var(--accent);margin-top:1px}
   /* Home */
   #dQuick{display:grid;gap:8px;margin-bottom:12px}
+  .dlights.shut{display:none}
+  .nowc{padding:18px;border-radius:20px}
+  .nowt{font-size:28px}
+  .nowgo{min-height:60px;font-size:19px}
   .qbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;box-shadow:var(--shadow)}
   .qbtn .qi{font-size:24px;flex:none}
   .qbtn .grow{flex:1;min-width:0}
@@ -983,6 +1006,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <div><b id="dGreet">Hello</b><small id="dDate"></small><small id="dFocus" class="dfocus"></small></div>
     <button class="btn" data-act="dashEdit" id="dashEditBtn">✏️ Edit layout</button>
   </div>
+  <div id="dNow"></div>
   <div id="dReview"></div>
   <div class="dlights" id="dLights">
     <div class="lhead" id="dLightsHead"></div>
@@ -1475,6 +1499,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box
     <div class="row"><button class="btn primary" data-act="brainOldDl">⬇ Download it</button><button class="btn" data-act="brainOldDel">🗑 Delete it for good</button></div>
   </div>
   <div class="card" data-sg="remind">
+    <h2>📲 Phone alerts</h2>
+    <p class="sub">Your phone nudges you every hour from 9 AM to 11 PM until the day's list is done, even with the app closed. The alert server only learns which hours to nudge you, never what's on your list.</p>
+    <form id="pushForm" class="row" style="align-items:center">
+      <input name="url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="your-alerts.workers.dev address" aria-label="Alert server address" style="flex:1 1 220px">
+      <button class="btn">Save address</button>
+    </form>
+    <div class="row" style="margin-top:8px"><button class="btn primary" data-act="pushOn" id="pushOnBtn">Turn on alerts</button><button class="btn" data-act="pushTest" id="pushTestBtn">Send a test</button></div>
+    <small id="pushStatus" style="display:block;margin-top:6px"></small>
+  </div>
+  <div class="card" data-sg="remind">
     <h2>⏰ Half-hour reminder</h2>
     <p class="sub">A nudge at :00 and :30 to jot down what the last half-hour went to on the Time tab. It only rings while Life Login is open in a browser tab, but that tab can be in the background.</p>
     <div class="row" style="align-items:center">
@@ -1741,7 +1775,7 @@ function CAT_SEED(){
     C("🎮","Fun on purpose","life","#e3a92b","mental")
   ];
 }
-const DATA_V = 35;
+const DATA_V = 36;
 function defaults(){
   return {
     v:DATA_V, totalXp:0, maxLevel:1, best:0,
@@ -1775,7 +1809,7 @@ function defaults(){
     learn:{skills:[], log:[], summary:null}, areaXp:{}, act:{}, well:{}, wellBonus:{}, metrics:[], mlog:{}, ach:{}, reviews:{},
     bf:[], bn:[],
     log:[{t:Date.now(),text:"Welcome! Start by painting a few blocks of today ⏳"}],
-    stats:{care:0}, theme:"auto"
+    stats:{care:0}, theme:"auto", push:{url:""}
   };
 }
 function guessArea(name){
@@ -2140,6 +2174,11 @@ Quiz, 8 questions, about 5 right. Strong on: airplane mode, 5G vs 4G, MDM, BYOD 
       if(s.cal.mode==="min" && s.cal.target>0){ s.cal.mode = "range"; if(s.cal.target===2350) s.cal.target = 2300; }
     }
     s.v = 35;
+  }
+  if(s.v<36){
+    // v36: the phone alert server's address, shared by both devices
+    if(!s.push || typeof s.push!=="object") s.push = {url:""};
+    s.v = 36;
   }
   return s;
 }
@@ -2876,6 +2915,10 @@ const WK_EX = [["squat","Squats",3,"12–20"],["crunch","Crunches",3,"15–20"],
 const WK_OLD = [["push","Push-ups"],["row","Table rows"],["bridge","Glute bridges"],["lunge","Reverse lunges"]];   // no longer in the plan; kept so old history reads right
 const BD = () => S.body || (S.body = {every:3, protein:100, wk:[], pu:{}});
 const wkSorted = () => (BD().wk||[]).slice().sort((a,b)=>b.date.localeCompare(a.date) || (b.t||0)-(a.t||0));
+// a workout logged set by set is unfinished until every set is in
+const wkSets = w => WK_EX.reduce((a,[k, , n])=>a+Math.min(n, ((w.sets||{})[k]||[]).length), 0);
+const WK_ALL = WK_EX.reduce((a,x)=>a+x[2], 0);
+const wkUnfin = w => !!(w && w.part && wkSets(w)<WK_ALL);
 const wkTot = (w, k) => ((w.sets||{})[k]||[]).reduce((a,v)=>a+(+v||0),0);
 const shortDate = d => niceDate(d).replace(/, \d{4}$/,"");
 function wkBuild(){   // the input grid is built once, so typing is never wiped by a redraw
@@ -2888,9 +2931,9 @@ function renderBody(){
   const B = BD(), t = today(), all = wkSorted(), last = all[0], f = $("wkForm").elements;
   if(!f.date.value) f.date.value = t;
   // schedule
-  const next = last ? shiftDate(last.date, B.every||3) : t, doneToday = last && last.date===t;
+  const next = last ? shiftDate(last.date, B.every||3) : t, doneToday = last && last.date===t && !wkUnfin(last), part = last && last.date===t && wkUnfin(last);
   $("wkStatus").innerHTML = doneToday ? `<span class="ok">✓ done today</span> · next ${shortDate(next)}`
-    : next<=t ? `<b class="due">Due today</b>${last ? ` · last ${lrAgo(last.date)}` : ""}` : `Next: ${shortDate(next)} (${lrWhen(next)})`;
+    : part ? `<b class="due">${wkSets(last)} of ${WK_ALL} sets today</b>` : next<=t ? `<b class="due">Due today</b>${last ? ` · last ${lrAgo(last.date)}` : ""}` : `Next: ${shortDate(next)} (${lrWhen(next)})`;
   $("wkEvery").value = String(B.every||3);
   // last time's reps as placeholders
   const prev = all.find(w=>w.date!==f.date.value && Object.keys(w.sets||{}).length);
@@ -2919,7 +2962,7 @@ $("wkForm").addEventListener("submit", e=>{
   if(!Object.keys(sets).length && !confirm("No reps typed in. Save it as done anyway?")) return;
   const B = BD(); B.wk = B.wk || [];
   const same = B.wk.find(w=>w.date===d);
-  if(same) Object.assign(same, {sets, t:Date.now()}); else B.wk.push({id:uid(), date:d, sets, t:Date.now()});
+  if(same){ Object.assign(same, {sets:same.part ? {...same.sets, ...sets} : sets, t:Date.now()}); delete same.part; } else B.wk.push({id:uid(), date:d, sets, t:Date.now()});
   WK_EX.forEach(([k, , n])=>{ for(let i=0;i<n;i++) f[k+i].value = ""; });
   addLog(`Workout ${niceDate(d)}`); save(); renderAll();
   toast(`💪 Workout saved. Next one: ${shortDate(shiftDate(wkSorted()[0].date, B.every||3))}.`);
@@ -2983,7 +3026,7 @@ $("puForm").addEventListener("submit", e=>{
   e.preventDefault(); const f = e.target.elements, t = today();
   const v = parseInt(f.reps.value || f.reps.placeholder, 10);
   if(!(v>=1 && v<=200)){ toast("Type how many push-ups you did."); return; }
-  const L = PU(), a = L[t] || (L[t] = []); a.push(v);
+  const L = PU(), a = L[t] || (L[t] = []); a.push(v); restSet("pu");
   f.reps.value = ""; addLog(`Push-ups set ${a.length}: ${v}`); save(); renderAll();
   toast(a.length===PU_SETS ? `💪 Set ${a.length}: ${v}. All ${PU_SETS} sets done today!` : `💪 Set ${a.length}: ${v} push-ups saved.`);
 });
@@ -3258,10 +3301,11 @@ function renderTodoDlg(){
         <select data-snooze="${h.id}" aria-label="Snooze"><option value="">💤 Snooze…</option><option value="1">until tomorrow</option><option value="3">3 days</option><option value="7">a week</option><option value="30">a month</option></select>
       </div></div></div>`).join("");
 }
-function todoShow(){
+function todoShow(force){
   const d = $("todoDlg");
   if(!d || !isPhone() || d.open || document.querySelector("dialog[open]") || !putAwake().length) return;
-  const a = document.activeElement; if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   // not while you're typing
+  const a = document.activeElement; if(force!==true && a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   // not while you're typing
+  if(force!==true && nowOpen().length) return;   // the "do this now" card comes first
   tdLast = Date.now(); d.showModal(); renderTodoDlg(); $("tdList").scrollTop = 0;
 }
 function renderNag(){
@@ -4590,7 +4634,8 @@ function renderLights(){
       n>=PU_SETS ? "All sets done. Tap to open Body" : `Tap to log set ${n+1} (${$("puForm").elements.reps.placeholder} reps, same as last time). Change reps in Body`); }
   // workout, only on days it's due or done
   { const all = wkSorted(), last = all[0], next = last ? shiftDate(last.date, BD().every||3) : t;
-    if(last && last.date===t) add("g", "🏋️", "Workout", "done", `data-act="goto" data-tab="body"`, "Workout done today");
+    if(last && last.date===t && wkUnfin(last)) add("a", "🏋️", "Workout", `${wkSets(last)}/${WK_ALL} sets`, `data-act="goto" data-tab="body"`, "Started. Log the next set from the card above");
+    else if(last && last.date===t) add("g", "🏋️", "Workout", "done", `data-act="goto" data-tab="body"`, "Workout done today");
     else if(next<=t) add("r", "🏋️", "Workout", "due", `data-act="goto" data-tab="body"`, "Workout due today. Tap to open Body"); }
   // protein
   { const goal = BD().protein||100, p = dayProtein(t);
@@ -4617,11 +4662,172 @@ function renderLights(){
   $("dLightsHead").innerHTML = `<b>🚦 Today</b><small>${left.length ? `${cnt.r ? `${cnt.r} red` : ""}${cnt.r && cnt.a ? " · " : ""}${cnt.a ? `${cnt.a} started` : ""}${cnt.p ? `${cnt.r||cnt.a ? " · " : ""}${cnt.p} over` : ""} · ${cnt.g} done · tap one to log it` : `✨ All green: ${cnt.g} done`}</small>`;
   $("dLightsChips").innerHTML = left.length ? left.map(x=>x.html).join("") : `<p class="sub" style="margin:0">Everything for today is logged.</p>`;
   const f = $("dWtForm"); f.hidden = !lightWtOpen;
+  renderNow();
 }
 $("dWtForm").addEventListener("submit", e=>{
   e.preventDefault(); const v = e.target.elements.am.value.trim(); if(!v){ toast("Type your weight first."); return; }
   const wf = $("wtForm").elements; wf.date.value = today(); wtFilledFor = today(); wf.am.value = v;
   lightWtOpen = false; e.target.elements.am.value = ""; $("wtForm").requestSubmit();
+});
+/* ---------- do this now: one thing at a time, and the plan the phone alerts read ---------- */
+// Lower r = sooner. from = the hour it opens. Calories are made up at night, sets are spread through the day.
+const NOW_FROM = 9, NOW_TO = 23, PU_AT = [10,14,18], WK_AT = [11,15,19];
+const NOW_AREA = {hygiene:[3,9], mind:[3,9], health:[4,11], mental:[5,12], home:[7,16]};
+// after a set, the next one opens an hour or more later, so a late start still gets spread out
+const restGet = () => { try{ const r = JSON.parse(lsGet(KEY+".rest")); if(r && r.day===today()) return r; }catch(e){} return {day:today()}; };
+const rested = k => restGet()[k] || 0;
+const restSet = k => lsSet(KEY+".rest", JSON.stringify({...restGet(), [k]:new Date().getHours()+1}));
+function nowItems(d){
+  const t = today(), out = [], add = (k, r, from, ic, tt, s, done, x) => out.push({k, r, from, ic, t:tt, s:s||"", done:!!done, ...x});
+  // calories (and the protein still missing) at 10 PM
+  { const e = dayKcal(d), tg = calTarget(), lo = calMode()==="range" ? calLo() : tg, logged = dayFood(d).length>0;
+    const done = !tg || calMode()==="max" ? logged : logged && e>=lo, pg = (BD().protein||100) - dayProtein(d);
+    add("kcal", 0, 22, "🔥", tg && !done && calMode()!=="max" ? `Eat ${fmtK(lo-e)} more kcal` : "Log your food", pg>0 ? `${pg} g protein to go` : "", done, {kind:"kcal"}); }
+  // push-ups: three sets, hours apart
+  { const n = puDay(d).length; for(let i=0;i<PU_SETS;i++) add("pu"+i, 1, Math.max(PU_AT[i], d===t ? rested("pu") : 0), "💪", `Push-ups ${i+1} of ${PU_SETS}`, "", n>i, {kind:"pu"}); }
+  // workout: three short rounds, one set of each move per round
+  { const all = wkSorted(), cur = all.find(w=>w.date===d), last = all.find(w=>w.date<d);
+    if(cur || !last || shiftDate(last.date, BD().every||3)<=d) for(let i=0;i<3;i++){
+      const left = cur && !wkUnfin(cur) ? [] : WK_EX.filter(([k])=>(((cur||{}).sets||{})[k]||[]).length<=i), ex = left[0];
+      add("wk"+i, 1, Math.max(WK_AT[i], d===t && ex && left.length===WK_EX.length ? rested("wk") : 0), "🏋️", ex ? ex[1].split(",")[0] : `Workout round ${i+1}`, ex ? `${ex[3]} ${/seconds/.test(ex[1]) ? "seconds" : "reps"}, round ${i+1} of 3` : "", !ex, {kind:"wk", ex:ex && ex[0], i}); } }
+  const wr = wtWeighRoutine();
+  add("weigh", 2, 9, "⚖️", "Weigh in", "", typeof (WT().log[d]||{}).am==="number", {kind:"weigh"});
+  S.routines.forEach(r=>{ if(r===wr) return;
+    const c = rCount(r, d);
+    if(isDaily(r)){ const [p, f] = NOW_AREA[r.area] || [4,12]; add("r-"+r.id, p, f, r.icon, r.name, r.times>1 ? `${c} of ${r.times} done` : "", c>=r.times, {kind:"r", id:r.id}); return; }
+    const last = rLast(r), due = isWeekly(r) ? d===t && rState(r).k!=="ok" : !last || daysBetween(last, d)>=r.every;
+    if(c>0 || due) add("r-"+r.id, 9, 12, r.icon, r.name, "due", c>0, {kind:"r", id:r.id}); });
+  { const n = lrCards().filter(c=>(c.due||"")<=d).length; if(n) add("cards", 6, 10, "🃏", "Flashcards", `${n} due`, false, {kind:"cards"}); }
+  S.nutri.forEach(n=>{ const c = nCount(n, d); add("n-"+n.id, 8, Math.min(22, 9 + Math.ceil((c+1)/n.target*13)), n.icon, n.name, `${c} of ${n.target}`, c>=n.target, {kind:"n", id:n.id}); });
+  { const h = d===t ? putAwake()[0] : null; if(h) add("todo", 7, 12, "📌", h.text, "on your to-do list", false, {kind:"todo"}); }
+  return out;
+}
+let nowKey = null, nowAll = false, nowHtml = "";
+const nowSkip = new Map();   // key -> hour it was put off
+const nowSort = a => a.sort((x,y)=>x.r-y.r || x.from-y.from);
+const nowOpen = () => { const hr = new Date().getHours(); return nowSort(nowItems(today()).filter(x=>!x.done && x.from<=hr)); };
+function renderNow(){
+  const hr = new Date().getHours(), all = nowItems(today()), done = all.filter(x=>x.done).length;
+  const left = nowSort(all.filter(x=>!x.done)), open = left.filter(x=>x.from<=hr);
+  const it = left.find(x=>x.k===nowKey) || open.find(x=>nowSkip.get(x.k)!==hr) || open[0];
+  const top = l => `<div class="nowtop"><b>${l}</b><span>${done} of ${all.length} done</span></div><div class="nowbar"><i style="width:${all.length ? Math.round(done/all.length*100) : 100}%"></i></div>`;
+  const foot = `<div class="nowft">${it && open.length>1 ? `<button type="button" data-act="nowSkip" data-k="${esc(it.k)}">Not now, next one</button>` : "<span></span>"}${isPhone() && left.length ? `<button type="button" data-act="nowAll">${nowAll ? "Hide the list" : `See all ${left.length} left`}</button>` : ""}</div>`;
+  let html;
+  if(!it){
+    const nx = left.slice().sort((a,b)=>a.from-b.from || a.r-b.r)[0];
+    html = `<div class="nowc clear">${top(nx ? "Clear for now" : "Done for today")}<div class="nowt">${nx ? `Next at ${hourLabel(nx.from)}: ${esc(nx.t)}` : "Everything's done. Go rest."}</div>
+      <p>${nx ? "Nothing is due this hour." : "No more alerts tonight."}</p>${nx ? `<div class="nowf"><button type="button" class="nowgo" data-act="nowEarly" data-k="${esc(nx.k)}">Do it early</button></div>` : ""}${foot}</div>`;
+  } else {
+    const wait = hr - it.from, late = wait>=3;
+    const inp = (n, ph, lo, hi, st, lb) => `<input name="${n}" type="number" inputmode="${st==="1" ? "numeric" : "decimal"}" min="${lo}" max="${hi}" step="${st}" placeholder="${ph}" aria-label="${lb}">`;
+    let f = "", go = "Done";
+    if(it.kind==="kcal"){ f = inp("v","kcal",0,9999,"1","Calories") + inp("p","protein g",0,999,"1","Protein grams"); go = "Log it"; }
+    else if(it.kind==="pu"){ f = inp("v", $("puForm").elements.reps.placeholder, 1, 200, "1", "Push-ups in this set"); go = "Set done"; }
+    else if(it.kind==="wk"){ const pr = wkSorted().find(w=>w.date<today() && ((w.sets||{})[it.ex]||[])[it.i]!=null); f = inp("v", pr ? pr.sets[it.ex][it.i] : WK_EX.find(x=>x[0]===it.ex)[3].split("–")[0], 0, 999, "1", "Reps or seconds"); go = "Set done"; }
+    else if(it.kind==="weigh"){ f = inp("v","lb",40,700,"0.1","This morning's weight in lb"); go = "Save weight"; }
+    else if(it.kind==="cards") go = "Study now";
+    else if(it.kind==="todo") go = "Open to-dos";
+    else if(it.kind==="n") go = "+1";
+    html = `<div class="nowc${late ? " late" : ""}">${top(hr>=23 ? "Last call" : late ? "You're behind. Do this now" : "Do this now")}
+      <div class="nowt">${esc(it.ic)} ${esc(it.t)}</div><p>${[esc(it.s), wait>=1 ? `waiting since ${hourLabel(it.from)}` : ""].filter(Boolean).join(" · ") || "Get it out of the way."}</p>
+      <form class="nowf" id="nowForm" data-k="${esc(it.k)}">${f}<button class="nowgo">${go}</button></form>${foot}</div>`;
+  }
+  if(html!==nowHtml){ nowHtml = html; $("dNow").innerHTML = html; }   // unchanged card: leave it, so typing isn't wiped
+  $("dLights").classList.toggle("shut", !nowAll && left.length>0);
+  planQueue();
+}
+document.addEventListener("submit", e=>{
+  if(e.target.id!=="nowForm") return;
+  e.preventDefault(); const f = e.target.elements, it = nowItems(today()).find(x=>x.k===e.target.dataset.k), v = f.v ? f.v.value.trim() : "";
+  if(!it || it.done) return renderNow();
+  nowKey = null;
+  if(it.kind==="r") rDo(it.id);
+  else if(it.kind==="n") nStep(it.id, 1);
+  else if(it.kind==="cards"){ showTab(isPhone() ? "cards" : "brain"); window.scrollTo(0,0); }
+  else if(it.kind==="todo"){ if(isPhone()) todoShow(true); else showTab("putoff"); }
+  else if(it.kind==="pu"){ $("puForm").elements.reps.value = v; $("puForm").requestSubmit(); }
+  else if(it.kind==="weigh"){ if(!v){ toast("Type your weight first."); return; } $("dWtForm").elements.am.value = v; $("dWtForm").requestSubmit(); }
+  else if(it.kind==="kcal"){ if(!v){ toast("Type the calories first."); return; } if(!calLog(today(), mealNow(), "", v, f.p.value)) return;
+    f.v.value = f.p.value = ""; toast(`Logged ${fmtK(+v)} kcal`); save(); renderAll(); }
+  else if(it.kind==="wk"){
+    const n = parseInt(v || f.v.placeholder, 10), B = BD(), t = today(); if(!(n>=0)) return;
+    B.wk = B.wk || []; let w = B.wk.find(x=>x.date===t); if(!w) B.wk.push(w = {id:uid(), date:t, sets:{}, t:Date.now(), part:true});
+    (w.sets[it.ex] || (w.sets[it.ex] = [])).push(n); w.t = Date.now();
+    if(WK_EX.every(([k])=>(w.sets[k]||[]).length>it.i)) restSet("wk");   // round finished
+    const c = wkSets(w); if(c>=WK_ALL){ delete w.part; addLog(`Workout ${niceDate(t)}`); }
+    save(); renderAll(); toast(c>=WK_ALL ? "🏋️ Workout done, every set." : `🏋️ ${n} saved. ${c} of ${WK_ALL} sets.`); }
+});
+// ---- phone alerts: the list stays on this device, the server only gets the hours that still need a nudge
+const PUSH_OK = location.protocol!=="file:" && window.isSecureContext && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const pushUrl = () => (S.push && S.push.url) || "";
+let planTimer = null, planSent = "", pushMsg = "";
+function planDb(k, v){
+  return new Promise((res, rej)=>{ const r = indexedDB.open("lifeLoginNow", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onerror = () => rej(r.error);
+    r.onsuccess = () => { const d = r.result, tx = d.transaction("k", "readwrite"); tx.objectStore("k").put(v, k); tx.oncomplete = () => { d.close(); res(); }; tx.onerror = () => { d.close(); rej(tx.error); }; }; });
+}
+function pushPost(path, o, u){ return fetch((u||pushUrl()) + path, {method:"POST", body:JSON.stringify(o), keepalive:true}).then(r=>r.json().then(j=>{ if(!r.ok) throw new Error(j.error || r.status); return j; })); }
+function planQueue(){ clearTimeout(planTimer); planTimer = setTimeout(planSave, 1000); }
+function planSave(){
+  clearTimeout(planTimer); planTimer = null;
+  const t = today(), slim = d => nowItems(d).filter(x=>!x.done).map(({k,r,from,ic,t:tt,s})=>({k,r,from,ic,t:tt,s}));
+  const now = slim(t);
+  if(PUSH_OK){
+    const plans = {[t]:now}; for(let i=1;i<=7;i++) plans[shiftDate(t,i)] = slim(shiftDate(t,i));
+    plans.later = plans[shiftDate(t,7)]; planDb("plans", plans).catch(()=>{});
+    if(Notification.permission==="granted" && navigator.setAppBadge){ const hr = new Date().getHours(), n = now.filter(x=>x.from<=hr).length; (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(()=>{}); }
+  }
+  if(!pushUrl()) return;
+  const hours = []; for(let i=NOW_FROM;i<=NOW_TO;i++) if(now.some(x=>x.from<=i)) hours.push(i);
+  const body = {date:t, hours}, sig = JSON.stringify(body); if(sig===planSent) return;
+  planSent = sig; pushPost("/plan", body).catch(()=>{ planSent = ""; });
+}
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden && planTimer) planSave(); });
+async function pushSub(){   // current subscription, sent again whenever it changes
+  const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription();
+}
+async function pushTurnOn(){
+  if(!pushUrl()){ pushMsg = "Save the alert server's address first."; return renderPush(); }
+  const perm = await Notification.requestPermission();   // has to be the first thing after the tap
+  if(perm!=="granted"){ pushMsg = "Notifications are blocked. On iPhone: Settings → Notifications → Life Login → Allow."; return renderPush(); }
+  pushMsg = "Turning on…"; renderPush();
+  try{
+    await navigator.serviceWorker.register("sw.js");
+    const reg = await navigator.serviceWorker.ready, {key} = await (await fetch(pushUrl()+"/key")).json();
+    const raw = Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")), c=>c.charCodeAt(0));
+    const old = await reg.pushManager.getSubscription(); if(old) await old.unsubscribe();
+    const sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:raw});
+    await pushPost("/sub", {endpoint:sub.endpoint, tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
+    lsSet(KEY+".pushEp", sub.endpoint); planSent = ""; planSave(); pushMsg = "";
+    toast("📲 Alerts are on. Every hour until it's done.", true);
+  }catch(e){ pushMsg = "Couldn't turn on alerts: " + (e && e.message || e); }
+  renderPush();
+}
+async function pushInit(){
+  if(!PUSH_OK) return renderPush();
+  try{
+    await navigator.serviceWorker.register("sw.js");
+    const sub = await pushSub();
+    if(sub && pushUrl() && sub.endpoint!==lsGet(KEY+".pushEp")){ await pushPost("/sub", {endpoint:sub.endpoint, tz:Intl.DateTimeFormat().resolvedOptions().timeZone}); lsSet(KEY+".pushEp", sub.endpoint); }
+    if(!sub) lsSet(KEY+".pushEp", null);
+    navigator.serviceWorker.addEventListener("message", e=>{ if(e.data && e.data.type==="now") nowGo(e.data.key); });
+  }catch(e){}
+  renderPush();
+}
+function nowGo(key){ const d = $("todoDlg"); if(d && d.open) d.close(); nowKey = key || null; showTab("dash"); window.scrollTo(0,0); }
+function renderPush(){
+  const st = $("pushStatus"), f = $("pushForm").elements.url, on = PUSH_OK && Notification.permission==="granted" && !!lsGet(KEY+".pushEp");
+  if(document.activeElement!==f) f.value = pushUrl().replace(/^https:\/\//,"");
+  $("pushOnBtn").hidden = !PUSH_OK; $("pushOnBtn").textContent = on ? "Turn on again" : "Turn on alerts"; $("pushTestBtn").hidden = !pushUrl();
+  st.className = pushMsg ? "warn" : on ? "ok" : "";
+  st.textContent = pushMsg || (on ? "✓ Alerts are on for this device." : PUSH_OK ? (pushUrl() ? "Alerts are off on this device." : "Not set up yet. PHONE-ALERTS-SETUP.md in the life folder has the steps.")
+    : isPhone() ? "Open Life Login from its Home Screen icon to turn alerts on." : "Save the address here, then turn alerts on from your phone.");
+}
+$("pushForm").addEventListener("submit", e=>{
+  e.preventDefault(); let u = e.target.elements.url.value.trim().replace(/\/+$/,"");
+  if(u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+  if(u){ try{ const x = new URL(u); if(x.protocol!=="https:" && !TEST_HOST) throw 0; u = x.origin; }catch(err){ toast("That doesn't look like a web address."); return; } }
+  S.push = {url:u}; pushMsg = ""; planSent = ""; save(); renderPush(); planQueue(); toast(u ? "Address saved. It syncs to your phone too." : "Address removed.");
 });
 function calAvgHtml(){
   const ds = dRange(shiftDate(today(),-7), shiftDate(today(),-1)).filter(d=>dayFood(d).length);
@@ -4714,7 +4920,7 @@ function renderAll(){
   TT = timeTotals();
   renderHeader(); renderRoutines(); renderNutri(); renderWeight(); renderBody(); renderPushups(); calTgtLabel(); renderCareTop();
   renderBrain(); renderTime(); renderPut(); renderProgress(); renderReview(); renderLog();
-  applyTheme(); renderDash(); renderAlarm(); renderSetTabs(); renderYou(); lrTabApply();
+  applyTheme(); renderDash(); renderAlarm(); renderPush(); renderSetTabs(); renderYou(); lrTabApply();
 }
 
 /* ---------- tabs ---------- */
@@ -4814,6 +5020,11 @@ document.addEventListener("click", e=>{
   const id = b.dataset.id;
   switch(b.dataset.act){
     case "goto": showTab(b.dataset.tab); window.scrollTo(0,0); break;
+    case "nowSkip": nowSkip.set(b.dataset.k, new Date().getHours()); nowKey = null; renderNow(); break;
+    case "nowEarly": nowKey = b.dataset.k; renderNow(); break;
+    case "nowAll": nowAll = !nowAll; renderNow(); break;
+    case "pushOn": pushTurnOn(); break;
+    case "pushTest": pushPost("/test", {}).then(j=>toast(j.sent ? "📲 Test sent. It should land in a few seconds." : "No phone is signed up yet. Turn alerts on from your phone first.")).catch(()=>toast("Couldn't reach the alert server. Check the address.")); break;
     case "lightCal": { if(dashLay().hide.includes("food")){ S.careFocus = "nutrition"; save(); showTab("care"); careApply(); window.scrollTo(0,0); break; }
       const k = $("dCalForm").elements.kcal; k.scrollIntoView({block:"center", behavior:"smooth"}); k.focus({preventScroll:true}); break; }
     case "lightWt": { lightWtOpen = !lightWtOpen; const f = $("dWtForm"); f.hidden = !lightWtOpen;
@@ -5154,7 +5365,8 @@ let startTab = "dash"; try{ startTab = localStorage.getItem(KEY+".tab") || "dash
 if(S.widget){ S.widget = false; document.body.classList.remove("widget"); }
 showTab(startTab);
 renderAll(); save();
-fileInit().then(bkInit); syncInit();
+fileInit().then(bkInit); syncInit(); pushInit();
+{ const m = /^#now=(.*)$/.exec(location.hash); if(m){ history.replaceState(null, "", location.pathname + location.search); let k = ""; try{ k = decodeURIComponent(m[1]); }catch(e){} nowGo(k); } }
 setInterval(clock, 1000); clock();
 setInterval(alarmTick, 15000);
 setInterval(nagRoll, 10*60*1000);
