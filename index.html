@@ -1058,6 +1058,9 @@ dialog::backdrop{background:rgba(6,10,8,.55)}
 .yrow{padding:16px 22px;border-color:color-mix(in srgb,var(--line) 70%,transparent)}
 .yrow .yi{width:44px;height:44px;border-radius:14px;background:var(--panel2);display:grid;place-items:center}
 .card.ylist{padding:6px 0}
+#monForm input[name=m]{flex:0 1 125px;min-width:0} #monForm select[name=c]{flex:0 0 110px;width:110px;min-width:0}
+#monGb:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--dim)}
+#monGb label{display:flex;align-items:center;gap:4px} #monGb #monRate{width:90px;flex:none;padding:8px 12px}
 .youstats{margin-top:0}
 .fcf,.fcb{border-radius:28px!important;border-color:transparent!important}
 .fcf p,.fca{font-family:var(--disp)}
@@ -1636,10 +1639,12 @@ body.nagfix{padding-bottom:120px}
     <form id="monForm" class="row" style="align-items:flex-end">
       <input name="m" type="number" inputmode="decimal" min="0" max="1440" step="any" placeholder="minutes" aria-label="Minutes spent">
       <input name="a" type="text" inputmode="decimal" maxlength="12" placeholder="amount" aria-label="Amount earned" required>
+      <select name="c" aria-label="Currency"><option value="$">$ USD</option><option value="£">£ GBP</option></select>
       <input name="n" type="text" maxlength="100" placeholder="note" aria-label="Note (optional)">
       <input name="d" type="date" aria-label="Date" required>
       <button class="btn primary">Add</button>
     </form>
+    <div id="monGb" hidden><span id="monGbOut"></span><label>£1 = $<input id="monRate" type="number" inputmode="decimal" step="any" min="0.1" max="10"></label></div>
     <div id="monTot"></div>
   </div>
   <div class="card">
@@ -5015,15 +5020,25 @@ $("dWtForm").addEventListener("submit", e=>{
   lightWtOpen = false; e.target.elements.am.value = ""; $("wtForm").requestSubmit();
 });
 /* ---------- earnings: small paid tasks, minutes and dollars ---------- */
-// S.money.log = [{id, d:"YYYY-MM-DD", m:minutes or null, a:dollars, n:note, g:pounds on old entries paid in £}]
+// S.money.log = [{id, d:"YYYY-MM-DD", m:minutes or null, a:dollars, n:note, g:pounds, if it was paid in £}]
 const MON = () => S.money || (S.money = {log:[], rate:1.28});
 const monLog = () => MON().log || (MON().log = []);
 const usd = n => "$" + (Math.round(n*100)/100).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
 let monAll = false, monDay = ""; const monOpen = new Set();
 const monSum = L => ({a:L.reduce((a,x)=>a+x.a, 0), m:L.reduce((a,x)=>a+(x.m||0), 0)});
 const monMin = m => m ? (m>=60 ? `${Math.floor(m/60)}h ${Math.round(m%60)}m` : `${Math.round(m*10)/10} min`) : "—";
-function monNum(s){ s = String(s==null ? "" : s).replace(/usd|[$,\s]/gi,""); return s!=="" && isFinite(s) && +s>=0 ? +s : null; }
+function monNum(s){ s = String(s==null ? "" : s).replace(/usd|gbp|[$£,\s]/gi,""); return s!=="" && isFinite(s) && +s>=0 ? +s : null; }
+// £ picked in the dropdown: show the rate and what the amount comes to in dollars
+const monUsd = g => Math.round(g*MON().rate*100)/100;
+function renderGbp(){
+  const f = $("monForm").elements, on = f.c.value==="£", v = monNum(f.a.value); $("monGb").hidden = !on; if(!on) return;
+  $("monGbOut").textContent = v>0 ? `£${v.toFixed(2)} is ${usd(monUsd(v))}` : "Saved in dollars";
+  if(document.activeElement!==$("monRate")) $("monRate").value = MON().rate;
+}
+$("monForm").addEventListener("input", e=>{ const f = $("monForm").elements; if(e.target===f.a){ if(/£/.test(f.a.value)) f.c.value = "£"; else if(/\$/.test(f.a.value)) f.c.value = "$"; } renderGbp(); });
+$("monRate").addEventListener("change", e=>{ const v = +e.target.value; if(v>=.1 && v<=10){ MON().rate = v; save(); } else { e.target.value = MON().rate; toast("Type how many dollars £1 is worth, like 1.28."); } renderGbp(); });
 function renderMoney(){
+  renderGbp();
   const L = monLog(), t = today(), f = $("monForm").elements; if(!f.d.value || (monDay!==t && f.d.value===monDay)) f.d.value = t;   // follows the day unless another date was picked
   monDay = t;
   const row = (l, X) => { const s = monSum(X); return `<tr><td>${l}</td><td>${monMin(s.m)}</td><td><b>${usd(s.a)}</b></td></tr>`; };
@@ -5037,9 +5052,9 @@ function renderMoney(){
 }
 $("monDays").addEventListener("toggle", e=>{ const d = e.target.dataset && e.target.dataset.d; if(d) e.target.open ? monOpen.add(d) : monOpen.delete(d); }, true);
 $("monForm").addEventListener("submit", e=>{
-  e.preventDefault(); const f = e.target.elements, v = monNum(f.a.value), m = monNum(f.m.value); if(!(v>0)){ toast("Type the amount you earned, in dollars."); return; }
-  const x = {id:uid(), d:f.d.value || today(), m:m || null, a:Math.round(v*100)/100, n:f.n.value.trim().slice(0,100)};
-  monLog().push(x); f.m.value = f.a.value = f.n.value = ""; toast(`💵 ${usd(x.a)} added`); save(); renderAll(); f.m.focus();
+  e.preventDefault(); const f = e.target.elements, v = monNum(f.a.value), m = monNum(f.m.value); if(!(v>0)){ toast("Type the amount you earned."); return; }
+  const x = {id:uid(), d:f.d.value || today(), m:m || null, ...(f.c.value==="£" ? {a:monUsd(v), g:Math.round(v*100)/100} : {a:Math.round(v*100)/100}), n:f.n.value.trim().slice(0,100)};
+  monLog().push(x); f.m.value = f.a.value = f.n.value = ""; toast(`💵 ${x.g ? `£${x.g.toFixed(2)} added as ` : ""}${usd(x.a)}${x.g ? "" : " added"}`); save(); renderAll(); f.m.focus();
 });
 /* ---------- jot box: a plain note becomes entries to check, then log ---------- */
 // Notes made only of known words are read right here. Anything else goes to the owner's own server, where an AI reads it.
